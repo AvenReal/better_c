@@ -1,5 +1,5 @@
 CC ?= gcc
-CFLAGS ?= -std=c11 -Wall -Wextra -Werror -Wpedantic -Wshadow -Isrc
+CFLAGS ?= -std=c99 -Wall -Wextra -Werror -Wpedantic -Wshadow -Isrc
 
 HEADERS = src/error.h src/result.h
 TESTS = test_error test_result
