@@ -93,7 +93,7 @@ enum error_code
 #define THROW_ERROR_FMT(Code, Fmt, ...)                                        \
     PRINT_STDERR_FMT("Exited with error code %d:\n\t" Fmt "\n", (Code),        \
                      __VA_ARGS__);                                             \
-    exit((Code));
+    exit((Code))
 
 /**
  * @brief Terminate the process with a plain error message string.

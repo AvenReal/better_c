@@ -370,7 +370,7 @@ Enumerations</h2></td></tr>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a30943075c6960472a7917abb7090e397">PRINT_STDERR_FMT</a>(<span class="stringliteral">&quot;Exited with error code %d:\n\t&quot;</span> Fmt <span class="stringliteral">&quot;\n&quot;</span>, (Code),        \</div>
 <div class="line">                 __VA_ARGS__);                                             \</div>
-<div class="line">exit((Code));</div>
+<div class="line">exit((Code))</div>
 </div><!-- fragment -->
 <p>Terminate the process with a <span class="tt">printf</span>-style formatted error message. </p>
 <p>Prints the source file name, function name, line number, exit code, and formatted message to <span class="tt">stderr</span>, then terminates the process with <code class="param">Code</code> via <span class="tt">exit()</span>.</p>

@@ -153,7 +153,7 @@ $(function(){initNavTree('error_8h_source.html','',''); });
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="error_8h.html#a11b02b3431c3f669945fea0002d70e2a">   93</a></span><span class="preprocessor">#define THROW_ERROR_FMT(Code, Fmt, ...)                                        \</span></div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="preprocessor">    PRINT_STDERR_FMT(&quot;Exited with error code %d:\n\t&quot; Fmt &quot;\n&quot;, (Code),        \</span></div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="preprocessor">                     __VA_ARGS__);                                             \</span></div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="preprocessor">    exit((Code));</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="preprocessor">    exit((Code))</span></div>
 </div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="error_8h.html#a9c0b47872efb49f62c1de05d81e53e7c">  116</a></span><span class="preprocessor">#define THROW_ERROR(Code, Msg) THROW_ERROR_FMT(Code, &quot;%s&quot;, Msg)</span></div>
