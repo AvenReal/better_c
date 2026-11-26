@@ -67,7 +67,6 @@
  * @brief Define a Result struct and inline constructors under an explicit name.
  *
  * Generates a Result struct, payload union, and static inline constructor functions for @p Type using @p Name as the identifier.
- * Use this macro for multi-word types, enums, structs, unions, pointers, and `const`-qualified types.
  *
  * @param Type C object type stored in the `.ok` member.
  * @param Name Valid C identifier used to name `struct <Name>_result` and its
@@ -191,8 +190,7 @@
 /**
  * @brief Unwrap a named Result's error message into @p Var.
  *
- * Unwraps the error message from @p Expr into @p Var if @p Expr is an error Result.
- * If @p Expr is a success Result, terminates the process with @ref ERR_RESULT_IS_OK.
+ * Unwraps the error message from @p Expr into @p Var, or terminates the process with @ref ERR_RESULT_IS_OK if @p Expr succeeded.
  *
  * @param Type C object type of the Result's `.ok` payload (unused in
  * expansion).
@@ -222,8 +220,7 @@
 /**
  * @brief Unwrap a single-word Result's error message into @p Var.
  *
- * Unwraps the error message from @p Expr into @p Var for a single-word Result type.
- * If @p Expr is a success Result, terminates the process with @ref ERR_RESULT_IS_OK.
+ * Unwraps the error message from @p Expr into @p Var, or terminates the process with @ref ERR_RESULT_IS_OK if @p Expr succeeded.
  *
  * @param Type Single-identifier C type of the Result's payload and name.
  * @param Var  Name of an existing variable to receive the unwrapped error
@@ -244,8 +241,7 @@
 /**
  * @brief Unwrap a named Result into @p Var, running a custom handler on error.
  *
- * Unwraps the success value of @p Expr into @p Var, executing a custom error handler if @p Expr is an error.
- * If the error handler does not recover or transfer control, terminates the process with @ref ERR_RESULT_IS_ERR.
+ * Unwraps the success value of @p Expr into @p Var, executing a custom error handler on failure and terminating with @ref ERR_RESULT_IS_ERR if recovery fails.
  *
  * @param Type C type of the unwrapped variable @p Var (unused in expansion).
  * @param Var  Name of an existing variable of type @p Type to receive the
@@ -284,8 +280,7 @@
 /**
  * @brief Unwrap a single-word Result into @p Var, running a custom handler on error.
  *
- * Unwraps the success value of @p Expr into @p Var, executing a custom error handler if @p Expr evaluates to an error.
- * If the error handler does not recover or transfer control, terminates the process with @ref ERR_RESULT_IS_ERR.
+ * Unwraps the success value of @p Expr into @p Var, executing a custom error handler on failure and terminating with @ref ERR_RESULT_IS_ERR if recovery fails.
  *
  * @param Type Single-identifier C type of @p Var and the Result name.
  * @param Var  Name of an existing variable of type @p Type to receive the
@@ -354,8 +349,7 @@
 /**
  * @brief Unwrap a named Result into @p Var, terminating the process on error.
  *
- * Unwraps the success value of @p Expr into @p Var if successful.
- * If @p Expr returns an error, terminates the process with @ref ERR_RESULT_IS_ERR.
+ * Unwraps the success value of @p Expr into @p Var, or terminates the process with @ref ERR_RESULT_IS_ERR if @p Expr returns an error.
  *
  * @param Type C type of the unwrapped variable @p Var (unused in expansion).
  * @param Var  Name of an existing variable of type @p Type to receive the
@@ -381,8 +375,7 @@
 /**
  * @brief Unwrap a single-word Result into @p Var, terminating the process on error.
  *
- * Unwraps the success value of @p Expr into @p Var for a single-word Result type.
- * If @p Expr returns an error, terminates the process with @ref ERR_RESULT_IS_ERR.
+ * Unwraps the success value of @p Expr into @p Var, or terminates the process with @ref ERR_RESULT_IS_ERR if @p Expr returns an error.
  *
  * @param Type Single-identifier C type of @p Var and the Result name.
  * @param Var  Name of an existing variable of type @p Type to receive the

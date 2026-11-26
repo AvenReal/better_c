@@ -129,11 +129,11 @@ Macros</h2></td></tr>
 <tr class="memitem:a1f027784d7427e627ed2c94f0cc65b2d" id="r_a1f027784d7427e627ed2c94f0cc65b2d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1f027784d7427e627ed2c94f0cc65b2d">__FILE_NAME__</a>&#160;&#160;&#160;__FILE__</td></tr>
 <tr class="memdesc:a1f027784d7427e627ed2c94f0cc65b2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fallback basename macro when the compiler does not predefine <span class="tt"><a class="el" href="#a1f027784d7427e627ed2c94f0cc65b2d" title="Fallback basename macro when the compiler does not predefine __FILE_NAME__.">__FILE_NAME__</a></span>.  <br /></td></tr>
 <tr class="memitem:ae1103fea1e1b3c41ca3322d5389f7162" id="r_ae1103fea1e1b3c41ca3322d5389f7162"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae1103fea1e1b3c41ca3322d5389f7162">INFO</a>&#160;&#160;&#160;&quot;\xB[97m[\xB[37mINFO\xB[97m]&quot;</td></tr>
-<tr class="memdesc:ae1103fea1e1b3c41ca3322d5389f7162"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formatted ANSI prefix tag for informational messages.  <br /></td></tr>
+<tr class="memdesc:ae1103fea1e1b3c41ca3322d5389f7162"><td class="mdescLeft">&#160;</td><td class="mdescRight">ANSI color prefix tag for informational messages.  <br /></td></tr>
 <tr class="memitem:a5cb439d9f933fde4cf23caa370c030e7" id="r_a5cb439d9f933fde4cf23caa370c030e7"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5cb439d9f933fde4cf23caa370c030e7">WARNING</a>&#160;&#160;&#160;&quot;\xB[97m[\xB[33mINFO\xB[97m]&quot;</td></tr>
-<tr class="memdesc:a5cb439d9f933fde4cf23caa370c030e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formatted ANSI prefix tag for warning messages.  <br /></td></tr>
+<tr class="memdesc:a5cb439d9f933fde4cf23caa370c030e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">ANSI color prefix tag for warning messages.  <br /></td></tr>
 <tr class="memitem:a8fe83ac76edc595f6b98cd4a4127aed5" id="r_a8fe83ac76edc595f6b98cd4a4127aed5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8fe83ac76edc595f6b98cd4a4127aed5">ERROR</a>&#160;&#160;&#160;&quot;\xB[97m[\xB[31mINFO\xB[97m]&quot;</td></tr>
-<tr class="memdesc:a8fe83ac76edc595f6b98cd4a4127aed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formatted ANSI prefix tag for error messages.  <br /></td></tr>
+<tr class="memdesc:a8fe83ac76edc595f6b98cd4a4127aed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">ANSI color prefix tag for error messages.  <br /></td></tr>
 <tr class="memitem:aa41fccb6090350efec6c7a4d92f1dc95" id="r_aa41fccb6090350efec6c7a4d92f1dc95"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa41fccb6090350efec6c7a4d92f1dc95">PRINT_STDERR_FMT</a>(Type,  Fmt, ...)</td></tr>
 <tr class="memdesc:aa41fccb6090350efec6c7a4d92f1dc95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print a formatted diagnostic message to <span class="tt">stderr</span> with source location.  <br /></td></tr>
 <tr class="memitem:acdc36d75a63b399bd6cd69206cb2f339" id="r_acdc36d75a63b399bd6cd69206cb2f339"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#acdc36d75a63b399bd6cd69206cb2f339">PRINT_STDERR</a>(Type,  Msg)</td></tr>
@@ -187,7 +187,7 @@ Enumerations</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Fallback basename macro when the compiler does not predefine <span class="tt"><a class="el" href="#a1f027784d7427e627ed2c94f0cc65b2d" title="Fallback basename macro when the compiler does not predefine __FILE_NAME__.">__FILE_NAME__</a></span>. </p>
-<p>Defines a fallback alias to <span class="tt">__FILE__</span> when <span class="tt"><a class="el" href="#a1f027784d7427e627ed2c94f0cc65b2d" title="Fallback basename macro when the compiler does not predefine __FILE_NAME__.">__FILE_NAME__</a></span> is unavailable. </p>
+<p>Evaluates to <span class="tt">__FILE__</span> as a fallback when <span class="tt"><a class="el" href="#a1f027784d7427e627ed2c94f0cc65b2d" title="Fallback basename macro when the compiler does not predefine __FILE_NAME__.">__FILE_NAME__</a></span> is unavailable. </p>
 
 </div>
 </div>
@@ -284,8 +284,8 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Formatted ANSI prefix tag for error messages. </p>
-<p>Prepends error severity formatting to diagnostic log output. </p>
+<p>ANSI color prefix tag for error messages. </p>
+<p>Defines the formatted ANSI prefix string for error diagnostics. </p>
 
 </div>
 </div>
@@ -301,8 +301,8 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Formatted ANSI prefix tag for informational messages. </p>
-<p>Prepends informational severity formatting to diagnostic log output. </p>
+<p>ANSI color prefix tag for informational messages. </p>
+<p>Defines the formatted ANSI prefix string for informational diagnostics. </p>
 
 </div>
 </div>
@@ -338,7 +338,7 @@ Enumerations</h2></td></tr>
 </dl>
 <div class="fragment"><div class="line"><a class="code hl_define" href="#acdc36d75a63b399bd6cd69206cb2f339">PRINT_STDERR</a>(<a class="code hl_define" href="#ae1103fea1e1b3c41ca3322d5389f7162">INFO</a>, <span class="stringliteral">&quot;Something went wrong\n&quot;</span>);</div>
 <div class="ttc" id="aerror_8h_html_acdc36d75a63b399bd6cd69206cb2f339"><div class="ttname"><a href="#acdc36d75a63b399bd6cd69206cb2f339">PRINT_STDERR</a></div><div class="ttdeci">#define PRINT_STDERR(Type, Msg)</div><div class="ttdoc">Print a plain diagnostic message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:91</div></div>
-<div class="ttc" id="aerror_8h_html_ae1103fea1e1b3c41ca3322d5389f7162"><div class="ttname"><a href="#ae1103fea1e1b3c41ca3322d5389f7162">INFO</a></div><div class="ttdeci">#define INFO</div><div class="ttdoc">Formatted ANSI prefix tag for informational messages.</div><div class="ttdef"><b>Definition</b> error.h:46</div></div>
+<div class="ttc" id="aerror_8h_html_ae1103fea1e1b3c41ca3322d5389f7162"><div class="ttname"><a href="#ae1103fea1e1b3c41ca3322d5389f7162">INFO</a></div><div class="ttdeci">#define INFO</div><div class="ttdoc">ANSI color prefix tag for informational messages.</div><div class="ttdef"><b>Definition</b> error.h:46</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -446,7 +446,7 @@ Enumerations</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#aa41fccb6090350efec6c7a4d92f1dc95">PRINT_STDERR_FMT</a>(<a class="code hl_define" href="#a8fe83ac76edc595f6b98cd4a4127aed5">ERROR</a>, <span class="stringliteral">&quot;Exited with error code %d:\n\t&quot;</span> Fmt <span class="stringliteral">&quot;\n&quot;</span>, (Code), \</div>
 <div class="line">                 __VA_ARGS__);                                             \</div>
 <div class="line">exit((Code))</div>
-<div class="ttc" id="aerror_8h_html_a8fe83ac76edc595f6b98cd4a4127aed5"><div class="ttname"><a href="#a8fe83ac76edc595f6b98cd4a4127aed5">ERROR</a></div><div class="ttdeci">#define ERROR</div><div class="ttdoc">Formatted ANSI prefix tag for error messages.</div><div class="ttdef"><b>Definition</b> error.h:60</div></div>
+<div class="ttc" id="aerror_8h_html_a8fe83ac76edc595f6b98cd4a4127aed5"><div class="ttname"><a href="#a8fe83ac76edc595f6b98cd4a4127aed5">ERROR</a></div><div class="ttdeci">#define ERROR</div><div class="ttdoc">ANSI color prefix tag for error messages.</div><div class="ttdef"><b>Definition</b> error.h:60</div></div>
 </div><!-- fragment -->
 <p>Terminate the process with a formatted error message. </p>
 <p>Prints formatted error diagnostics with source location to <span class="tt">stderr</span> and terminates the process with <code class="param">Code</code>.</p>
@@ -576,7 +576,7 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#aa41fccb6090350efec6c7a4d92f1dc95">PRINT_STDERR_FMT</a>(<a class="code hl_define" href="#a5cb439d9f933fde4cf23caa370c030e7">WARNING</a>, Fmt, __VA_ARGS__)</div>
-<div class="ttc" id="aerror_8h_html_a5cb439d9f933fde4cf23caa370c030e7"><div class="ttname"><a href="#a5cb439d9f933fde4cf23caa370c030e7">WARNING</a></div><div class="ttdeci">#define WARNING</div><div class="ttdoc">Formatted ANSI prefix tag for warning messages.</div><div class="ttdef"><b>Definition</b> error.h:53</div></div>
+<div class="ttc" id="aerror_8h_html_a5cb439d9f933fde4cf23caa370c030e7"><div class="ttname"><a href="#a5cb439d9f933fde4cf23caa370c030e7">WARNING</a></div><div class="ttdeci">#define WARNING</div><div class="ttdoc">ANSI color prefix tag for warning messages.</div><div class="ttdef"><b>Definition</b> error.h:53</div></div>
 </div><!-- fragment -->
 <p>Print a formatted warning message to <span class="tt">stderr</span> with source location. </p>
 <p>Prints a warning severity tag, source location diagnostics, and formatted message to <span class="tt">stderr</span>.</p>
@@ -603,8 +603,8 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Formatted ANSI prefix tag for warning messages. </p>
-<p>Prepends warning severity formatting to diagnostic log output. </p>
+<p>ANSI color prefix tag for warning messages. </p>
+<p>Defines the formatted ANSI prefix string for warning diagnostics. </p>
 
 </div>
 </div>

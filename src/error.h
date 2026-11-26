@@ -19,7 +19,7 @@
  * @brief Fallback basename macro when the compiler does not predefine
  *        `__FILE_NAME__`.
  *
- * Defines a fallback alias to `__FILE__` when `__FILE_NAME__` is unavailable.
+ * Evaluates to `__FILE__` as a fallback when `__FILE_NAME__` is unavailable.
  */
 #    define __FILE_NAME__ __FILE__
 #endif /* !__FILE_NAME__ */
@@ -39,23 +39,23 @@ enum error_code
 };
 
 /**
- * @brief Formatted ANSI prefix tag for informational messages.
+ * @brief ANSI color prefix tag for informational messages.
  *
- * Prepends informational severity formatting to diagnostic log output.
+ * Defines the formatted ANSI prefix string for informational diagnostics.
  */
 #define INFO "\xB[97m[\xB[37mINFO\xB[97m]"
 
 /**
- * @brief Formatted ANSI prefix tag for warning messages.
+ * @brief ANSI color prefix tag for warning messages.
  *
- * Prepends warning severity formatting to diagnostic log output.
+ * Defines the formatted ANSI prefix string for warning diagnostics.
  */
 #define WARNING "\xB[97m[\xB[33mINFO\xB[97m]"
 
 /**
- * @brief Formatted ANSI prefix tag for error messages.
+ * @brief ANSI color prefix tag for error messages.
  *
- * Prepends error severity formatting to diagnostic log output.
+ * Defines the formatted ANSI prefix string for error diagnostics.
  */
 #define ERROR "\xB[97m[\xB[31mINFO\xB[97m]"
 

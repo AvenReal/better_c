@@ -94,6 +94,18 @@ static void child_print_stderr_fmt(void)
     exit(0);
 }
 
+static void child_print_stderr_fmt_warn(void)
+{
+    PRINT_STDERR_FMT(WARNING, "fmt warn print message: %s", "hello");
+    exit(0);
+}
+
+static void child_print_stderr_fmt_err(void)
+{
+    PRINT_STDERR_FMT(ERROR, "fmt err print message: %s", "hello");
+    exit(0);
+}
+
 static void child_throw_warning(void)
 {
     THROW_WARNING("plain warning message");
@@ -251,11 +263,13 @@ static void test_throwing_and_diagnostics(void)
     code = run_expect_exit(child_assert_fails, buf, sizeof(buf));
     assert(code == ERR_ASSERT_FAILED);
     assert(strstr(buf, "Assertion: (1 == 0) failed: assert plain message") != NULL);
+    assert(strstr(buf, ERROR) != NULL);
 
     /* Formatted ASSERT_FMT failure */
     code = run_expect_exit(child_assert_fmt_fails, buf, sizeof(buf));
     assert(code == ERR_ASSERT_FAILED);
     assert(strstr(buf, "Assertion: (1 == 0) failed: assert fmt message: 42") != NULL);
+    assert(strstr(buf, ERROR) != NULL);
 
     /* PRINT_STDERR */
     code = run_expect_exit(child_print_stderr, buf, sizeof(buf));
@@ -282,6 +296,18 @@ static void test_throwing_and_diagnostics(void)
     assert(strstr(buf, "fmt print message: hello") != NULL);
     assert(strstr(buf, "child_print_stderr_fmt") != NULL);
     assert(strstr(buf, INFO) != NULL);
+
+    code = run_expect_exit(child_print_stderr_fmt_warn, buf, sizeof(buf));
+    assert(code == 0);
+    assert(strstr(buf, "fmt warn print message: hello") != NULL);
+    assert(strstr(buf, "child_print_stderr_fmt_warn") != NULL);
+    assert(strstr(buf, WARNING) != NULL);
+
+    code = run_expect_exit(child_print_stderr_fmt_err, buf, sizeof(buf));
+    assert(code == 0);
+    assert(strstr(buf, "fmt err print message: hello") != NULL);
+    assert(strstr(buf, "child_print_stderr_fmt_err") != NULL);
+    assert(strstr(buf, ERROR) != NULL);
 
     /* THROW_WARNING */
     code = run_expect_exit(child_throw_warning, buf, sizeof(buf));
