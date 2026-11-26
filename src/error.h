@@ -18,6 +18,8 @@
 /**
  * @brief Fallback basename macro when the compiler does not predefine
  *        `__FILE_NAME__`.
+ *
+ * Defines a fallback alias to `__FILE__` when `__FILE_NAME__` is unavailable.
  */
 #    define __FILE_NAME__ __FILE__
 #endif /* !__FILE_NAME__ */
@@ -36,47 +38,155 @@ enum error_code
     ERR_UNKNOWN, /**< Unspecified or fallback error code. */
 };
 
+/**
+ * @brief Formatted ANSI prefix tag for informational messages.
+ *
+ * Prepends informational severity formatting to diagnostic log output.
+ */
 #define INFO "\xB[97m[\xB[37mINFO\xB[97m]"
+
+/**
+ * @brief Formatted ANSI prefix tag for warning messages.
+ *
+ * Prepends warning severity formatting to diagnostic log output.
+ */
 #define WARNING "\xB[97m[\xB[33mINFO\xB[97m]"
+
+/**
+ * @brief Formatted ANSI prefix tag for error messages.
+ *
+ * Prepends error severity formatting to diagnostic log output.
+ */
 #define ERROR "\xB[97m[\xB[31mINFO\xB[97m]"
 
 /**
  * @brief Print a formatted diagnostic message to `stderr` with source location.
  *
- * Prints source file name (`__FILE_NAME__`), function name (`__func__`),
- * line number (`__LINE__`), and the formatted message to `stderr`.
+ * Prints the message severity tag, source location diagnostics, and formatted message to `stderr`.
  *
- * @param Fmt printf-style format string.
- * @param ... Format arguments matching @p Fmt.
+ * @param Type Severity tag string prefix (e.g. @ref INFO, @ref WARNING, @ref ERROR).
+ * @param Fmt  `printf`-style format string.
+ * @param ...  Format arguments matching @p Fmt.
  *
  * @code{.c}
- * PRINT_STDERR_FMT("Invalid value: %d\n", val);
+ * PRINT_STDERR_FMT(INFO, "Invalid value: %d\n", val);
  * @endcode
  */
 #define PRINT_STDERR_FMT(Type, Fmt, ...)                                       \
     fprintf(stderr, Type "`%s` -> %s:%d : " Fmt, __FILE_NAME__, __func__,      \
             __LINE__, __VA_ARGS__)
 
+/**
+ * @brief Print a plain diagnostic message to `stderr` with source location.
+ *
+ * Prints the message severity tag, source location diagnostics, and plain message string to `stderr`.
+ *
+ * @param Type Severity tag string prefix (e.g. @ref INFO, @ref WARNING, @ref ERROR).
+ * @param Msg  Null-terminated message string to print.
+ *
+ * @code{.c}
+ * PRINT_STDERR(INFO, "Something went wrong\n");
+ * @endcode
+ */
 #define PRINT_STDERR(Type, Msg) PRINT_STDERR_FMT(Type, "%s", Msg)
 
+/**
+ * @brief Terminate the process with a formatted error message.
+ *
+ * Prints formatted error diagnostics with source location to `stderr` and terminates the process with @p Code.
+ *
+ * @param Code Exit status or @ref error_code value passed to `exit()`.
+ * @param Fmt  `printf`-style format string literal.
+ * @param ...  Format arguments matching @p Fmt.
+ *
+ * @warning Expands to multiple statements; enclose in `{ ... }` inside
+ *          unbraced `if`/`else`/`for`/`while` bodies.
+ *
+ * @code{.c}
+ * THROW_ERROR_FMT(ERR_INVALID_ARGUMENT, "Invalid index: %zu", idx);
+ * @endcode
+ */
 #define THROW_ERROR_FMT(Code, Fmt, ...)                                        \
     PRINT_STDERR_FMT(ERROR, "Exited with error code %d:\n\t" Fmt "\n", (Code), \
                      __VA_ARGS__);                                             \
     exit((Code))
+
+/**
+ * @brief Terminate the process with a plain error message string.
+ *
+ * Prints error diagnostics with source location to `stderr` and terminates the process with @p Code.
+ *
+ * @param Code Exit status or @ref error_code value passed to `exit()`.
+ * @param Msg  Null-terminated error message string.
+ *
+ * @warning Expands to multiple statements; enclose in `{ ... }` inside
+ *          unbraced `if`/`else`/`for`/`while` bodies.
+ *
+ * @code{.c}
+ * THROW_ERROR(ERR_MEMORY_ERROR, "Out of memory");
+ * @endcode
+ */
 #define THROW_ERROR(Code, Msg) THROW_ERROR_FMT(Code, "%s", Msg)
 
+/**
+ * @brief Print a formatted warning message to `stderr` with source location.
+ *
+ * Prints a warning severity tag, source location diagnostics, and formatted message to `stderr`.
+ *
+ * @param Fmt `printf`-style format string literal.
+ * @param ... Format arguments matching @p Fmt.
+ *
+ * @code{.c}
+ * THROW_WARNING_FMT("Deprecated usage: %s\n", name);
+ * @endcode
+ */
 #define THROW_WARNING_FMT(Fmt, ...) PRINT_STDERR_FMT(WARNING, Fmt, __VA_ARGS__)
+
+/**
+ * @brief Print a plain warning message to `stderr` with source location.
+ *
+ * Prints a warning severity tag, source location diagnostics, and plain message string to `stderr`.
+ *
+ * @param Msg Null-terminated warning message string.
+ *
+ * @code{.c}
+ * THROW_WARNING("Resource running low\n");
+ * @endcode
+ */
 #define THROW_WARNING(Msg) THROW_WARNING_FMT("%s", Msg)
 
+/**
+ * @brief Print a formatted informational message to `stderr` with source location.
+ *
+ * Prints an informational severity tag, source location diagnostics, and formatted message to `stderr`.
+ *
+ * @param Fmt Format string or specifier.
+ * @param ... Format arguments.
+ *
+ * @code{.c}
+ * THROW_INFO_FMT("%s\n", "Processing started");
+ * @endcode
+ */
 #define THROW_INFO_FMT(Fmt, ...) PRINT_STDERR_FMT(INFO, "%s", __VA_ARGS__)
 
+/**
+ * @brief Print a plain informational message to `stderr` with source location.
+ *
+ * Prints an informational severity tag, source location diagnostics, and plain message string to `stderr`.
+ *
+ * @param Msg Null-terminated informational message string.
+ *
+ * @code{.c}
+ * THROW_INFO("Operation succeeded\n");
+ * @endcode
+ */
 #define THROW_INFO(Msg) THROW_INFO_FMT("%s", Msg)
+
 /**
  * @brief Assert that a condition is true, terminating with formatted
  * diagnostics if false.
  *
- * If @p Cond evaluates to false (zero), prints diagnostics to `stderr` and
- * terminates the process with @ref ERR_ASSERT_FAILED via @ref THROW_ERROR_FMT.
+ * Evaluates @p Cond and, if false, prints diagnostics to `stderr` and terminates the process with @ref ERR_ASSERT_FAILED.
  *
  * @param Cond Expression evaluating to a boolean condition.
  * @param Fmt  `printf`-style format string literal describing the assertion
@@ -102,7 +212,7 @@ enum error_code
  * @brief Assert that a condition is true, terminating with a message string if
  * false.
  *
- * Shorthand for `ASSERT_FMT(Cond, "%s", Msg)`.
+ * Evaluates @p Cond and, if false, prints diagnostics and @p Msg to `stderr` before terminating the process with @ref ERR_ASSERT_FAILED.
  *
  * @param Cond Expression evaluating to a boolean condition.
  * @param Msg  Null-terminated error message string describing the failure.

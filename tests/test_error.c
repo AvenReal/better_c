@@ -72,13 +72,49 @@ static void child_assert_fmt_fails(void)
 
 static void child_print_stderr(void)
 {
-    PRINT_STDERR("plain print message");
+    PRINT_STDERR(INFO, "plain print message");
+    exit(0);
+}
+
+static void child_print_stderr_warn(void)
+{
+    PRINT_STDERR(WARNING, "plain warn print message");
+    exit(0);
+}
+
+static void child_print_stderr_err(void)
+{
+    PRINT_STDERR(ERROR, "plain err print message");
     exit(0);
 }
 
 static void child_print_stderr_fmt(void)
 {
-    PRINT_STDERR_FMT("fmt print message: %s", "hello");
+    PRINT_STDERR_FMT(INFO, "fmt print message: %s", "hello");
+    exit(0);
+}
+
+static void child_throw_warning(void)
+{
+    THROW_WARNING("plain warning message");
+    exit(0);
+}
+
+static void child_throw_warning_fmt(void)
+{
+    THROW_WARNING_FMT("fmt warning message: %s", "hello");
+    exit(0);
+}
+
+static void child_throw_info(void)
+{
+    THROW_INFO("plain info message");
+    exit(0);
+}
+
+static void child_throw_info_fmt(void)
+{
+    THROW_INFO_FMT("%s", "fmt info message");
     exit(0);
 }
 
@@ -109,6 +145,9 @@ static void test_error_codes(void)
     assert(ERR_RESULT_IS_OK != 0);
     assert(ERR_UNKNOWN != 0);
     assert(sizeof(__FILE_NAME__) > 0);
+    assert(sizeof(INFO) > 0);
+    assert(sizeof(WARNING) > 0);
+    assert(sizeof(ERROR) > 0);
 }
 
 static void test_assert_success(void)
@@ -189,12 +228,14 @@ static void test_throwing_and_diagnostics(void)
     assert(strstr(buf, "plain message") != NULL);
     assert(strstr(buf, "child_throw_plain") != NULL);
     assert(strstr(buf, "Exited with error code") != NULL);
+    assert(strstr(buf, ERROR) != NULL);
 
     /* Formatted THROW_ERROR_FMT */
     code = run_expect_exit(child_throw_fmt, buf, sizeof(buf));
     assert(code == ERR_INVALID_ARGUMENT);
     assert(strstr(buf, "formatted code: 123") != NULL);
     assert(strstr(buf, "child_throw_fmt") != NULL);
+    assert(strstr(buf, ERROR) != NULL);
 
     /* Evaluation of Code expression in THROW_ERROR (evaluated twice in current THROW_ERROR_FMT macro) */
     side_effect_calls = 0;
@@ -221,12 +262,54 @@ static void test_throwing_and_diagnostics(void)
     assert(code == 0);
     assert(strstr(buf, "plain print message") != NULL);
     assert(strstr(buf, "child_print_stderr") != NULL);
+    assert(strstr(buf, INFO) != NULL);
+
+    code = run_expect_exit(child_print_stderr_warn, buf, sizeof(buf));
+    assert(code == 0);
+    assert(strstr(buf, "plain warn print message") != NULL);
+    assert(strstr(buf, "child_print_stderr_warn") != NULL);
+    assert(strstr(buf, WARNING) != NULL);
+
+    code = run_expect_exit(child_print_stderr_err, buf, sizeof(buf));
+    assert(code == 0);
+    assert(strstr(buf, "plain err print message") != NULL);
+    assert(strstr(buf, "child_print_stderr_err") != NULL);
+    assert(strstr(buf, ERROR) != NULL);
 
     /* PRINT_STDERR_FMT */
     code = run_expect_exit(child_print_stderr_fmt, buf, sizeof(buf));
     assert(code == 0);
     assert(strstr(buf, "fmt print message: hello") != NULL);
     assert(strstr(buf, "child_print_stderr_fmt") != NULL);
+    assert(strstr(buf, INFO) != NULL);
+
+    /* THROW_WARNING */
+    code = run_expect_exit(child_throw_warning, buf, sizeof(buf));
+    assert(code == 0);
+    assert(strstr(buf, "plain warning message") != NULL);
+    assert(strstr(buf, "child_throw_warning") != NULL);
+    assert(strstr(buf, WARNING) != NULL);
+
+    /* THROW_WARNING_FMT */
+    code = run_expect_exit(child_throw_warning_fmt, buf, sizeof(buf));
+    assert(code == 0);
+    assert(strstr(buf, "fmt warning message: hello") != NULL);
+    assert(strstr(buf, "child_throw_warning_fmt") != NULL);
+    assert(strstr(buf, WARNING) != NULL);
+
+    /* THROW_INFO */
+    code = run_expect_exit(child_throw_info, buf, sizeof(buf));
+    assert(code == 0);
+    assert(strstr(buf, "plain info message") != NULL);
+    assert(strstr(buf, "child_throw_info") != NULL);
+    assert(strstr(buf, INFO) != NULL);
+
+    /* THROW_INFO_FMT */
+    code = run_expect_exit(child_throw_info_fmt, buf, sizeof(buf));
+    assert(code == 0);
+    assert(strstr(buf, "fmt info message") != NULL);
+    assert(strstr(buf, "child_throw_info_fmt") != NULL);
+    assert(strstr(buf, INFO) != NULL);
 }
 
 int main(void)

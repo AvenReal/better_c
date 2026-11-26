@@ -17,8 +17,7 @@
 /**
  * @brief Expand to the Result struct type name associated with @p Name.
  *
- * Expands to `struct <Name>_result`, previously defined with
- * @ref DEFINE_RESULT or @ref DEFINE_RESULT_NAMED.
+ * Produces the `struct <Name>_result` type name for the specified Result identifier.
  *
  * @param Name Identifier suffix of the defined Result type.
  *
@@ -32,8 +31,7 @@
 /**
  * @brief Expand to the Result payload union type name associated with @p Name.
  *
- * Expands to `union <Name>_result_union`, defined with
- * @ref DEFINE_RESULT_UNION, @ref DEFINE_RESULT, or @ref DEFINE_RESULT_NAMED.
+ * Produces the `union <Name>_result_union` payload type name for the specified Result identifier.
  *
  * @param Name Identifier suffix of the defined Result type.
  *
@@ -44,12 +42,9 @@
 #define RESULT_UNION(Name) union Name##_result_union
 
 /**
- * @brief Define the payload union type for a Result holding @p Type or an error
- * message.
+ * @brief Define the payload union type for a Result holding @p Type or an error message.
  *
- * Generates `union <Name>_result_union` with members:
- * - `Type ok`: Payload value on success.
- * - `const char *err`: Error message string on failure.
+ * Generates `union <Name>_result_union` with `.ok` of type @p Type and `.err` of type `const char *`.
  *
  * @param Name Identifier suffix of the Result type.
  * @param Type C object type stored in the `.ok` member.
@@ -71,17 +66,8 @@
 /**
  * @brief Define a Result struct and inline constructors under an explicit name.
  *
- * Generates:
- * - `union <Name>_result_union` with `Type ok` and `const char *err` via @ref
- * DEFINE_RESULT_UNION
- * - `struct <Name>_result` with `enum error_code status` and
- * `RESULT_UNION(Name) value`
- * - `static inline RESULT(Name) <Name>_result_ok(Type value)`
- * - `static inline RESULT(Name) <Name>_result_err(enum error_code code, const
- * char *error_msg)` (coercing `ERR_NO_ERROR` to `ERR_UNKNOWN`)
- *
- * Use this macro for multi-word types, enums, structs, unions, pointers,
- * struct pointers, pointer-to-pointers, and `const`-qualified types.
+ * Generates a Result struct, payload union, and static inline constructor functions for @p Type using @p Name as the identifier.
+ * Use this macro for multi-word types, enums, structs, unions, pointers, and `const`-qualified types.
  *
  * @param Type C object type stored in the `.ok` member.
  * @param Name Valid C identifier used to name `struct <Name>_result` and its
@@ -125,7 +111,7 @@
 /**
  * @brief Define a Result struct and inline constructors for a single-word type.
  *
- * Shorthand for `DEFINE_RESULT_NAMED(Type, Type)`.
+ * Generates a Result struct, payload union, and inline constructor functions using @p Type as both payload type and identifier.
  *
  * @param Type Single-identifier C type (e.g. `int`, `double`, `size_t`).
  *
@@ -141,6 +127,8 @@
 
 /**
  * @brief Construct a successful `RESULT(Name)` holding @p Value.
+ *
+ * Returns a success Result containing @p Value with status @ref ERR_NO_ERROR.
  *
  * @param Name  Result type name passed to @ref DEFINE_RESULT or
  *              @ref DEFINE_RESULT_NAMED.
@@ -158,8 +146,7 @@
 /**
  * @brief Construct an error `RESULT(Name)` with an error code and message.
  *
- * If @p Code is `ERR_NO_ERROR`, `.status` is automatically coerced to
- * `ERR_UNKNOWN`.
+ * Returns an error Result containing @p Message and @p Code, coercing @ref ERR_NO_ERROR to @ref ERR_UNKNOWN.
  *
  * @param Name    Result type name passed to @ref DEFINE_RESULT or
  *                @ref DEFINE_RESULT_NAMED.
@@ -176,7 +163,7 @@
 /**
  * @brief Check whether a Result value represents success.
  *
- * Variadic so compound literals containing commas can be passed directly.
+ * Evaluates to non-zero if the Result status is @ref ERR_NO_ERROR, or zero otherwise.
  *
  * @param ... Expression evaluating to a `RESULT(...)` value.
  * @return Non-zero (`1`) if `.status == ERR_NO_ERROR`, `0` otherwise.
@@ -190,7 +177,7 @@
 /**
  * @brief Check whether a Result value represents an error.
  *
- * Variadic so compound literals containing commas can be passed directly.
+ * Evaluates to non-zero if the Result status indicates an error, or zero otherwise.
  *
  * @param ... Expression evaluating to a `RESULT(...)` value.
  * @return Non-zero (`1`) if `.status != ERR_NO_ERROR`, `0` otherwise.
@@ -204,10 +191,8 @@
 /**
  * @brief Unwrap a named Result's error message into @p Var.
  *
- * Statement macro that evaluates @p Expr into `RESULT(Name) <Var>_result`.
- * If `<Var>_result` is an OK Result, terminates the process via @ref
- * THROW_ERROR with `ERR_RESULT_IS_OK`. Otherwise, assigns
- * `<Var>_result.value.err` to the existing variable @p Var.
+ * Unwraps the error message from @p Expr into @p Var if @p Expr is an error Result.
+ * If @p Expr is a success Result, terminates the process with @ref ERR_RESULT_IS_OK.
  *
  * @param Type C object type of the Result's `.ok` payload (unused in
  * expansion).
@@ -237,11 +222,8 @@
 /**
  * @brief Unwrap a single-word Result's error message into @p Var.
  *
- * Shorthand for `GET_RESULT_ERR_NAMED(Type, Var, Expr, Type)`.
- * Statement macro that evaluates @p Expr into `RESULT(Type) <Var>_result`.
- * If `<Var>_result` is an OK Result, terminates the process via @ref
- * THROW_ERROR with `ERR_RESULT_IS_OK`. Otherwise, assigns
- * `<Var>_result.value.err` to the existing variable @p Var.
+ * Unwraps the error message from @p Expr into @p Var for a single-word Result type.
+ * If @p Expr is a success Result, terminates the process with @ref ERR_RESULT_IS_OK.
  *
  * @param Type Single-identifier C type of the Result's payload and name.
  * @param Var  Name of an existing variable to receive the unwrapped error
@@ -262,17 +244,8 @@
 /**
  * @brief Unwrap a named Result into @p Var, running a custom handler on error.
  *
- * Statement macro that evaluates @p Expr once into `RESULT(Name) <Var>_result`,
- * executes `...` if `<Var>_result` is an error, asserts that `<Var>_result` is
- * no longer an error (terminating via @ref THROW_ERROR with
- * `ERR_RESULT_IS_ERR` otherwise), and assigns `<Var>_result.value.ok` to the
- * existing variable @p Var.
- *
- * Inside the error handler, `<Var>_result.status` and `<Var>_result.value.err`
- * are available. The handler must either transfer control (`return`, `break`,
- * `continue`, `goto`, @ref THROW_ERROR, @ref THROW_ERROR_FMT) or recover by
- * setting `<Var>_result.status = ERR_NO_ERROR` and `<Var>_result.value.ok =
- * ...` (e.g. via @ref RESULT_OK).
+ * Unwraps the success value of @p Expr into @p Var, executing a custom error handler if @p Expr is an error.
+ * If the error handler does not recover or transfer control, terminates the process with @ref ERR_RESULT_IS_ERR.
  *
  * @param Type C type of the unwrapped variable @p Var (unused in expansion).
  * @param Var  Name of an existing variable of type @p Type to receive the
@@ -309,21 +282,10 @@
     Var = Var##_result.value.ok;
 
 /**
- * @brief Unwrap a single-word Result into @p Var, running a custom handler on
- *        error.
+ * @brief Unwrap a single-word Result into @p Var, running a custom handler on error.
  *
- * Shorthand for `GET_RESULT_OK_NAMED_OR_ELSE(Type, Var, Expr, Type, ...)`.
- * Statement macro that evaluates @p Expr once into `RESULT(Type) <Var>_result`,
- * executes `...` if `<Var>_result` is an error, asserts that `<Var>_result` is
- * no longer an error (terminating via @ref THROW_ERROR with
- * `ERR_RESULT_IS_ERR` otherwise), and assigns `<Var>_result.value.ok` to the
- * existing variable @p Var.
- *
- * Inside the error handler, `<Var>_result.status` and `<Var>_result.value.err`
- * are available. The handler must either transfer control (`return`, `break`,
- * `continue`, `goto`, @ref THROW_ERROR, @ref THROW_ERROR_FMT) or recover by
- * setting `<Var>_result.status = ERR_NO_ERROR` and `<Var>_result.value.ok =
- * ...` (e.g. via @ref RESULT_OK).
+ * Unwraps the success value of @p Expr into @p Var, executing a custom error handler if @p Expr evaluates to an error.
+ * If the error handler does not recover or transfer control, terminates the process with @ref ERR_RESULT_IS_ERR.
  *
  * @param Type Single-identifier C type of @p Var and the Result name.
  * @param Var  Name of an existing variable of type @p Type to receive the
@@ -346,12 +308,9 @@
     GET_RESULT_OK_NAMED_OR_ELSE(Type, Var, Expr, Type, __VA_ARGS__)
 
 /**
- * @brief Unwrap a named Result into @p Var, or use a fallback expression on
- *        error.
+ * @brief Unwrap a named Result into @p Var, or use a fallback expression on error.
  *
- * Statement macro that evaluates @p Expr once into `RESULT(Name) <Var>_result`
- * and declares `Type Var` initialized with `<Var>_result.value.ok` on success
- * or the lazily evaluated fallback expression `...` on error.
+ * Declares and initializes @p Var with the success value of @p Expr, or evaluates a fallback expression if @p Expr produces an error.
  *
  * @param Type C type of the unwrapped variable @p Var.
  * @param Var  Name of the variable to declare for the unwrapped value.
@@ -373,13 +332,9 @@
         RESULT_IS_OK(Var##_result) ? Var##_result.value.ok : (__VA_ARGS__);
 
 /**
- * @brief Unwrap a single-word Result into @p Var, or use a fallback expression
- *        on error.
+ * @brief Unwrap a single-word Result into @p Var, or use a fallback expression on error.
  *
- * Shorthand for `GET_RESULT_OK_NAMED_OR(Type, Var, Expr, Type, ...)`.
- * Statement macro that evaluates @p Expr once into `RESULT(Type) <Var>_result`
- * and declares `Type Var` initialized with `<Var>_result.value.ok` on success
- * or the lazily evaluated fallback expression `...` on error.
+ * Declares and initializes @p Var with the success value of @p Expr, or evaluates a fallback expression if @p Expr produces an error.
  *
  * @param Type Single-identifier C type of @p Var and the Result name.
  * @param Var  Name of the variable to declare for the unwrapped value.
@@ -399,8 +354,8 @@
 /**
  * @brief Unwrap a named Result into @p Var, terminating the process on error.
  *
- * Calls @ref THROW_ERROR with `ERR_RESULT_IS_ERR` if @p Expr returns an error.
- * Otherwise, assigns `<Var>_result.value.ok` to the existing variable @p Var.
+ * Unwraps the success value of @p Expr into @p Var if successful.
+ * If @p Expr returns an error, terminates the process with @ref ERR_RESULT_IS_ERR.
  *
  * @param Type C type of the unwrapped variable @p Var (unused in expansion).
  * @param Var  Name of an existing variable of type @p Type to receive the
@@ -424,13 +379,10 @@
                     " returned an error.");)
 
 /**
- * @brief Unwrap a single-word Result into @p Var, terminating the process on
- *        error.
+ * @brief Unwrap a single-word Result into @p Var, terminating the process on error.
  *
- * Shorthand for `GET_RESULT_OK_NAMED(Type, Var, Expr, Type)`.
- * Statement macro that evaluates @p Expr into `RESULT(Type) <Var>_result`.
- * Calls @ref THROW_ERROR with `ERR_RESULT_IS_ERR` if @p Expr returns an error.
- * Otherwise, assigns `<Var>_result.value.ok` to the existing variable @p Var.
+ * Unwraps the success value of @p Expr into @p Var for a single-word Result type.
+ * If @p Expr returns an error, terminates the process with @ref ERR_RESULT_IS_ERR.
  *
  * @param Type Single-identifier C type of @p Var and the Result name.
  * @param Var  Name of an existing variable of type @p Type to receive the
