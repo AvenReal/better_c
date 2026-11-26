@@ -36,6 +36,10 @@ enum error_code
     ERR_UNKNOWN, /**< Unspecified or fallback error code. */
 };
 
+#define INFO "\xB[97m[\xB[37mINFO\xB[97m]"
+#define WARNING "\xB[97m[\xB[33mINFO\xB[97m]"
+#define ERROR "\xB[97m[\xB[31mINFO\xB[97m]"
+
 /**
  * @brief Print a formatted diagnostic message to `stderr` with source location.
  *
@@ -49,72 +53,24 @@ enum error_code
  * PRINT_STDERR_FMT("Invalid value: %d\n", val);
  * @endcode
  */
-#define PRINT_STDERR_FMT(Fmt, ...)                                             \
-    fprintf(stderr, "Error message from `%s` -> %s:%d : " Fmt, __FILE_NAME__,  \
-            __func__, __LINE__, __VA_ARGS__)
+#define PRINT_STDERR_FMT(Type, Fmt, ...)                                       \
+    fprintf(stderr, Type "`%s` -> %s:%d : " Fmt, __FILE_NAME__, __func__,      \
+            __LINE__, __VA_ARGS__)
 
-/**
- * @brief Print a plain diagnostic message to `stderr` with source location.
- *
- * Expands to `PRINT_STDERR_FMT("%s", Msg)` to print messages safely without
- * format string interpretation.
- *
- * @param Msg Null-terminated message string to print.
- *
- * @code{.c}
- * PRINT_STDERR("Something went wrong\n");
- * @endcode
- */
-#define PRINT_STDERR(Msg) PRINT_STDERR_FMT("%s", Msg)
+#define PRINT_STDERR(Type, Msg) PRINT_STDERR_FMT(Type, "%s", Msg)
 
-/**
- * @brief Terminate the process with a `printf`-style formatted error message.
- *
- * Prints the source file name, function name, line number, exit code, and
- * formatted message to `stderr`, then terminates the process with @p Code via
- * `exit()`.
- *
- * @param Code Exit status or @ref error_code value. Evaluated multiple times
- *             (once for logging, once for exit).
- * @param Fmt  `printf`-style format string literal.
- * @param ...  One or more arguments corresponding to format specifiers in
- *             @p Fmt.
- *
- * @note For plain messages without format arguments, use @ref THROW_ERROR.
- *
- * @warning Expands to multiple statements; enclose in `{ ... }` inside
- *          unbraced `if`/`else`/`for`/`while` bodies.
- *
- * @code{.c}
- * THROW_ERROR_FMT(ERR_INVALID_ARGUMENT, "Invalid index: %zu", idx);
- * THROW_ERROR_FMT(res.status, "Operation failed: %s", res.value.err);
- * @endcode
- */
 #define THROW_ERROR_FMT(Code, Fmt, ...)                                        \
-    PRINT_STDERR_FMT("Exited with error code %d:\n\t" Fmt "\n", (Code),        \
+    PRINT_STDERR_FMT(ERROR, "Exited with error code %d:\n\t" Fmt "\n", (Code), \
                      __VA_ARGS__);                                             \
     exit((Code))
-
-/**
- * @brief Terminate the process with a plain error message string.
- *
- * Expands to `THROW_ERROR_FMT(Code, "%s", Msg)` so runtime strings are
- * printed safely without format-string interpretation.
- *
- * @param Code Exit status or @ref error_code value. Evaluated multiple times
- *             (once for logging, once for exit).
- * @param Msg  Null-terminated error message string (`const char *`).
- *
- * @warning Expands to multiple statements; enclose in `{ ... }` inside
- *          unbraced `if`/`else`/`for`/`while` bodies.
- *
- * @code{.c}
- * THROW_ERROR(ERR_MEMORY_ERROR, "Out of memory");
- * THROW_ERROR(res.status, res.value.err);
- * @endcode
- */
 #define THROW_ERROR(Code, Msg) THROW_ERROR_FMT(Code, "%s", Msg)
 
+#define THROW_WARNING_FMT(Fmt, ...) PRINT_STDERR_FMT(WARNING, Fmt, __VA_ARGS__)
+#define THROW_WARNING(Msg) THROW_WARNING_FMT("%s", Msg)
+
+#define THROW_INFO_FMT(Fmt, ...) PRINT_STDERR_FMT(INFO, "%s", __VA_ARGS__)
+
+#define THROW_INFO(Msg) THROW_INFO_FMT("%s", Msg)
 /**
  * @brief Assert that a condition is true, terminating with formatted
  * diagnostics if false.

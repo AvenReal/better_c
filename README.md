@@ -2,7 +2,7 @@
 
 ## Goal of the Project
 
-`better_c` is a lightweight, header-only C11 macro library designed to bring modern, robust language ergonomics to C projects. Its primary goal is to provide expressive fatal error reporting, location-aware assertions, and Rust-inspired typed `Result` error handling without requiring `typedef` definitions, heap allocations, or external runtime dependencies.
+`better_c` is a lightweight, header-only C99 macro library designed to bring modern, robust language ergonomics to C projects. Its primary goal is to provide expressive fatal error reporting, location-aware assertions, and Rust-inspired typed `Result` error handling without requiring `typedef` definitions, heap allocations, or external runtime dependencies.
 
 ## Documentation
 

@@ -209,8 +209,10 @@
  * THROW_ERROR with `ERR_RESULT_IS_OK`. Otherwise, assigns
  * `<Var>_result.value.err` to the existing variable @p Var.
  *
- * @param Type C object type of the Result's `.ok` payload (unused in expansion).
- * @param Var  Name of an existing variable to receive the unwrapped error message (`const char *`).
+ * @param Type C object type of the Result's `.ok` payload (unused in
+ * expansion).
+ * @param Var  Name of an existing variable to receive the unwrapped error
+ * message (`const char *`).
  * @param Expr Expression yielding a `RESULT(Name)`.
  * @param Name Result type name passed to @ref DEFINE_RESULT_NAMED.
  *
@@ -242,7 +244,8 @@
  * `<Var>_result.value.err` to the existing variable @p Var.
  *
  * @param Type Single-identifier C type of the Result's payload and name.
- * @param Var  Name of an existing variable to receive the unwrapped error message (`const char *`).
+ * @param Var  Name of an existing variable to receive the unwrapped error
+ * message (`const char *`).
  * @param Expr Expression yielding a `RESULT(Type)`.
  *
  * @warning Expands to multiple statements; enclose in `{ ... }` inside
@@ -272,7 +275,8 @@
  * ...` (e.g. via @ref RESULT_OK).
  *
  * @param Type C type of the unwrapped variable @p Var (unused in expansion).
- * @param Var  Name of an existing variable of type @p Type to receive the unwrapped value.
+ * @param Var  Name of an existing variable of type @p Type to receive the
+ * unwrapped value.
  * @param Expr Expression returning `RESULT(Name)`.
  * @param Name Result type name passed to @ref DEFINE_RESULT_NAMED.
  * @param ...  Error-handling statement or block executed when @p Expr fails.
@@ -322,7 +326,8 @@
  * ...` (e.g. via @ref RESULT_OK).
  *
  * @param Type Single-identifier C type of @p Var and the Result name.
- * @param Var  Name of an existing variable of type @p Type to receive the unwrapped value.
+ * @param Var  Name of an existing variable of type @p Type to receive the
+ * unwrapped value.
  * @param Expr Expression returning `RESULT(Type)`.
  * @param ...  Error-handling statement or block executed when @p Expr fails.
  *
@@ -398,7 +403,8 @@
  * Otherwise, assigns `<Var>_result.value.ok` to the existing variable @p Var.
  *
  * @param Type C type of the unwrapped variable @p Var (unused in expansion).
- * @param Var  Name of an existing variable of type @p Type to receive the unwrapped value.
+ * @param Var  Name of an existing variable of type @p Type to receive the
+ * unwrapped value.
  * @param Expr Expression returning `RESULT(Name)`.
  * @param Name Result type name passed to @ref DEFINE_RESULT_NAMED.
  *
@@ -427,7 +433,8 @@
  * Otherwise, assigns `<Var>_result.value.ok` to the existing variable @p Var.
  *
  * @param Type Single-identifier C type of @p Var and the Result name.
- * @param Var  Name of an existing variable of type @p Type to receive the unwrapped value.
+ * @param Var  Name of an existing variable of type @p Type to receive the
+ * unwrapped value.
  * @param Expr Expression returning `RESULT(Type)`.
  *
  * @warning Expands to multiple statements; enclose in `{ ... }` inside
