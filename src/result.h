@@ -213,7 +213,7 @@
  *
  * @code{.c}
  * struct point *p;
- * RESULT_NAMED_UNWRAP_OR_ELSE(struct point *, p, alloc_point(1, 2), point_ptr,
+ * RESULT_UNWRAP_OR_ELSE(struct point *, p, alloc_point(1, 2), point_ptr,
  * {
  *     fprintf(stderr, "Error (%d): %s\n", (int)p_result.status,
  *             p_result.value.err);
@@ -221,7 +221,7 @@
  * })
  * @endcode
  */
-#define RESULT_NAMED_UNWRAP_OR_ELSE(Var, Expr, Name, ...)                      \
+#define RESULT_UNWRAP_OR_ELSE(Name, Var, Expr, ...)                            \
     RESULT(Name) Var##_result = (Expr);                                        \
     if (RESULT_IS_ERR(Var##_result))                                           \
     {                                                                          \
@@ -236,34 +236,6 @@
             Var##_result.value.err);                                           \
     }                                                                          \
     Var = Var##_result.value.ok;
-
-/**
- * @brief Unwrap a single-word Result into @p Var, running a custom handler on
- * error.
- *
- * Unwraps the success value of @p Expr into @p Var, executing a custom error
- * handler on failure and terminating with @ref ERR_RESULT_IS_ERR if recovery
- * fails.
- *
- * @param Type Single-identifier C type of @p Var and the Result name.
- * @param Var  Name of an existing variable of type @p Type to receive the
- * unwrapped value.
- * @param Expr Expression returning `RESULT(Type)`.
- * @param ...  Error-handling statement or block executed when @p Expr fails.
- *
- * @warning Expands to multiple statements; enclose in `{ ... }` inside
- *          unbraced `if`/`else`/`for`/`while` bodies, and omit a trailing `;`.
- *
- * @code{.c}
- * int q;
- * RESULT_UNWRAP_OR_ELSE(int, q, divide(10, 0), {
- *     THROW_ERROR_FMT(q_result.status, "divide failed: %s",
- *                     q_result.value.err);
- * })
- * @endcode
- */
-#define RESULT_UNWRAP_OR_ELSE(Var, Expr, ...)                                  \
-    RESULT_NAMED_UNWRAP_OR_ELSE(Type, Var, Expr, Type, __VA_ARGS__)
 
 /**
  * @brief Unwrap a named Result into @p Var, or use a fallback expression on
@@ -282,35 +254,13 @@
  *          unbraced `if`/`else`/`for`/`while` bodies, and omit a trailing `;`.
  *
  * @code{.c}
- * RESULT_NAMED_UNWRAP_OR(struct point, pt, make_point_err(), point,
+ * RESULT_UNWRAP_OR(struct point, pt, make_point_err(), point,
  *                        (struct point){ .x = 0, .y = 0 })
  * @endcode
  */
-#define RESULT_NAMED_UNWRAP_OR(Var, Expr, Name, ...)                           \
+#define RESULT_UNWRAP_OR(Name, Var, Expr, ...)                                 \
     RESULT(Name) Var##_result = (Expr);                                        \
     Var = RESULT_IS_OK(Var##_result) ? Var##_result.value.ok : (__VA_ARGS__);
-
-/**
- * @brief Unwrap a single-word Result into @p Var, or use a fallback expression
- * on error.
- *
- * Declares and initializes @p Var with the success value of @p Expr, or
- * evaluates a fallback expression if @p Expr produces an error.
- *
- * @param Type Single-identifier C type of @p Var and the Result name.
- * @param Var  Name of the variable to declare for the unwrapped value.
- * @param Expr Expression returning `RESULT(Type)`.
- * @param ...  Fallback expression evaluated only if @p Expr returns an error.
- *
- * @warning Expands to multiple statements; enclose in `{ ... }` inside
- *          unbraced `if`/`else`/`for`/`while` bodies, and omit a trailing `;`.
- *
- * @code{.c}
- * RESULT_UNWRAP_OR(int, safe_div, divide(10, 0), -1)
- * @endcode
- */
-#define RESULT_UNWRAP_OR(Var, Expr, ...)                                       \
-    RESULT_NAMED_UNWRAP_OR(Type, Var, Expr, Type, __VA_ARGS__)
 
 /**
  * @brief Unwrap a named Result into @p Var, terminating the process on error.
@@ -329,37 +279,15 @@
  *
  * @code{.c}
  * struct point pt;
- * RESULT_NAMED_UNWRAP(struct point, pt, make_point(3, 4), point)
+ * RESULT_UNWRAP(struct point, pt, make_point(3, 4), point)
  * @endcode
  */
-#define RESULT_NAMED_UNWRAP(Var, Expr, Name)                                   \
-    RESULT_NAMED_UNWRAP_OR_ELSE(                                               \
+#define RESULT_UNWRAP(Name, Var, Expr)                                         \
+    RESULT_UNWRAP_OR_ELSE(                                                     \
         Type, Var, Expr, Name,                                                 \
         THROW_ERROR_FMT(ERR_RESULT_IS_ERR,                                     \
                         "Tried to get result value but " #Expr                 \
                         " returned an error with message: %s",                 \
                         Var##_result.value.err);)
-
-/**
- * @brief Unwrap a single-word Result into @p Var, terminating the process on
- * error.
- *
- * Unwraps the success value of @p Expr into @p Var, or terminates the process
- * with @ref ERR_RESULT_IS_ERR if @p Expr returns an error.
- *
- * @param Type Single-identifier C type of @p Var and the Result name.
- * @param Var  Name of an existing variable of type @p Type to receive the
- * unwrapped value.
- * @param Expr Expression returning `RESULT(Type)`.
- *
- * @warning Expands to multiple statements; enclose in `{ ... }` inside
- *          unbraced `if`/`else`/`for`/`while` bodies, and omit a trailing `;`.
- *
- * @code{.c}
- * int quotient;
- * RESULT_UNWRAP(int, quotient, divide(10, 2))
- * @endcode
- */
-#define RESULT_UNWRAP(Var, Expr) RESULT_NAMED_UNWRAP(Type, Var, Expr, Type)
 
 #endif /* !BETTER_C_RESULT_H */

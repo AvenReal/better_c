@@ -81,7 +81,7 @@ int main(void)
   - `RESULT_IS_OK(...)`: Checks if `.status == ERR_NO_ERROR`.
   - `RESULT_IS_ERR(...)`: Checks if `.status != ERR_NO_ERROR`.
 - **Unwrapping & Pattern Matching**:
-  - `RESULT_UNWRAP(Type, Var, Expr)` / `RESULT_NAMED_UNWRAP(...)`: Unwraps into `Type Var`, immediately terminating with `ERR_RESULT_IS_ERR` on error.
+  - `RESULT_UNWRAP(Type, Var, Expr)` / `RESULT_UNWRAP(...)`: Unwraps into `Type Var`, immediately terminating with `ERR_RESULT_IS_ERR` on error.
   - `RESULT_UNWRAP_OR(Type, Var, Expr, Fallback)`: Unwraps into `Type Var`, lazily evaluating `Fallback` on error.
   - `RESULT_UNWRAP_OR_ELSE(Type, Var, Expr, Handler)`: Unwraps into `Type Var`, executing `Handler` on error with `<Var>_result` in scope for inspection or recovery via `RESULT_OK`.
   - `RESULT_GET_ERR(Res)` / `RESULT_GET_ERR(Type, Var, Expr)`: Safely inspects or unwraps error message string into `const char *Var`.
