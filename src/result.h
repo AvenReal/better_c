@@ -10,14 +10,13 @@
 #ifndef BETTER_C_RESULT_H
 #define BETTER_C_RESULT_H
 
-#include <stddef.h>
-
 #include "error.h"
 
 /**
  * @brief Expand to the Result struct type name associated with @p Name.
  *
- * Produces the `struct <Name>_result` type name for the specified Result identifier.
+ * Produces the `struct <Name>_result` type name for the specified Result
+ * identifier.
  *
  * @param Name Identifier suffix of the defined Result type.
  *
@@ -31,7 +30,8 @@
 /**
  * @brief Expand to the Result payload union type name associated with @p Name.
  *
- * Produces the `union <Name>_result_union` payload type name for the specified Result identifier.
+ * Produces the `union <Name>_result_union` payload type name for the specified
+ * Result identifier.
  *
  * @param Name Identifier suffix of the defined Result type.
  *
@@ -42,9 +42,11 @@
 #define RESULT_UNION(Name) union Name##_result_union
 
 /**
- * @brief Define the payload union type for a Result holding @p Type or an error message.
+ * @brief Define the payload union type for a Result holding @p Type or an error
+ * message.
  *
- * Generates `union <Name>_result_union` with `.ok` of type @p Type and `.err` of type `const char *`.
+ * Generates `union <Name>_result_union` with `.ok` of type @p Type and `.err`
+ * of type `const char *`.
  *
  * @param Name Identifier suffix of the Result type.
  * @param Type C object type stored in the `.ok` member.
@@ -66,7 +68,8 @@
 /**
  * @brief Define a Result struct and inline constructors under an explicit name.
  *
- * Generates a Result struct, payload union, and static inline constructor functions for @p Type using @p Name as the identifier.
+ * Generates a Result struct, payload union, and static inline constructor
+ * functions for @p Type using @p Name as the identifier.
  *
  * @param Type C object type stored in the `.ok` member.
  * @param Name Valid C identifier used to name `struct <Name>_result` and its
@@ -110,7 +113,8 @@
 /**
  * @brief Define a Result struct and inline constructors for a single-word type.
  *
- * Generates a Result struct, payload union, and inline constructor functions using @p Type as both payload type and identifier.
+ * Generates a Result struct, payload union, and inline constructor functions
+ * using @p Type as both payload type and identifier.
  *
  * @param Type Single-identifier C type (e.g. `int`, `double`, `size_t`).
  *
@@ -145,7 +149,8 @@
 /**
  * @brief Construct an error `RESULT(Name)` with an error code and message.
  *
- * Returns an error Result containing @p Message and @p Code, coercing @ref ERR_NO_ERROR to @ref ERR_UNKNOWN.
+ * Returns an error Result containing @p Message and @p Code, coercing @ref
+ * ERR_NO_ERROR to @ref ERR_UNKNOWN.
  *
  * @param Name    Result type name passed to @ref DEFINE_RESULT or
  *                @ref DEFINE_RESULT_NAMED.
@@ -162,7 +167,8 @@
 /**
  * @brief Check whether a Result value represents success.
  *
- * Evaluates to non-zero if the Result status is @ref ERR_NO_ERROR, or zero otherwise.
+ * Evaluates to non-zero if the Result status is @ref ERR_NO_ERROR, or zero
+ * otherwise.
  *
  * @param ... Expression evaluating to a `RESULT(...)` value.
  * @return Non-zero (`1`) if `.status == ERR_NO_ERROR`, `0` otherwise.
@@ -176,7 +182,8 @@
 /**
  * @brief Check whether a Result value represents an error.
  *
- * Evaluates to non-zero if the Result status indicates an error, or zero otherwise.
+ * Evaluates to non-zero if the Result status indicates an error, or zero
+ * otherwise.
  *
  * @param ... Expression evaluating to a `RESULT(...)` value.
  * @return Non-zero (`1`) if `.status != ERR_NO_ERROR`, `0` otherwise.
@@ -190,7 +197,8 @@
 /**
  * @brief Unwrap a named Result's error message into @p Var.
  *
- * Unwraps the error message from @p Expr into @p Var, or terminates the process with @ref ERR_RESULT_IS_OK if @p Expr succeeded.
+ * Unwraps the error message from @p Expr into @p Var, or terminates the process
+ * with @ref ERR_RESULT_IS_OK if @p Expr succeeded.
  *
  * @param Type C object type of the Result's `.ok` payload (unused in
  * expansion).
@@ -204,11 +212,11 @@
  *
  * @code{.c}
  * const char *err_msg;
- * GET_RESULT_ERR_NAMED(struct point, err_msg, make_point_err(), point)
+ * RESULT_NAMED_GET_ERR(struct point, err_msg, make_point_err(), point)
  * printf("Error: %s\n", err_msg);
  * @endcode
  */
-#define GET_RESULT_ERR_NAMED(Type, Var, Expr, Name)                            \
+#define RESULT_NAMED_GET_ERR(Type, Var, Expr, Name)                            \
     RESULT(Name) Var##_result = (Expr);                                        \
     if (RESULT_IS_OK(Var##_result))                                            \
     {                                                                          \
@@ -220,7 +228,8 @@
 /**
  * @brief Unwrap a single-word Result's error message into @p Var.
  *
- * Unwraps the error message from @p Expr into @p Var, or terminates the process with @ref ERR_RESULT_IS_OK if @p Expr succeeded.
+ * Unwraps the error message from @p Expr into @p Var, or terminates the process
+ * with @ref ERR_RESULT_IS_OK if @p Expr succeeded.
  *
  * @param Type Single-identifier C type of the Result's payload and name.
  * @param Var  Name of an existing variable to receive the unwrapped error
@@ -232,16 +241,18 @@
  *
  * @code{.c}
  * const char *err_msg;
- * GET_RESULT_ERR(int, err_msg, divide(10, 0))
+ * RESULT_GET_ERR(int, err_msg, divide(10, 0))
  * printf("Error: %s\n", err_msg);
  * @endcode
  */
-#define GET_RESULT_ERR(Type, Var, Expr)                                        \
-    GET_RESULT_ERR_NAMED(Type, Var, Expr, Type)
+#define RESULT_GET_ERR(Type, Var, Expr)                                        \
+    RESULT_NAMED_GET_ERR(Type, Var, Expr, Type)
 /**
  * @brief Unwrap a named Result into @p Var, running a custom handler on error.
  *
- * Unwraps the success value of @p Expr into @p Var, executing a custom error handler on failure and terminating with @ref ERR_RESULT_IS_ERR if recovery fails.
+ * Unwraps the success value of @p Expr into @p Var, executing a custom error
+ * handler on failure and terminating with @ref ERR_RESULT_IS_ERR if recovery
+ * fails.
  *
  * @param Type C type of the unwrapped variable @p Var (unused in expansion).
  * @param Var  Name of an existing variable of type @p Type to receive the
@@ -255,7 +266,7 @@
  *
  * @code{.c}
  * struct point *p;
- * GET_RESULT_OK_NAMED_OR_ELSE(struct point *, p, alloc_point(1, 2), point_ptr,
+ * RESULT_NAMED_UNWRAP_OR_ELSE(struct point *, p, alloc_point(1, 2), point_ptr,
  * {
  *     fprintf(stderr, "Error (%d): %s\n", (int)p_result.status,
  *             p_result.value.err);
@@ -263,7 +274,7 @@
  * })
  * @endcode
  */
-#define GET_RESULT_OK_NAMED_OR_ELSE(Type, Var, Expr, Name, ...)                \
+#define RESULT_NAMED_UNWRAP_OR_ELSE(Type, Var, Expr, Name, ...)                \
     RESULT(Name) Var##_result = (Expr);                                        \
     if (RESULT_IS_ERR(Var##_result))                                           \
     {                                                                          \
@@ -271,16 +282,21 @@
     }                                                                          \
     if (RESULT_IS_ERR(Var##_result))                                           \
     {                                                                          \
-        THROW_ERROR(ERR_RESULT_IS_ERR,                                         \
-                    "" #Var                                                    \
-                    "_result is still an error type but should not be.");      \
+        THROW_ERROR_FMT(                                                       \
+            ERR_RESULT_IS_ERR,                                                 \
+            "" #Var "_result is still an error type but should not be. " #Var  \
+            " error message: %s",                                              \
+            Var##_result.value.err);                                           \
     }                                                                          \
     Var = Var##_result.value.ok;
 
 /**
- * @brief Unwrap a single-word Result into @p Var, running a custom handler on error.
+ * @brief Unwrap a single-word Result into @p Var, running a custom handler on
+ * error.
  *
- * Unwraps the success value of @p Expr into @p Var, executing a custom error handler on failure and terminating with @ref ERR_RESULT_IS_ERR if recovery fails.
+ * Unwraps the success value of @p Expr into @p Var, executing a custom error
+ * handler on failure and terminating with @ref ERR_RESULT_IS_ERR if recovery
+ * fails.
  *
  * @param Type Single-identifier C type of @p Var and the Result name.
  * @param Var  Name of an existing variable of type @p Type to receive the
@@ -293,19 +309,21 @@
  *
  * @code{.c}
  * int q;
- * GET_RESULT_OK_OR_ELSE(int, q, divide(10, 0), {
+ * RESULT_UNWRAP_OR_ELSE(int, q, divide(10, 0), {
  *     THROW_ERROR_FMT(q_result.status, "divide failed: %s",
  *                     q_result.value.err);
  * })
  * @endcode
  */
-#define GET_RESULT_OK_OR_ELSE(Type, Var, Expr, ...)                            \
-    GET_RESULT_OK_NAMED_OR_ELSE(Type, Var, Expr, Type, __VA_ARGS__)
+#define RESULT_UNWRAP_OR_ELSE(Type, Var, Expr, ...)                            \
+    RESULT_NAMED_UNWRAP_OR_ELSE(Type, Var, Expr, Type, __VA_ARGS__)
 
 /**
- * @brief Unwrap a named Result into @p Var, or use a fallback expression on error.
+ * @brief Unwrap a named Result into @p Var, or use a fallback expression on
+ * error.
  *
- * Declares and initializes @p Var with the success value of @p Expr, or evaluates a fallback expression if @p Expr produces an error.
+ * Declares and initializes @p Var with the success value of @p Expr, or
+ * evaluates a fallback expression if @p Expr produces an error.
  *
  * @param Type C type of the unwrapped variable @p Var.
  * @param Var  Name of the variable to declare for the unwrapped value.
@@ -317,19 +335,21 @@
  *          unbraced `if`/`else`/`for`/`while` bodies, and omit a trailing `;`.
  *
  * @code{.c}
- * GET_RESULT_OK_NAMED_OR(struct point, pt, make_point_err(), point,
+ * RESULT_NAMED_UNWRAP_OR(struct point, pt, make_point_err(), point,
  *                        (struct point){ .x = 0, .y = 0 })
  * @endcode
  */
-#define GET_RESULT_OK_NAMED_OR(Type, Var, Expr, Name, ...)                     \
+#define RESULT_NAMED_UNWRAP_OR(Type, Var, Expr, Name, ...)                     \
     RESULT(Name) Var##_result = (Expr);                                        \
     Type Var =                                                                 \
         RESULT_IS_OK(Var##_result) ? Var##_result.value.ok : (__VA_ARGS__);
 
 /**
- * @brief Unwrap a single-word Result into @p Var, or use a fallback expression on error.
+ * @brief Unwrap a single-word Result into @p Var, or use a fallback expression
+ * on error.
  *
- * Declares and initializes @p Var with the success value of @p Expr, or evaluates a fallback expression if @p Expr produces an error.
+ * Declares and initializes @p Var with the success value of @p Expr, or
+ * evaluates a fallback expression if @p Expr produces an error.
  *
  * @param Type Single-identifier C type of @p Var and the Result name.
  * @param Var  Name of the variable to declare for the unwrapped value.
@@ -340,16 +360,17 @@
  *          unbraced `if`/`else`/`for`/`while` bodies, and omit a trailing `;`.
  *
  * @code{.c}
- * GET_RESULT_OK_OR(int, safe_div, divide(10, 0), -1)
+ * RESULT_UNWRAP_OR(int, safe_div, divide(10, 0), -1)
  * @endcode
  */
-#define GET_RESULT_OK_OR(Type, Var, Expr, ...)                                 \
-    GET_RESULT_OK_NAMED_OR(Type, Var, Expr, Type, __VA_ARGS__)
+#define RESULT_UNWRAP_OR(Type, Var, Expr, ...)                                 \
+    RESULT_NAMED_UNWRAP_OR(Type, Var, Expr, Type, __VA_ARGS__)
 
 /**
  * @brief Unwrap a named Result into @p Var, terminating the process on error.
  *
- * Unwraps the success value of @p Expr into @p Var, or terminates the process with @ref ERR_RESULT_IS_ERR if @p Expr returns an error.
+ * Unwraps the success value of @p Expr into @p Var, or terminates the process
+ * with @ref ERR_RESULT_IS_ERR if @p Expr returns an error.
  *
  * @param Type C type of the unwrapped variable @p Var (unused in expansion).
  * @param Var  Name of an existing variable of type @p Type to receive the
@@ -362,20 +383,23 @@
  *
  * @code{.c}
  * struct point pt;
- * GET_RESULT_OK_NAMED(struct point, pt, make_point(3, 4), point)
+ * RESULT_NAMED_UNWRAP(struct point, pt, make_point(3, 4), point)
  * @endcode
  */
-#define GET_RESULT_OK_NAMED(Type, Var, Expr, Name)                             \
-    GET_RESULT_OK_NAMED_OR_ELSE(                                               \
+#define RESULT_NAMED_UNWRAP(Type, Var, Expr, Name)                             \
+    RESULT_NAMED_UNWRAP_OR_ELSE(                                               \
         Type, Var, Expr, Name,                                                 \
-        THROW_ERROR(ERR_RESULT_IS_ERR,                                         \
-                    "Tried to get result value but " #Expr                     \
-                    " returned an error.");)
+        THROW_ERROR_FMT(ERR_RESULT_IS_ERR,                                     \
+                        "Tried to get result value but " #Expr                 \
+                        " returned an error with message: %s",                 \
+                        Var##_result.value.err);)
 
 /**
- * @brief Unwrap a single-word Result into @p Var, terminating the process on error.
+ * @brief Unwrap a single-word Result into @p Var, terminating the process on
+ * error.
  *
- * Unwraps the success value of @p Expr into @p Var, or terminates the process with @ref ERR_RESULT_IS_ERR if @p Expr returns an error.
+ * Unwraps the success value of @p Expr into @p Var, or terminates the process
+ * with @ref ERR_RESULT_IS_ERR if @p Expr returns an error.
  *
  * @param Type Single-identifier C type of @p Var and the Result name.
  * @param Var  Name of an existing variable of type @p Type to receive the
@@ -387,10 +411,10 @@
  *
  * @code{.c}
  * int quotient;
- * GET_RESULT_OK(int, quotient, divide(10, 2))
+ * RESULT_UNWRAP(int, quotient, divide(10, 2))
  * @endcode
  */
-#define GET_RESULT_OK(Type, Var, Expr)                                         \
-    GET_RESULT_OK_NAMED(Type, Var, Expr, Type)
+#define RESULT_UNWRAP(Type, Var, Expr)                                         \
+    RESULT_NAMED_UNWRAP(Type, Var, Expr, Type)
 
 #endif /* !BETTER_C_RESULT_H */

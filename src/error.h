@@ -43,28 +43,30 @@ enum error_code
  *
  * Defines the formatted ANSI prefix string for informational diagnostics.
  */
-#define INFO "\xB[97m[\xB[37mINFO\xB[97m]"
+#define INFO "\x1B[97m[\x1B[37mINFO\x1B[97m] "
 
 /**
  * @brief ANSI color prefix tag for warning messages.
  *
  * Defines the formatted ANSI prefix string for warning diagnostics.
  */
-#define WARNING "\xB[97m[\xB[33mINFO\xB[97m]"
+#define WARNING "\x1B[97m[\x1B[33mWARINING\x1B[97m] "
 
 /**
  * @brief ANSI color prefix tag for error messages.
  *
  * Defines the formatted ANSI prefix string for error diagnostics.
  */
-#define ERROR "\xB[97m[\xB[31mINFO\xB[97m]"
+#define ERROR "\x1B[97m[\x1B[31mERROR\x1B[97m] "
 
 /**
  * @brief Print a formatted diagnostic message to `stderr` with source location.
  *
- * Prints the message severity tag, source location diagnostics, and formatted message to `stderr`.
+ * Prints the message severity tag, source location diagnostics, and formatted
+ * message to `stderr`.
  *
- * @param Type Severity tag string prefix (e.g. @ref INFO, @ref WARNING, @ref ERROR).
+ * @param Type Severity tag string prefix (e.g. @ref INFO, @ref WARNING, @ref
+ * ERROR).
  * @param Fmt  `printf`-style format string.
  * @param ...  Format arguments matching @p Fmt.
  *
@@ -73,15 +75,17 @@ enum error_code
  * @endcode
  */
 #define PRINT_STDERR_FMT(Type, Fmt, ...)                                       \
-    fprintf(stderr, Type "`%s` -> %s:%d : " Fmt, __FILE_NAME__, __func__,      \
+    fprintf(stderr, Type "`%s` -> %s:%d : " Fmt "\n", __FILE_NAME__, __func__, \
             __LINE__, __VA_ARGS__)
 
 /**
  * @brief Print a plain diagnostic message to `stderr` with source location.
  *
- * Prints the message severity tag, source location diagnostics, and plain message string to `stderr`.
+ * Prints the message severity tag, source location diagnostics, and plain
+ * message string to `stderr`.
  *
- * @param Type Severity tag string prefix (e.g. @ref INFO, @ref WARNING, @ref ERROR).
+ * @param Type Severity tag string prefix (e.g. @ref INFO, @ref WARNING, @ref
+ * ERROR).
  * @param Msg  Null-terminated message string to print.
  *
  * @code{.c}
@@ -93,7 +97,8 @@ enum error_code
 /**
  * @brief Terminate the process with a formatted error message.
  *
- * Prints formatted error diagnostics with source location to `stderr` and terminates the process with @p Code.
+ * Prints formatted error diagnostics with source location to `stderr` and
+ * terminates the process with @p Code.
  *
  * @param Code Exit status or @ref error_code value passed to `exit()`.
  * @param Fmt  `printf`-style format string literal.
@@ -114,7 +119,8 @@ enum error_code
 /**
  * @brief Terminate the process with a plain error message string.
  *
- * Prints error diagnostics with source location to `stderr` and terminates the process with @p Code.
+ * Prints error diagnostics with source location to `stderr` and terminates the
+ * process with @p Code.
  *
  * @param Code Exit status or @ref error_code value passed to `exit()`.
  * @param Msg  Null-terminated error message string.
@@ -131,7 +137,8 @@ enum error_code
 /**
  * @brief Print a formatted warning message to `stderr` with source location.
  *
- * Prints a warning severity tag, source location diagnostics, and formatted message to `stderr`.
+ * Prints a warning severity tag, source location diagnostics, and formatted
+ * message to `stderr`.
  *
  * @param Fmt `printf`-style format string literal.
  * @param ... Format arguments matching @p Fmt.
@@ -145,7 +152,8 @@ enum error_code
 /**
  * @brief Print a plain warning message to `stderr` with source location.
  *
- * Prints a warning severity tag, source location diagnostics, and plain message string to `stderr`.
+ * Prints a warning severity tag, source location diagnostics, and plain message
+ * string to `stderr`.
  *
  * @param Msg Null-terminated warning message string.
  *
@@ -156,9 +164,11 @@ enum error_code
 #define THROW_WARNING(Msg) THROW_WARNING_FMT("%s", Msg)
 
 /**
- * @brief Print a formatted informational message to `stderr` with source location.
+ * @brief Print a formatted informational message to `stderr` with source
+ * location.
  *
- * Prints an informational severity tag, source location diagnostics, and formatted message to `stderr`.
+ * Prints an informational severity tag, source location diagnostics, and
+ * formatted message to `stderr`.
  *
  * @param Fmt Format string or specifier.
  * @param ... Format arguments.
@@ -167,12 +177,13 @@ enum error_code
  * THROW_INFO_FMT("%s\n", "Processing started");
  * @endcode
  */
-#define THROW_INFO_FMT(Fmt, ...) PRINT_STDERR_FMT(INFO, "%s", __VA_ARGS__)
+#define THROW_INFO_FMT(Fmt, ...) PRINT_STDERR_FMT(INFO, Fmt, __VA_ARGS__)
 
 /**
  * @brief Print a plain informational message to `stderr` with source location.
  *
- * Prints an informational severity tag, source location diagnostics, and plain message string to `stderr`.
+ * Prints an informational severity tag, source location diagnostics, and plain
+ * message string to `stderr`.
  *
  * @param Msg Null-terminated informational message string.
  *
@@ -186,7 +197,8 @@ enum error_code
  * @brief Assert that a condition is true, terminating with formatted
  * diagnostics if false.
  *
- * Evaluates @p Cond and, if false, prints diagnostics to `stderr` and terminates the process with @ref ERR_ASSERT_FAILED.
+ * Evaluates @p Cond and, if false, prints diagnostics to `stderr` and
+ * terminates the process with @ref ERR_ASSERT_FAILED.
  *
  * @param Cond Expression evaluating to a boolean condition.
  * @param Fmt  `printf`-style format string literal describing the assertion
@@ -212,7 +224,8 @@ enum error_code
  * @brief Assert that a condition is true, terminating with a message string if
  * false.
  *
- * Evaluates @p Cond and, if false, prints diagnostics and @p Msg to `stderr` before terminating the process with @ref ERR_ASSERT_FAILED.
+ * Evaluates @p Cond and, if false, prints diagnostics and @p Msg to `stderr`
+ * before terminating the process with @ref ERR_ASSERT_FAILED.
  *
  * @param Cond Expression evaluating to a boolean condition.
  * @param Msg  Null-terminated error message string describing the failure.

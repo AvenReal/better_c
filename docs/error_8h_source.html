@@ -141,49 +141,49 @@ $(function(){initNavTree('error_8h_source.html','',''); });
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
 </div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="error_8h.html#ae1103fea1e1b3c41ca3322d5389f7162">   46</a></span><span class="preprocessor">#define INFO &quot;\xB[97m[\xB[37mINFO\xB[97m]&quot;</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="error_8h.html#ae1103fea1e1b3c41ca3322d5389f7162">   46</a></span><span class="preprocessor">#define INFO &quot;\x1B[97m[\x1B[37mINFO\x1B[97m] &quot;</span></div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="error_8h.html#a5cb439d9f933fde4cf23caa370c030e7">   53</a></span><span class="preprocessor">#define WARNING &quot;\xB[97m[\xB[33mINFO\xB[97m]&quot;</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="error_8h.html#a5cb439d9f933fde4cf23caa370c030e7">   53</a></span><span class="preprocessor">#define WARNING &quot;\x1B[97m[\x1B[33mWARINING\x1B[97m] &quot;</span></div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="error_8h.html#a8fe83ac76edc595f6b98cd4a4127aed5">   60</a></span><span class="preprocessor">#define ERROR &quot;\xB[97m[\xB[31mINFO\xB[97m]&quot;</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="error_8h.html#a8fe83ac76edc595f6b98cd4a4127aed5">   60</a></span><span class="preprocessor">#define ERROR &quot;\x1B[97m[\x1B[31mERROR\x1B[97m] &quot;</span></div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
-<div class="foldopen" id="foldopen00075" data-start="" data-end="">
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="error_8h.html#aa41fccb6090350efec6c7a4d92f1dc95">   75</a></span><span class="preprocessor">#define PRINT_STDERR_FMT(Type, Fmt, ...)                                       \</span></div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="preprocessor">    fprintf(stderr, Type &quot;`%s` -&gt; %s:%d : &quot; Fmt, __FILE_NAME__, __func__,      \</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="preprocessor">            __LINE__, __VA_ARGS__)</span></div>
+<div class="foldopen" id="foldopen00077" data-start="" data-end="">
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="error_8h.html#aa41fccb6090350efec6c7a4d92f1dc95">   77</a></span><span class="preprocessor">#define PRINT_STDERR_FMT(Type, Fmt, ...)                                       \</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="preprocessor">    fprintf(stderr, Type &quot;`%s` -&gt; %s:%d : &quot; Fmt &quot;\n&quot;, __FILE_NAME__, __func__, \</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="preprocessor">            __LINE__, __VA_ARGS__)</span></div>
 </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="error_8h.html#acdc36d75a63b399bd6cd69206cb2f339">   91</a></span><span class="preprocessor">#define PRINT_STDERR(Type, Msg) PRINT_STDERR_FMT(Type, &quot;%s&quot;, Msg)</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
-<div class="foldopen" id="foldopen00109" data-start="" data-end="">
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="error_8h.html#a11b02b3431c3f669945fea0002d70e2a">  109</a></span><span class="preprocessor">#define THROW_ERROR_FMT(Code, Fmt, ...)                                        \</span></div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="preprocessor">    PRINT_STDERR_FMT(ERROR, &quot;Exited with error code %d:\n\t&quot; Fmt &quot;\n&quot;, (Code), \</span></div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="preprocessor">                     __VA_ARGS__);                                             \</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="preprocessor">    exit((Code))</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="error_8h.html#acdc36d75a63b399bd6cd69206cb2f339">   95</a></span><span class="preprocessor">#define PRINT_STDERR(Type, Msg) PRINT_STDERR_FMT(Type, &quot;%s&quot;, Msg)</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="foldopen" id="foldopen00114" data-start="" data-end="">
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="error_8h.html#a11b02b3431c3f669945fea0002d70e2a">  114</a></span><span class="preprocessor">#define THROW_ERROR_FMT(Code, Fmt, ...)                                        \</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="preprocessor">    PRINT_STDERR_FMT(ERROR, &quot;Exited with error code %d:\n\t&quot; Fmt &quot;\n&quot;, (Code), \</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="preprocessor">                     __VA_ARGS__);                                             \</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="preprocessor">    exit((Code))</span></div>
 </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span></div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="error_8h.html#a9c0b47872efb49f62c1de05d81e53e7c">  129</a></span><span class="preprocessor">#define THROW_ERROR(Code, Msg) THROW_ERROR_FMT(Code, &quot;%s&quot;, Msg)</span></div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="error_8h.html#a81c9c0f4a6b243f35f8f784ae39a2e50">  143</a></span><span class="preprocessor">#define THROW_WARNING_FMT(Fmt, ...) PRINT_STDERR_FMT(WARNING, Fmt, __VA_ARGS__)</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="error_8h.html#ac13a135475a6aaf0a5122c176b6afb13">  156</a></span><span class="preprocessor">#define THROW_WARNING(Msg) THROW_WARNING_FMT(&quot;%s&quot;, Msg)</span></div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span></div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="error_8h.html#a49e77022a0053315a2bbc14dcb11d82c">  170</a></span><span class="preprocessor">#define THROW_INFO_FMT(Fmt, ...) PRINT_STDERR_FMT(INFO, &quot;%s&quot;, __VA_ARGS__)</span></div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span></div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="error_8h.html#a0a1fdafbe1dcecef0c5973f5a350f239">  183</a></span><span class="preprocessor">#define THROW_INFO(Msg) THROW_INFO_FMT(&quot;%s&quot;, Msg)</span></div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
-<div class="foldopen" id="foldopen00204" data-start="" data-end="">
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno"><a class="line" href="error_8h.html#a13a8f9ab337133e9f625400470ada562">  204</a></span><span class="preprocessor">#define ASSERT_FMT(Cond, Fmt, ...)                                             \</span></div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span><span class="preprocessor">    if (!(Cond))                                                               \</span></div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="preprocessor">    {                                                                          \</span></div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span><span class="preprocessor">        THROW_ERROR_FMT(ERR_ASSERT_FAILED,                                     \</span></div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span><span class="preprocessor">                        &quot;Assertion: (&quot; #Cond &quot;) failed: &quot; Fmt, __VA_ARGS__);   \</span></div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span><span class="preprocessor">    }</span></div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="error_8h.html#a9c0b47872efb49f62c1de05d81e53e7c">  135</a></span><span class="preprocessor">#define THROW_ERROR(Code, Msg) THROW_ERROR_FMT(Code, &quot;%s&quot;, Msg)</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="error_8h.html#a81c9c0f4a6b243f35f8f784ae39a2e50">  150</a></span><span class="preprocessor">#define THROW_WARNING_FMT(Fmt, ...) PRINT_STDERR_FMT(WARNING, Fmt, __VA_ARGS__)</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="error_8h.html#ac13a135475a6aaf0a5122c176b6afb13">  164</a></span><span class="preprocessor">#define THROW_WARNING(Msg) THROW_WARNING_FMT(&quot;%s&quot;, Msg)</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="error_8h.html#a49e77022a0053315a2bbc14dcb11d82c">  180</a></span><span class="preprocessor">#define THROW_INFO_FMT(Fmt, ...) PRINT_STDERR_FMT(INFO, Fmt, __VA_ARGS__)</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="error_8h.html#a0a1fdafbe1dcecef0c5973f5a350f239">  194</a></span><span class="preprocessor">#define THROW_INFO(Msg) THROW_INFO_FMT(&quot;%s&quot;, Msg)</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span></div>
+<div class="foldopen" id="foldopen00216" data-start="" data-end="">
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno"><a class="line" href="error_8h.html#a13a8f9ab337133e9f625400470ada562">  216</a></span><span class="preprocessor">#define ASSERT_FMT(Cond, Fmt, ...)                                             \</span></div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="preprocessor">    if (!(Cond))                                                               \</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span><span class="preprocessor">    {                                                                          \</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span><span class="preprocessor">        THROW_ERROR_FMT(ERR_ASSERT_FAILED,                                     \</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="preprocessor">                        &quot;Assertion: (&quot; #Cond &quot;) failed: &quot; Fmt, __VA_ARGS__);   \</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span><span class="preprocessor">    }</span></div>
 </div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span></div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno"><a class="line" href="error_8h.html#a8b38395544ba1f5273dee43d43ca817b">  228</a></span><span class="preprocessor">#define ASSERT(Cond, Msg) ASSERT_FMT(Cond, &quot;%s&quot;, Msg)</span></div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span><span class="preprocessor">#endif </span><span class="comment">/* !BETTER_C_ERROR_H */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span></div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno"><a class="line" href="error_8h.html#a8b38395544ba1f5273dee43d43ca817b">  241</a></span><span class="preprocessor">#define ASSERT(Cond, Msg) ASSERT_FMT(Cond, &quot;%s&quot;, Msg)</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span><span class="preprocessor">#endif </span><span class="comment">/* !BETTER_C_ERROR_H */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689d"><div class="ttname"><a href="error_8h.html#a88a76ee847c844cc47b94caac600689d">error_code</a></div><div class="ttdeci">error_code</div><div class="ttdoc">Application error codes shared by THROW_ERROR and Result types.</div><div class="ttdef"><b>Definition</b> error.h:31</div></div>
 <div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689da21d0fd0f410a3f427210e1ff5c099810"><div class="ttname"><a href="error_8h.html#a88a76ee847c844cc47b94caac600689da21d0fd0f410a3f427210e1ff5c099810">ERR_ASSERT_FAILED</a></div><div class="ttdeci">@ ERR_ASSERT_FAILED</div><div class="ttdef"><b>Definition</b> error.h:33</div></div>
 <div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689da55a05a69540ceb3c268b7d5c2bdda1d4"><div class="ttname"><a href="error_8h.html#a88a76ee847c844cc47b94caac600689da55a05a69540ceb3c268b7d5c2bdda1d4">ERR_RESULT_IS_OK</a></div><div class="ttdeci">@ ERR_RESULT_IS_OK</div><div class="ttdef"><b>Definition</b> error.h:37</div></div>

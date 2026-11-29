@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['result_0',['RESULT',['../result_8h.html#a332a7ebbfd39292d87fad7d9e0a84654',1,'result.h']]],
-  ['result_5ferr_1',['RESULT_ERR',['../result_8h.html#a087022994082c0d6ff26ae6c2d4801ee',1,'result.h']]],
-  ['result_5fis_5ferr_2',['RESULT_IS_ERR',['../result_8h.html#a3891971c286544996926c2919a9110d5',1,'result.h']]],
-  ['result_5fis_5fok_3',['RESULT_IS_OK',['../result_8h.html#a4bfce36ca3f23b7e7ec32f11ed89bef1',1,'result.h']]],
-  ['result_5fok_4',['RESULT_OK',['../result_8h.html#a1685bf4a71ac06c4f86683ecd22008d4',1,'result.h']]],
-  ['result_5funion_5',['RESULT_UNION',['../result_8h.html#a112a3079fafbd174f823feed0dc8f97d',1,'result.h']]]
+  ['throw_5ferror_0',['THROW_ERROR',['../error_8h.html#a9c0b47872efb49f62c1de05d81e53e7c',1,'error.h']]],
+  ['throw_5ferror_5ffmt_1',['THROW_ERROR_FMT',['../error_8h.html#a11b02b3431c3f669945fea0002d70e2a',1,'error.h']]],
+  ['throw_5finfo_2',['THROW_INFO',['../error_8h.html#a0a1fdafbe1dcecef0c5973f5a350f239',1,'error.h']]],
+  ['throw_5finfo_5ffmt_3',['THROW_INFO_FMT',['../error_8h.html#a49e77022a0053315a2bbc14dcb11d82c',1,'error.h']]],
+  ['throw_5fwarning_4',['THROW_WARNING',['../error_8h.html#ac13a135475a6aaf0a5122c176b6afb13',1,'error.h']]],
+  ['throw_5fwarning_5ffmt_5',['THROW_WARNING_FMT',['../error_8h.html#a81c9c0f4a6b243f35f8f784ae39a2e50',1,'error.h']]]
 ];
