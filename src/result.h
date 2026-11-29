@@ -195,59 +195,6 @@
 #define RESULT_IS_ERR(...) ((__VA_ARGS__).status != ERR_NO_ERROR)
 
 /**
- * @brief Unwrap a named Result's error message into @p Var.
- *
- * Unwraps the error message from @p Expr into @p Var, or terminates the process
- * with @ref ERR_RESULT_IS_OK if @p Expr succeeded.
- *
- * @param Type C object type of the Result's `.ok` payload (unused in
- * expansion).
- * @param Var  Name of an existing variable to receive the unwrapped error
- * message (`const char *`).
- * @param Expr Expression yielding a `RESULT(Name)`.
- * @param Name Result type name passed to @ref DEFINE_RESULT_NAMED.
- *
- * @warning Expands to multiple statements; enclose in `{ ... }` inside
- *          unbraced `if`/`else`/`for`/`while` bodies, and omit a trailing `;`.
- *
- * @code{.c}
- * const char *err_msg;
- * RESULT_NAMED_GET_ERR(struct point, err_msg, make_point_err(), point)
- * printf("Error: %s\n", err_msg);
- * @endcode
- */
-#define RESULT_NAMED_GET_ERR(Type, Var, Expr, Name)                            \
-    RESULT(Name) Var##_result = (Expr);                                        \
-    if (RESULT_IS_OK(Var##_result))                                            \
-    {                                                                          \
-        THROW_ERROR(ERR_RESULT_IS_OK,                                          \
-                    "Tried to get err of " #Expr " but it's an ok.");          \
-    }                                                                          \
-    Var = Var##_result.value.err;
-
-/**
- * @brief Unwrap a single-word Result's error message into @p Var.
- *
- * Unwraps the error message from @p Expr into @p Var, or terminates the process
- * with @ref ERR_RESULT_IS_OK if @p Expr succeeded.
- *
- * @param Type Single-identifier C type of the Result's payload and name.
- * @param Var  Name of an existing variable to receive the unwrapped error
- * message (`const char *`).
- * @param Expr Expression yielding a `RESULT(Type)`.
- *
- * @warning Expands to multiple statements; enclose in `{ ... }` inside
- *          unbraced `if`/`else`/`for`/`while` bodies, and omit a trailing `;`.
- *
- * @code{.c}
- * const char *err_msg;
- * RESULT_GET_ERR(int, err_msg, divide(10, 0))
- * printf("Error: %s\n", err_msg);
- * @endcode
- */
-#define RESULT_GET_ERR(Type, Var, Expr)                                        \
-    RESULT_NAMED_GET_ERR(Type, Var, Expr, Type)
-/**
  * @brief Unwrap a named Result into @p Var, running a custom handler on error.
  *
  * Unwraps the success value of @p Expr into @p Var, executing a custom error
@@ -274,7 +221,7 @@
  * })
  * @endcode
  */
-#define RESULT_NAMED_UNWRAP_OR_ELSE(Type, Var, Expr, Name, ...)                \
+#define RESULT_NAMED_UNWRAP_OR_ELSE(Var, Expr, Name, ...)                      \
     RESULT(Name) Var##_result = (Expr);                                        \
     if (RESULT_IS_ERR(Var##_result))                                           \
     {                                                                          \
@@ -315,7 +262,7 @@
  * })
  * @endcode
  */
-#define RESULT_UNWRAP_OR_ELSE(Type, Var, Expr, ...)                            \
+#define RESULT_UNWRAP_OR_ELSE(Var, Expr, ...)                                  \
     RESULT_NAMED_UNWRAP_OR_ELSE(Type, Var, Expr, Type, __VA_ARGS__)
 
 /**
@@ -339,10 +286,9 @@
  *                        (struct point){ .x = 0, .y = 0 })
  * @endcode
  */
-#define RESULT_NAMED_UNWRAP_OR(Type, Var, Expr, Name, ...)                     \
+#define RESULT_NAMED_UNWRAP_OR(Var, Expr, Name, ...)                           \
     RESULT(Name) Var##_result = (Expr);                                        \
-    Type Var =                                                                 \
-        RESULT_IS_OK(Var##_result) ? Var##_result.value.ok : (__VA_ARGS__);
+    Var = RESULT_IS_OK(Var##_result) ? Var##_result.value.ok : (__VA_ARGS__);
 
 /**
  * @brief Unwrap a single-word Result into @p Var, or use a fallback expression
@@ -363,7 +309,7 @@
  * RESULT_UNWRAP_OR(int, safe_div, divide(10, 0), -1)
  * @endcode
  */
-#define RESULT_UNWRAP_OR(Type, Var, Expr, ...)                                 \
+#define RESULT_UNWRAP_OR(Var, Expr, ...)                                       \
     RESULT_NAMED_UNWRAP_OR(Type, Var, Expr, Type, __VA_ARGS__)
 
 /**
@@ -386,7 +332,7 @@
  * RESULT_NAMED_UNWRAP(struct point, pt, make_point(3, 4), point)
  * @endcode
  */
-#define RESULT_NAMED_UNWRAP(Type, Var, Expr, Name)                             \
+#define RESULT_NAMED_UNWRAP(Var, Expr, Name)                                   \
     RESULT_NAMED_UNWRAP_OR_ELSE(                                               \
         Type, Var, Expr, Name,                                                 \
         THROW_ERROR_FMT(ERR_RESULT_IS_ERR,                                     \
@@ -414,7 +360,6 @@
  * RESULT_UNWRAP(int, quotient, divide(10, 2))
  * @endcode
  */
-#define RESULT_UNWRAP(Type, Var, Expr)                                         \
-    RESULT_NAMED_UNWRAP(Type, Var, Expr, Type)
+#define RESULT_UNWRAP(Var, Expr) RESULT_NAMED_UNWRAP(Type, Var, Expr, Type)
 
 #endif /* !BETTER_C_RESULT_H */
