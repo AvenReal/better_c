@@ -142,22 +142,12 @@ Macros</h2></td></tr>
 <tr class="memdesc:a4bfce36ca3f23b7e7ec32f11ed89bef1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether a Result value represents success.  <br /></td></tr>
 <tr class="memitem:a3891971c286544996926c2919a9110d5" id="r_a3891971c286544996926c2919a9110d5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3891971c286544996926c2919a9110d5">RESULT_IS_ERR</a>(...)</td></tr>
 <tr class="memdesc:a3891971c286544996926c2919a9110d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether a Result value represents an error.  <br /></td></tr>
-<tr class="memitem:a5471fcfcee8a140ba8615980b672006e" id="r_a5471fcfcee8a140ba8615980b672006e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5471fcfcee8a140ba8615980b672006e">RESULT_NAMED_GET_ERR</a>(Type,  Var,  Expr,  Name)</td></tr>
-<tr class="memdesc:a5471fcfcee8a140ba8615980b672006e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a named Result's error message into <code class="param">Var</code>.  <br /></td></tr>
-<tr class="memitem:acb0c1e3c2adb4fd68e7ec41f660a2a4d" id="r_acb0c1e3c2adb4fd68e7ec41f660a2a4d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#acb0c1e3c2adb4fd68e7ec41f660a2a4d">RESULT_GET_ERR</a>(Type,  Var,  Expr)</td></tr>
-<tr class="memdesc:acb0c1e3c2adb4fd68e7ec41f660a2a4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a single-word Result's error message into <code class="param">Var</code>.  <br /></td></tr>
-<tr class="memitem:ada67f274ecb4849e6949d973b095ba48" id="r_ada67f274ecb4849e6949d973b095ba48"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ada67f274ecb4849e6949d973b095ba48">RESULT_NAMED_UNWRAP_OR_ELSE</a>(Type,  Var,  Expr,  Name, ...)</td></tr>
-<tr class="memdesc:ada67f274ecb4849e6949d973b095ba48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a named Result into <code class="param">Var</code>, running a custom handler on error.  <br /></td></tr>
-<tr class="memitem:a13f4932218b596231a90be805b387f94" id="r_a13f4932218b596231a90be805b387f94"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a13f4932218b596231a90be805b387f94">RESULT_UNWRAP_OR_ELSE</a>(Type,  Var,  Expr, ...)</td></tr>
-<tr class="memdesc:a13f4932218b596231a90be805b387f94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a single-word Result into <code class="param">Var</code>, running a custom handler on error.  <br /></td></tr>
-<tr class="memitem:ac61e25ff9f474edc8e8797ce958a82e4" id="r_ac61e25ff9f474edc8e8797ce958a82e4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac61e25ff9f474edc8e8797ce958a82e4">RESULT_NAMED_UNWRAP_OR</a>(Type,  Var,  Expr,  Name, ...)</td></tr>
-<tr class="memdesc:ac61e25ff9f474edc8e8797ce958a82e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a named Result into <code class="param">Var</code>, or use a fallback expression on error.  <br /></td></tr>
-<tr class="memitem:a86bb844e3b7e7fb33fcbdf0b65c051ed" id="r_a86bb844e3b7e7fb33fcbdf0b65c051ed"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a86bb844e3b7e7fb33fcbdf0b65c051ed">RESULT_UNWRAP_OR</a>(Type,  Var,  Expr, ...)</td></tr>
-<tr class="memdesc:a86bb844e3b7e7fb33fcbdf0b65c051ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a single-word Result into <code class="param">Var</code>, or use a fallback expression on error.  <br /></td></tr>
-<tr class="memitem:ae288a6493e2cd3f64ff4a12cb3c23dee" id="r_ae288a6493e2cd3f64ff4a12cb3c23dee"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae288a6493e2cd3f64ff4a12cb3c23dee">RESULT_NAMED_UNWRAP</a>(Type,  Var,  Expr,  Name)</td></tr>
-<tr class="memdesc:ae288a6493e2cd3f64ff4a12cb3c23dee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a named Result into <code class="param">Var</code>, terminating the process on error.  <br /></td></tr>
-<tr class="memitem:a2f1c18e0a73103f37072398135d488f9" id="r_a2f1c18e0a73103f37072398135d488f9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2f1c18e0a73103f37072398135d488f9">RESULT_UNWRAP</a>(Type,  Var,  Expr)</td></tr>
-<tr class="memdesc:a2f1c18e0a73103f37072398135d488f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a single-word Result into <code class="param">Var</code>, terminating the process on error.  <br /></td></tr>
+<tr class="memitem:a110ab6ebcdf72d68b38e82838a990ec2" id="r_a110ab6ebcdf72d68b38e82838a990ec2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a110ab6ebcdf72d68b38e82838a990ec2">RESULT_UNWRAP_OR_ELSE</a>(Name,  Var,  Expr, ...)</td></tr>
+<tr class="memdesc:a110ab6ebcdf72d68b38e82838a990ec2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a Result into <code class="param">Var</code>, running a custom handler on error.  <br /></td></tr>
+<tr class="memitem:ae136f9e2ff887e6601795951b5be543a" id="r_ae136f9e2ff887e6601795951b5be543a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae136f9e2ff887e6601795951b5be543a">RESULT_UNWRAP_OR</a>(Name,  Var,  Expr, ...)</td></tr>
+<tr class="memdesc:ae136f9e2ff887e6601795951b5be543a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a Result into <code class="param">Var</code>, or use a fallback expression on error.  <br /></td></tr>
+<tr class="memitem:ab6fd5258d0c811df7bc413918cc7a629" id="r_ab6fd5258d0c811df7bc413918cc7a629"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab6fd5258d0c811df7bc413918cc7a629">RESULT_UNWRAP</a>(Name,  Var,  Expr)</td></tr>
+<tr class="memdesc:ab6fd5258d0c811df7bc413918cc7a629"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unwrap a Result into <code class="param">Var</code>, terminating the process on error.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Typed Result structs, constructors, predicates, and unwrap macros. </p>
@@ -369,50 +359,6 @@ Macros</h2></td></tr>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="acb0c1e3c2adb4fd68e7ec41f660a2a4d" name="acb0c1e3c2adb4fd68e7ec41f660a2a4d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acb0c1e3c2adb4fd68e7ec41f660a2a4d">&#9670;&#160;</a></span>RESULT_GET_ERR</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define RESULT_GET_ERR</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Type</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Var</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Expr</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a5471fcfcee8a140ba8615980b672006e">RESULT_NAMED_GET_ERR</a>(Type, Var, Expr, Type)</div>
-<div class="ttc" id="aresult_8h_html_a5471fcfcee8a140ba8615980b672006e"><div class="ttname"><a href="#a5471fcfcee8a140ba8615980b672006e">RESULT_NAMED_GET_ERR</a></div><div class="ttdeci">#define RESULT_NAMED_GET_ERR(Type, Var, Expr, Name)</div><div class="ttdoc">Unwrap a named Result&#39;s error message into Var.</div><div class="ttdef"><b>Definition</b> result.h:219</div></div>
-</div><!-- fragment -->
-<p>Unwrap a single-word Result's error message into <code class="param">Var</code>. </p>
-<p>Unwraps the error message from <code class="param">Expr</code> into <code class="param">Var</code>, or terminates the process with <a class="el" href="error_8h.html#a88a76ee847c844cc47b94caac600689da55a05a69540ceb3c268b7d5c2bdda1d4" title="ERR_RESULT_IS_OK">ERR_RESULT_IS_OK</a> if <code class="param">Expr</code> succeeded.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">Type</td><td>Single-identifier C type of the Result's payload and name. </td></tr>
-    <tr><td class="paramname">Var</td><td>Name of an existing variable to receive the unwrapped error message (<span class="tt">const char *</span>). </td></tr>
-    <tr><td class="paramname">Expr</td><td>Expression yielding a <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Type)</a></span>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section warning"><dt>Warning</dt><dd>Expands to multiple statements; enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span>/<span class="tt">else</span>/<span class="tt">for</span>/<span class="tt">while</span> bodies, and omit a trailing <span class="tt">;</span>.</dd></dl>
-<div class="fragment"><div class="line"><span class="keyword">const</span> <span class="keywordtype">char</span> *err_msg;</div>
-<div class="line"><a class="code hl_define" href="#acb0c1e3c2adb4fd68e7ec41f660a2a4d">RESULT_GET_ERR</a>(<span class="keywordtype">int</span>, err_msg, divide(10, 0))</div>
-<div class="line">printf(<span class="stringliteral">&quot;Error: %s\n&quot;</span>, err_msg);</div>
-<div class="ttc" id="aresult_8h_html_acb0c1e3c2adb4fd68e7ec41f660a2a4d"><div class="ttname"><a href="#acb0c1e3c2adb4fd68e7ec41f660a2a4d">RESULT_GET_ERR</a></div><div class="ttdeci">#define RESULT_GET_ERR(Type, Var, Expr)</div><div class="ttdoc">Unwrap a single-word Result&#39;s error message into Var.</div><div class="ttdef"><b>Definition</b> result.h:248</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
 <a id="a3891971c286544996926c2919a9110d5" name="a3891971c286544996926c2919a9110d5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3891971c286544996926c2919a9110d5">&#9670;&#160;</a></span>RESULT_IS_ERR</h2>
 
@@ -470,243 +416,6 @@ Macros</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <span class="tt">.status == <a class="el" href="error_8h.html#a88a76ee847c844cc47b94caac600689da94c4ca8995ad36230ba79a109323a927">ERR_NO_ERROR</a></span>, <span class="tt">0</span> otherwise.</dd></dl>
 <div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a4bfce36ca3f23b7e7ec32f11ed89bef1">RESULT_IS_OK</a>(res)) { ... }</div>
 <div class="ttc" id="aresult_8h_html_a4bfce36ca3f23b7e7ec32f11ed89bef1"><div class="ttname"><a href="#a4bfce36ca3f23b7e7ec32f11ed89bef1">RESULT_IS_OK</a></div><div class="ttdeci">#define RESULT_IS_OK(...)</div><div class="ttdoc">Check whether a Result value represents success.</div><div class="ttdef"><b>Definition</b> result.h:180</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="a5471fcfcee8a140ba8615980b672006e" name="a5471fcfcee8a140ba8615980b672006e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5471fcfcee8a140ba8615980b672006e">&#9670;&#160;</a></span>RESULT_NAMED_GET_ERR</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define RESULT_NAMED_GET_ERR</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Type</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Var</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Expr</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Name</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a332a7ebbfd39292d87fad7d9e0a84654">RESULT</a>(Name) Var##_result = (Expr);                                        \</div>
-<div class="line">if (<a class="code hl_define" href="#a4bfce36ca3f23b7e7ec32f11ed89bef1">RESULT_IS_OK</a>(Var##_result))                                            \</div>
-<div class="line">{                                                                          \</div>
-<div class="line">    THROW_ERROR(<a class="code hl_enumvalue" href="error_8h.html#a88a76ee847c844cc47b94caac600689da55a05a69540ceb3c268b7d5c2bdda1d4">ERR_RESULT_IS_OK</a>,                                          \</div>
-<div class="line">                <span class="stringliteral">&quot;Tried to get err of &quot;</span> #Expr <span class="stringliteral">&quot; but it&#39;s an ok.&quot;</span>);          \</div>
-<div class="line">}                                                                          \</div>
-<div class="line">Var = Var##_result.value.err;</div>
-<div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689da55a05a69540ceb3c268b7d5c2bdda1d4"><div class="ttname"><a href="error_8h.html#a88a76ee847c844cc47b94caac600689da55a05a69540ceb3c268b7d5c2bdda1d4">ERR_RESULT_IS_OK</a></div><div class="ttdeci">@ ERR_RESULT_IS_OK</div><div class="ttdef"><b>Definition</b> error.h:37</div></div>
-</div><!-- fragment -->
-<p>Unwrap a named Result's error message into <code class="param">Var</code>. </p>
-<p>Unwraps the error message from <code class="param">Expr</code> into <code class="param">Var</code>, or terminates the process with <a class="el" href="error_8h.html#a88a76ee847c844cc47b94caac600689da55a05a69540ceb3c268b7d5c2bdda1d4" title="ERR_RESULT_IS_OK">ERR_RESULT_IS_OK</a> if <code class="param">Expr</code> succeeded.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">Type</td><td>C object type of the Result's <span class="tt">.ok</span> payload (unused in expansion). </td></tr>
-    <tr><td class="paramname">Var</td><td>Name of an existing variable to receive the unwrapped error message (<span class="tt">const char *</span>). </td></tr>
-    <tr><td class="paramname">Expr</td><td>Expression yielding a <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Name)</a></span>. </td></tr>
-    <tr><td class="paramname">Name</td><td>Result type name passed to <a class="el" href="#a4ba5b56b5746cc919cb9b04ef7facb36" title="DEFINE_RESULT_NAMED">DEFINE_RESULT_NAMED</a>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section warning"><dt>Warning</dt><dd>Expands to multiple statements; enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span>/<span class="tt">else</span>/<span class="tt">for</span>/<span class="tt">while</span> bodies, and omit a trailing <span class="tt">;</span>.</dd></dl>
-<div class="fragment"><div class="line"><span class="keyword">const</span> <span class="keywordtype">char</span> *err_msg;</div>
-<div class="line"><a class="code hl_define" href="#a5471fcfcee8a140ba8615980b672006e">RESULT_NAMED_GET_ERR</a>(<span class="keyword">struct</span> point, err_msg, make_point_err(), point)</div>
-<div class="line">printf(<span class="stringliteral">&quot;Error: %s\n&quot;</span>, err_msg);</div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="ae288a6493e2cd3f64ff4a12cb3c23dee" name="ae288a6493e2cd3f64ff4a12cb3c23dee"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae288a6493e2cd3f64ff4a12cb3c23dee">&#9670;&#160;</a></span>RESULT_NAMED_UNWRAP</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define RESULT_NAMED_UNWRAP</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Type</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Var</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Expr</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Name</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#ada67f274ecb4849e6949d973b095ba48">RESULT_NAMED_UNWRAP_OR_ELSE</a>(                                               \</div>
-<div class="line">    Type, Var, Expr, Name,                                                 \</div>
-<div class="line">    <a class="code hl_define" href="error_8h.html#a9c0b47872efb49f62c1de05d81e53e7c">THROW_ERROR</a>(<a class="code hl_enumvalue" href="error_8h.html#a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906">ERR_RESULT_IS_ERR</a>,                                         \</div>
-<div class="line">                <span class="stringliteral">&quot;Tried to get result value but &quot;</span> #Expr                     \</div>
-<div class="line">                <span class="stringliteral">&quot; returned an error.&quot;</span>);)</div>
-<div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906"><div class="ttname"><a href="error_8h.html#a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906">ERR_RESULT_IS_ERR</a></div><div class="ttdeci">@ ERR_RESULT_IS_ERR</div><div class="ttdef"><b>Definition</b> error.h:36</div></div>
-<div class="ttc" id="aerror_8h_html_a9c0b47872efb49f62c1de05d81e53e7c"><div class="ttname"><a href="error_8h.html#a9c0b47872efb49f62c1de05d81e53e7c">THROW_ERROR</a></div><div class="ttdeci">#define THROW_ERROR(Code, Msg)</div><div class="ttdoc">Terminate the process with a plain error message string.</div><div class="ttdef"><b>Definition</b> error.h:135</div></div>
-<div class="ttc" id="aresult_8h_html_ada67f274ecb4849e6949d973b095ba48"><div class="ttname"><a href="#ada67f274ecb4849e6949d973b095ba48">RESULT_NAMED_UNWRAP_OR_ELSE</a></div><div class="ttdeci">#define RESULT_NAMED_UNWRAP_OR_ELSE(Type, Var, Expr, Name,...)</div><div class="ttdoc">Unwrap a named Result into Var, running a custom handler on error.</div><div class="ttdef"><b>Definition</b> result.h:277</div></div>
-</div><!-- fragment -->
-<p>Unwrap a named Result into <code class="param">Var</code>, terminating the process on error. </p>
-<p>Unwraps the success value of <code class="param">Expr</code> into <code class="param">Var</code>, or terminates the process with <a class="el" href="error_8h.html#a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906" title="ERR_RESULT_IS_ERR">ERR_RESULT_IS_ERR</a> if <code class="param">Expr</code> returns an error.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">Type</td><td>C type of the unwrapped variable <code class="param">Var</code> (unused in expansion). </td></tr>
-    <tr><td class="paramname">Var</td><td>Name of an existing variable of type <code class="param">Type</code> to receive the unwrapped value. </td></tr>
-    <tr><td class="paramname">Expr</td><td>Expression returning <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Name)</a></span>. </td></tr>
-    <tr><td class="paramname">Name</td><td>Result type name passed to <a class="el" href="#a4ba5b56b5746cc919cb9b04ef7facb36" title="DEFINE_RESULT_NAMED">DEFINE_RESULT_NAMED</a>.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section warning"><dt>Warning</dt><dd>Expands to multiple statements; enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span>/<span class="tt">else</span>/<span class="tt">for</span>/<span class="tt">while</span> bodies, and omit a trailing <span class="tt">;</span>.</dd></dl>
-<div class="fragment"><div class="line"><span class="keyword">struct </span>point pt;</div>
-<div class="line"><a class="code hl_define" href="#ae288a6493e2cd3f64ff4a12cb3c23dee">RESULT_NAMED_UNWRAP</a>(<span class="keyword">struct</span> point, pt, make_point(3, 4), point)</div>
-<div class="ttc" id="aresult_8h_html_ae288a6493e2cd3f64ff4a12cb3c23dee"><div class="ttname"><a href="#ae288a6493e2cd3f64ff4a12cb3c23dee">RESULT_NAMED_UNWRAP</a></div><div class="ttdeci">#define RESULT_NAMED_UNWRAP(Type, Var, Expr, Name)</div><div class="ttdoc">Unwrap a named Result into Var, terminating the process on error.</div><div class="ttdef"><b>Definition</b> result.h:389</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="ac61e25ff9f474edc8e8797ce958a82e4" name="ac61e25ff9f474edc8e8797ce958a82e4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac61e25ff9f474edc8e8797ce958a82e4">&#9670;&#160;</a></span>RESULT_NAMED_UNWRAP_OR</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define RESULT_NAMED_UNWRAP_OR</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Type</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Var</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Expr</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Name</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a332a7ebbfd39292d87fad7d9e0a84654">RESULT</a>(Name) Var##_result = (Expr);                                        \</div>
-<div class="line">Type Var =                                                                 \</div>
-<div class="line">    RESULT_IS_OK(Var##_result) ? Var##_result.value.ok : (__VA_ARGS__);</div>
-</div><!-- fragment -->
-<p>Unwrap a named Result into <code class="param">Var</code>, or use a fallback expression on error. </p>
-<p>Declares and initializes <code class="param">Var</code> with the success value of <code class="param">Expr</code>, or evaluates a fallback expression if <code class="param">Expr</code> produces an error.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">Type</td><td>C type of the unwrapped variable <code class="param">Var</code>. </td></tr>
-    <tr><td class="paramname">Var</td><td>Name of the variable to declare for the unwrapped value. </td></tr>
-    <tr><td class="paramname">Expr</td><td>Expression returning <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Name)</a></span>. </td></tr>
-    <tr><td class="paramname">Name</td><td>Result type name passed to <a class="el" href="#a4ba5b56b5746cc919cb9b04ef7facb36" title="DEFINE_RESULT_NAMED">DEFINE_RESULT_NAMED</a>. </td></tr>
-    <tr><td class="paramname">...</td><td>Fallback expression evaluated only if <code class="param">Expr</code> returns an error.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section warning"><dt>Warning</dt><dd>Expands to multiple statements; enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span>/<span class="tt">else</span>/<span class="tt">for</span>/<span class="tt">while</span> bodies, and omit a trailing <span class="tt">;</span>.</dd></dl>
-<div class="fragment"><div class="line"><a class="code hl_define" href="#ac61e25ff9f474edc8e8797ce958a82e4">RESULT_NAMED_UNWRAP_OR</a>(<span class="keyword">struct</span> point, pt, make_point_err(), point,</div>
-<div class="line">                       (<span class="keyword">struct</span> point){ .x = 0, .y = 0 })</div>
-<div class="ttc" id="aresult_8h_html_ac61e25ff9f474edc8e8797ce958a82e4"><div class="ttname"><a href="#ac61e25ff9f474edc8e8797ce958a82e4">RESULT_NAMED_UNWRAP_OR</a></div><div class="ttdeci">#define RESULT_NAMED_UNWRAP_OR(Type, Var, Expr, Name,...)</div><div class="ttdoc">Unwrap a named Result into Var, or use a fallback expression on error.</div><div class="ttdef"><b>Definition</b> result.h:342</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="ada67f274ecb4849e6949d973b095ba48" name="ada67f274ecb4849e6949d973b095ba48"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ada67f274ecb4849e6949d973b095ba48">&#9670;&#160;</a></span>RESULT_NAMED_UNWRAP_OR_ELSE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define RESULT_NAMED_UNWRAP_OR_ELSE</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Type</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Var</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Expr</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Name</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a332a7ebbfd39292d87fad7d9e0a84654">RESULT</a>(Name) Var##_result = (Expr);                                        \</div>
-<div class="line">if (<a class="code hl_define" href="#a3891971c286544996926c2919a9110d5">RESULT_IS_ERR</a>(Var##_result))                                           \</div>
-<div class="line">{                                                                          \</div>
-<div class="line">    __VA_ARGS__                                                            \</div>
-<div class="line">}                                                                          \</div>
-<div class="line">if (<a class="code hl_define" href="#a3891971c286544996926c2919a9110d5">RESULT_IS_ERR</a>(Var##_result))                                           \</div>
-<div class="line">{                                                                          \</div>
-<div class="line">    THROW_ERROR_FMT(                                                       \</div>
-<div class="line">        <a class="code hl_enumvalue" href="error_8h.html#a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906">ERR_RESULT_IS_ERR</a>,                                                 \</div>
-<div class="line">        <span class="stringliteral">&quot;&quot;</span> #Var <span class="stringliteral">&quot;_result is still an error type but should not be. &quot;</span> #Var  \</div>
-<div class="line">        <span class="stringliteral">&quot; error message: %s&quot;</span>,                                              \</div>
-<div class="line">        Var##_result.value.err);                                           \</div>
-<div class="line">}                                                                          \</div>
-<div class="line">Var = Var##_result.value.ok;</div>
-</div><!-- fragment -->
-<p>Unwrap a named Result into <code class="param">Var</code>, running a custom handler on error. </p>
-<p>Unwraps the success value of <code class="param">Expr</code> into <code class="param">Var</code>, executing a custom error handler on failure and terminating with <a class="el" href="error_8h.html#a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906" title="ERR_RESULT_IS_ERR">ERR_RESULT_IS_ERR</a> if recovery fails.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">Type</td><td>C type of the unwrapped variable <code class="param">Var</code> (unused in expansion). </td></tr>
-    <tr><td class="paramname">Var</td><td>Name of an existing variable of type <code class="param">Type</code> to receive the unwrapped value. </td></tr>
-    <tr><td class="paramname">Expr</td><td>Expression returning <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Name)</a></span>. </td></tr>
-    <tr><td class="paramname">Name</td><td>Result type name passed to <a class="el" href="#a4ba5b56b5746cc919cb9b04ef7facb36" title="DEFINE_RESULT_NAMED">DEFINE_RESULT_NAMED</a>. </td></tr>
-    <tr><td class="paramname">...</td><td>Error-handling statement or block executed when <code class="param">Expr</code> fails.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section warning"><dt>Warning</dt><dd>Expands to multiple statements; enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span>/<span class="tt">else</span>/<span class="tt">for</span>/<span class="tt">while</span> bodies, and omit a trailing <span class="tt">;</span>.</dd></dl>
-<div class="fragment"><div class="line"><span class="keyword">struct </span>point *p;</div>
-<div class="line"><a class="code hl_define" href="#ada67f274ecb4849e6949d973b095ba48">RESULT_NAMED_UNWRAP_OR_ELSE</a>(<span class="keyword">struct</span> point *, p, alloc_point(1, 2), point_ptr,</div>
-<div class="line">{</div>
-<div class="line">    fprintf(stderr, <span class="stringliteral">&quot;Error (%d): %s\n&quot;</span>, (<span class="keywordtype">int</span>)p_result.status,</div>
-<div class="line">            p_result.value.err);</div>
-<div class="line">    <span class="keywordflow">return</span> 1;</div>
-<div class="line">})</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -773,8 +482,8 @@ Macros</h2></td></tr>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="a2f1c18e0a73103f37072398135d488f9" name="a2f1c18e0a73103f37072398135d488f9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2f1c18e0a73103f37072398135d488f9">&#9670;&#160;</a></span>RESULT_UNWRAP</h2>
+<a id="ab6fd5258d0c811df7bc413918cc7a629" name="ab6fd5258d0c811df7bc413918cc7a629"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6fd5258d0c811df7bc413918cc7a629">&#9670;&#160;</a></span>RESULT_UNWRAP</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -782,7 +491,7 @@ Macros</h2></td></tr>
         <tr>
           <td class="memname">#define RESULT_UNWRAP</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Type</em></span>, </td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Name</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -796,27 +505,35 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#ae288a6493e2cd3f64ff4a12cb3c23dee">RESULT_NAMED_UNWRAP</a>(Type, Var, Expr, Type)</div>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a110ab6ebcdf72d68b38e82838a990ec2">RESULT_UNWRAP_OR_ELSE</a>(                                                     \</div>
+<div class="line">    Name, Var, Expr,                                                       \</div>
+<div class="line">    <a class="code hl_define" href="error_8h.html#a11b02b3431c3f669945fea0002d70e2a">THROW_ERROR_FMT</a>(<a class="code hl_enumvalue" href="error_8h.html#a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906">ERR_RESULT_IS_ERR</a>,                                     \</div>
+<div class="line">                    <span class="stringliteral">&quot;Tried to get result value but &quot;</span> #Expr                 \</div>
+<div class="line">                    <span class="stringliteral">&quot; returned an error with message: %s&quot;</span>,                 \</div>
+<div class="line">                    Var##_result.value.err);)</div>
+<div class="ttc" id="aerror_8h_html_a11b02b3431c3f669945fea0002d70e2a"><div class="ttname"><a href="error_8h.html#a11b02b3431c3f669945fea0002d70e2a">THROW_ERROR_FMT</a></div><div class="ttdeci">#define THROW_ERROR_FMT(Code, Fmt,...)</div><div class="ttdoc">Terminate the process with a formatted error message.</div><div class="ttdef"><b>Definition</b> error.h:114</div></div>
+<div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906"><div class="ttname"><a href="error_8h.html#a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906">ERR_RESULT_IS_ERR</a></div><div class="ttdeci">@ ERR_RESULT_IS_ERR</div><div class="ttdef"><b>Definition</b> error.h:36</div></div>
+<div class="ttc" id="aresult_8h_html_a110ab6ebcdf72d68b38e82838a990ec2"><div class="ttname"><a href="#a110ab6ebcdf72d68b38e82838a990ec2">RESULT_UNWRAP_OR_ELSE</a></div><div class="ttdeci">#define RESULT_UNWRAP_OR_ELSE(Name, Var, Expr,...)</div><div class="ttdoc">Unwrap a Result into Var, running a custom handler on error.</div><div class="ttdef"><b>Definition</b> result.h:222</div></div>
 </div><!-- fragment -->
-<p>Unwrap a single-word Result into <code class="param">Var</code>, terminating the process on error. </p>
+<p>Unwrap a Result into <code class="param">Var</code>, terminating the process on error. </p>
 <p>Unwraps the success value of <code class="param">Expr</code> into <code class="param">Var</code>, or terminates the process with <a class="el" href="error_8h.html#a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906" title="ERR_RESULT_IS_ERR">ERR_RESULT_IS_ERR</a> if <code class="param">Expr</code> returns an error.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">Type</td><td>Single-identifier C type of <code class="param">Var</code> and the Result name. </td></tr>
-    <tr><td class="paramname">Var</td><td>Name of an existing variable of type <code class="param">Type</code> to receive the unwrapped value. </td></tr>
-    <tr><td class="paramname">Expr</td><td>Expression returning <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Type)</a></span>.</td></tr>
+    <tr><td class="paramname">Name</td><td>Identifier suffix of the defined Result type. </td></tr>
+    <tr><td class="paramname">Var</td><td>Name of an existing variable to receive the unwrapped value. </td></tr>
+    <tr><td class="paramname">Expr</td><td>Expression returning <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Name)</a></span>.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section warning"><dt>Warning</dt><dd>Expands to multiple statements; enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span>/<span class="tt">else</span>/<span class="tt">for</span>/<span class="tt">while</span> bodies, and omit a trailing <span class="tt">;</span>.</dd></dl>
-<div class="fragment"><div class="line"><span class="keywordtype">int</span> quotient;</div>
-<div class="line"><a class="code hl_define" href="#a2f1c18e0a73103f37072398135d488f9">RESULT_UNWRAP</a>(<span class="keywordtype">int</span>, quotient, divide(10, 2))</div>
-<div class="ttc" id="aresult_8h_html_a2f1c18e0a73103f37072398135d488f9"><div class="ttname"><a href="#a2f1c18e0a73103f37072398135d488f9">RESULT_UNWRAP</a></div><div class="ttdeci">#define RESULT_UNWRAP(Type, Var, Expr)</div><div class="ttdoc">Unwrap a single-word Result into Var, terminating the process on error.</div><div class="ttdef"><b>Definition</b> result.h:416</div></div>
+<div class="fragment"><div class="line"><span class="keyword">struct </span>point pt;</div>
+<div class="line"><a class="code hl_define" href="#ab6fd5258d0c811df7bc413918cc7a629">RESULT_UNWRAP</a>(point, pt, make_point(3, 4))</div>
+<div class="ttc" id="aresult_8h_html_ab6fd5258d0c811df7bc413918cc7a629"><div class="ttname"><a href="#ab6fd5258d0c811df7bc413918cc7a629">RESULT_UNWRAP</a></div><div class="ttdeci">#define RESULT_UNWRAP(Name, Var, Expr)</div><div class="ttdoc">Unwrap a Result into Var, terminating the process on error.</div><div class="ttdef"><b>Definition</b> result.h:280</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="a86bb844e3b7e7fb33fcbdf0b65c051ed" name="a86bb844e3b7e7fb33fcbdf0b65c051ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a86bb844e3b7e7fb33fcbdf0b65c051ed">&#9670;&#160;</a></span>RESULT_UNWRAP_OR</h2>
+<a id="ae136f9e2ff887e6601795951b5be543a" name="ae136f9e2ff887e6601795951b5be543a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae136f9e2ff887e6601795951b5be543a">&#9670;&#160;</a></span>RESULT_UNWRAP_OR</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -824,7 +541,7 @@ Macros</h2></td></tr>
         <tr>
           <td class="memname">#define RESULT_UNWRAP_OR</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Type</em></span>, </td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Name</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -843,27 +560,30 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#ac61e25ff9f474edc8e8797ce958a82e4">RESULT_NAMED_UNWRAP_OR</a>(Type, Var, Expr, Type, __VA_ARGS__)</div>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a332a7ebbfd39292d87fad7d9e0a84654">RESULT</a>(Name) Var##_result = (Expr);                                        \</div>
+<div class="line">Var = <a class="code hl_define" href="#a4bfce36ca3f23b7e7ec32f11ed89bef1">RESULT_IS_OK</a>(Var##_result) ? Var##_result.value.ok : (__VA_ARGS__);</div>
 </div><!-- fragment -->
-<p>Unwrap a single-word Result into <code class="param">Var</code>, or use a fallback expression on error. </p>
-<p>Declares and initializes <code class="param">Var</code> with the success value of <code class="param">Expr</code>, or evaluates a fallback expression if <code class="param">Expr</code> produces an error.</p>
+<p>Unwrap a Result into <code class="param">Var</code>, or use a fallback expression on error. </p>
+<p>Assigns the success value of <code class="param">Expr</code> to <code class="param">Var</code>, or evaluates a fallback expression if <code class="param">Expr</code> produces an error.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">Type</td><td>Single-identifier C type of <code class="param">Var</code> and the Result name. </td></tr>
-    <tr><td class="paramname">Var</td><td>Name of the variable to declare for the unwrapped value. </td></tr>
-    <tr><td class="paramname">Expr</td><td>Expression returning <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Type)</a></span>. </td></tr>
+    <tr><td class="paramname">Name</td><td>Identifier suffix of the defined Result type. </td></tr>
+    <tr><td class="paramname">Var</td><td>Name of an existing variable to receive the unwrapped value. </td></tr>
+    <tr><td class="paramname">Expr</td><td>Expression returning <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Name)</a></span>. </td></tr>
     <tr><td class="paramname">...</td><td>Fallback expression evaluated only if <code class="param">Expr</code> returns an error.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section warning"><dt>Warning</dt><dd>Expands to multiple statements; enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span>/<span class="tt">else</span>/<span class="tt">for</span>/<span class="tt">while</span> bodies, and omit a trailing <span class="tt">;</span>.</dd></dl>
-<div class="fragment"><div class="line"><a class="code hl_define" href="#a86bb844e3b7e7fb33fcbdf0b65c051ed">RESULT_UNWRAP_OR</a>(<span class="keywordtype">int</span>, safe_div, divide(10, 0), -1)</div>
-<div class="ttc" id="aresult_8h_html_a86bb844e3b7e7fb33fcbdf0b65c051ed"><div class="ttname"><a href="#a86bb844e3b7e7fb33fcbdf0b65c051ed">RESULT_UNWRAP_OR</a></div><div class="ttdeci">#define RESULT_UNWRAP_OR(Type, Var, Expr,...)</div><div class="ttdoc">Unwrap a single-word Result into Var, or use a fallback expression on error.</div><div class="ttdef"><b>Definition</b> result.h:366</div></div>
+<div class="fragment"><div class="line"><span class="keyword">struct </span>point pt;</div>
+<div class="line"><a class="code hl_define" href="#ae136f9e2ff887e6601795951b5be543a">RESULT_UNWRAP_OR</a>(point, pt, make_point_err(),</div>
+<div class="line">                 ((<span class="keyword">struct</span> point){ .x = 0, .y = 0 }))</div>
+<div class="ttc" id="aresult_8h_html_ae136f9e2ff887e6601795951b5be543a"><div class="ttname"><a href="#ae136f9e2ff887e6601795951b5be543a">RESULT_UNWRAP_OR</a></div><div class="ttdeci">#define RESULT_UNWRAP_OR(Name, Var, Expr,...)</div><div class="ttdoc">Unwrap a Result into Var, or use a fallback expression on error.</div><div class="ttdef"><b>Definition</b> result.h:258</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
-<a id="a13f4932218b596231a90be805b387f94" name="a13f4932218b596231a90be805b387f94"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a13f4932218b596231a90be805b387f94">&#9670;&#160;</a></span>RESULT_UNWRAP_OR_ELSE</h2>
+<a id="a110ab6ebcdf72d68b38e82838a990ec2" name="a110ab6ebcdf72d68b38e82838a990ec2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a110ab6ebcdf72d68b38e82838a990ec2">&#9670;&#160;</a></span>RESULT_UNWRAP_OR_ELSE</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -871,7 +591,7 @@ Macros</h2></td></tr>
         <tr>
           <td class="memname">#define RESULT_UNWRAP_OR_ELSE</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Type</em></span>, </td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Name</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -890,27 +610,40 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#ada67f274ecb4849e6949d973b095ba48">RESULT_NAMED_UNWRAP_OR_ELSE</a>(Type, Var, Expr, Type, __VA_ARGS__)</div>
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a332a7ebbfd39292d87fad7d9e0a84654">RESULT</a>(Name) Var##_result = (Expr);                                        \</div>
+<div class="line">if (<a class="code hl_define" href="#a3891971c286544996926c2919a9110d5">RESULT_IS_ERR</a>(Var##_result))                                           \</div>
+<div class="line">{                                                                          \</div>
+<div class="line">    __VA_ARGS__                                                            \</div>
+<div class="line">}                                                                          \</div>
+<div class="line">if (<a class="code hl_define" href="#a3891971c286544996926c2919a9110d5">RESULT_IS_ERR</a>(Var##_result))                                           \</div>
+<div class="line">{                                                                          \</div>
+<div class="line">    THROW_ERROR_FMT(                                                       \</div>
+<div class="line">        <a class="code hl_enumvalue" href="error_8h.html#a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906">ERR_RESULT_IS_ERR</a>,                                                 \</div>
+<div class="line">        <span class="stringliteral">&quot;&quot;</span> #Var <span class="stringliteral">&quot;_result is still an error type but should not be. &quot;</span> #Var  \</div>
+<div class="line">        <span class="stringliteral">&quot; error message: %s&quot;</span>,                                              \</div>
+<div class="line">        Var##_result.value.err);                                           \</div>
+<div class="line">}                                                                          \</div>
+<div class="line">Var = Var##_result.value.ok;</div>
 </div><!-- fragment -->
-<p>Unwrap a single-word Result into <code class="param">Var</code>, running a custom handler on error. </p>
+<p>Unwrap a Result into <code class="param">Var</code>, running a custom handler on error. </p>
 <p>Unwraps the success value of <code class="param">Expr</code> into <code class="param">Var</code>, executing a custom error handler on failure and terminating with <a class="el" href="error_8h.html#a88a76ee847c844cc47b94caac600689da8c7fd522ab3ede6660652b6c435f2906" title="ERR_RESULT_IS_ERR">ERR_RESULT_IS_ERR</a> if recovery fails.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">Type</td><td>Single-identifier C type of <code class="param">Var</code> and the Result name. </td></tr>
-    <tr><td class="paramname">Var</td><td>Name of an existing variable of type <code class="param">Type</code> to receive the unwrapped value. </td></tr>
-    <tr><td class="paramname">Expr</td><td>Expression returning <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Type)</a></span>. </td></tr>
+    <tr><td class="paramname">Name</td><td>Identifier suffix of the defined Result type. </td></tr>
+    <tr><td class="paramname">Var</td><td>Name of an existing variable to receive the unwrapped value. </td></tr>
+    <tr><td class="paramname">Expr</td><td>Expression returning <span class="tt"><a class="el" href="#a332a7ebbfd39292d87fad7d9e0a84654" title="Expand to the Result struct type name associated with Name.">RESULT(Name)</a></span>. </td></tr>
     <tr><td class="paramname">...</td><td>Error-handling statement or block executed when <code class="param">Expr</code> fails.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section warning"><dt>Warning</dt><dd>Expands to multiple statements; enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span>/<span class="tt">else</span>/<span class="tt">for</span>/<span class="tt">while</span> bodies, and omit a trailing <span class="tt">;</span>.</dd></dl>
-<div class="fragment"><div class="line"><span class="keywordtype">int</span> q;</div>
-<div class="line"><a class="code hl_define" href="#a13f4932218b596231a90be805b387f94">RESULT_UNWRAP_OR_ELSE</a>(<span class="keywordtype">int</span>, q, divide(10, 0), {</div>
-<div class="line">    <a class="code hl_define" href="error_8h.html#a11b02b3431c3f669945fea0002d70e2a">THROW_ERROR_FMT</a>(q_result.status, <span class="stringliteral">&quot;divide failed: %s&quot;</span>,</div>
-<div class="line">                    q_result.value.err);</div>
+<div class="fragment"><div class="line"><span class="keyword">struct </span>point *p;</div>
+<div class="line"><a class="code hl_define" href="#a110ab6ebcdf72d68b38e82838a990ec2">RESULT_UNWRAP_OR_ELSE</a>(point_ptr, p, alloc_point(1, 2),</div>
+<div class="line">{</div>
+<div class="line">    fprintf(stderr, <span class="stringliteral">&quot;Error (%d): %s\n&quot;</span>, (<span class="keywordtype">int</span>)p_result.status,</div>
+<div class="line">            p_result.value.err);</div>
+<div class="line">    <span class="keywordflow">return</span> 1;</div>
 <div class="line">})</div>
-<div class="ttc" id="aerror_8h_html_a11b02b3431c3f669945fea0002d70e2a"><div class="ttname"><a href="error_8h.html#a11b02b3431c3f669945fea0002d70e2a">THROW_ERROR_FMT</a></div><div class="ttdeci">#define THROW_ERROR_FMT(Code, Fmt,...)</div><div class="ttdoc">Terminate the process with a formatted error message.</div><div class="ttdef"><b>Definition</b> error.h:114</div></div>
-<div class="ttc" id="aresult_8h_html_a13f4932218b596231a90be805b387f94"><div class="ttname"><a href="#a13f4932218b596231a90be805b387f94">RESULT_UNWRAP_OR_ELSE</a></div><div class="ttdeci">#define RESULT_UNWRAP_OR_ELSE(Type, Var, Expr,...)</div><div class="ttdoc">Unwrap a single-word Result into Var, running a custom handler on error.</div><div class="ttdef"><b>Definition</b> result.h:318</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

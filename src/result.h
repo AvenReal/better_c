@@ -195,17 +195,15 @@
 #define RESULT_IS_ERR(...) ((__VA_ARGS__).status != ERR_NO_ERROR)
 
 /**
- * @brief Unwrap a named Result into @p Var, running a custom handler on error.
+ * @brief Unwrap a Result into @p Var, running a custom handler on error.
  *
  * Unwraps the success value of @p Expr into @p Var, executing a custom error
  * handler on failure and terminating with @ref ERR_RESULT_IS_ERR if recovery
  * fails.
  *
- * @param Type C type of the unwrapped variable @p Var (unused in expansion).
- * @param Var  Name of an existing variable of type @p Type to receive the
- * unwrapped value.
+ * @param Name Identifier suffix of the defined Result type.
+ * @param Var  Name of an existing variable to receive the unwrapped value.
  * @param Expr Expression returning `RESULT(Name)`.
- * @param Name Result type name passed to @ref DEFINE_RESULT_NAMED.
  * @param ...  Error-handling statement or block executed when @p Expr fails.
  *
  * @warning Expands to multiple statements; enclose in `{ ... }` inside
@@ -213,7 +211,7 @@
  *
  * @code{.c}
  * struct point *p;
- * RESULT_UNWRAP_OR_ELSE(struct point *, p, alloc_point(1, 2), point_ptr,
+ * RESULT_UNWRAP_OR_ELSE(point_ptr, p, alloc_point(1, 2),
  * {
  *     fprintf(stderr, "Error (%d): %s\n", (int)p_result.status,
  *             p_result.value.err);
@@ -238,24 +236,23 @@
     Var = Var##_result.value.ok;
 
 /**
- * @brief Unwrap a named Result into @p Var, or use a fallback expression on
- * error.
+ * @brief Unwrap a Result into @p Var, or use a fallback expression on error.
  *
- * Declares and initializes @p Var with the success value of @p Expr, or
- * evaluates a fallback expression if @p Expr produces an error.
+ * Assigns the success value of @p Expr to @p Var, or evaluates a fallback
+ * expression if @p Expr produces an error.
  *
- * @param Type C type of the unwrapped variable @p Var.
- * @param Var  Name of the variable to declare for the unwrapped value.
+ * @param Name Identifier suffix of the defined Result type.
+ * @param Var  Name of an existing variable to receive the unwrapped value.
  * @param Expr Expression returning `RESULT(Name)`.
- * @param Name Result type name passed to @ref DEFINE_RESULT_NAMED.
  * @param ...  Fallback expression evaluated only if @p Expr returns an error.
  *
  * @warning Expands to multiple statements; enclose in `{ ... }` inside
  *          unbraced `if`/`else`/`for`/`while` bodies, and omit a trailing `;`.
  *
  * @code{.c}
- * RESULT_UNWRAP_OR(struct point, pt, make_point_err(), point,
- *                        (struct point){ .x = 0, .y = 0 })
+ * struct point pt;
+ * RESULT_UNWRAP_OR(point, pt, make_point_err(),
+ *                  ((struct point){ .x = 0, .y = 0 }))
  * @endcode
  */
 #define RESULT_UNWRAP_OR(Name, Var, Expr, ...)                                 \
@@ -263,28 +260,26 @@
     Var = RESULT_IS_OK(Var##_result) ? Var##_result.value.ok : (__VA_ARGS__);
 
 /**
- * @brief Unwrap a named Result into @p Var, terminating the process on error.
+ * @brief Unwrap a Result into @p Var, terminating the process on error.
  *
  * Unwraps the success value of @p Expr into @p Var, or terminates the process
  * with @ref ERR_RESULT_IS_ERR if @p Expr returns an error.
  *
- * @param Type C type of the unwrapped variable @p Var (unused in expansion).
- * @param Var  Name of an existing variable of type @p Type to receive the
- * unwrapped value.
+ * @param Name Identifier suffix of the defined Result type.
+ * @param Var  Name of an existing variable to receive the unwrapped value.
  * @param Expr Expression returning `RESULT(Name)`.
- * @param Name Result type name passed to @ref DEFINE_RESULT_NAMED.
  *
  * @warning Expands to multiple statements; enclose in `{ ... }` inside
  *          unbraced `if`/`else`/`for`/`while` bodies, and omit a trailing `;`.
  *
  * @code{.c}
  * struct point pt;
- * RESULT_UNWRAP(struct point, pt, make_point(3, 4), point)
+ * RESULT_UNWRAP(point, pt, make_point(3, 4))
  * @endcode
  */
 #define RESULT_UNWRAP(Name, Var, Expr)                                         \
     RESULT_UNWRAP_OR_ELSE(                                                     \
-        Type, Var, Expr, Name,                                                 \
+        Name, Var, Expr,                                                       \
         THROW_ERROR_FMT(ERR_RESULT_IS_ERR,                                     \
                         "Tried to get result value but " #Expr                 \
                         " returned an error with message: %s",                 \

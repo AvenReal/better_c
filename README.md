@@ -16,7 +16,7 @@ https://avenreal.github.io/better_c/
 The library consists of two modular headers located in `src/`:
 
 - [`src/error.h`](src/error.h): Diagnostic error codes, fatal error termination macros (`THROW_ERROR`, `THROW_ERROR_FMT`), assertion checks (`ASSERT`, `ASSERT_FMT`), and stderr logging utilities.
-- [`src/result.h`](src/result.h): Type-safe `Result` definitions, constructors (`RESULT_OK`, `RESULT_ERR`), predicate checks (`RESULT_IS_OK`, `RESULT_IS_ERR`), and unwrapping macros (`RESULT_UNWRAP`, `RESULT_UNWRAP_OR`, `RESULT_UNWRAP_OR_ELSE`, `RESULT_GET_ERR`).
+- [`src/result.h`](src/result.h): Type-safe `Result` definitions, constructors (`RESULT_OK`, `RESULT_ERR`), predicate checks (`RESULT_IS_OK`, `RESULT_IS_ERR`), and unwrapping macros (`RESULT_UNWRAP`, `RESULT_UNWRAP_OR`, `RESULT_UNWRAP_OR_ELSE`).
 
 ---
 
@@ -81,10 +81,9 @@ int main(void)
   - `RESULT_IS_OK(...)`: Checks if `.status == ERR_NO_ERROR`.
   - `RESULT_IS_ERR(...)`: Checks if `.status != ERR_NO_ERROR`.
 - **Unwrapping & Pattern Matching**:
-  - `RESULT_UNWRAP(Type, Var, Expr)` / `RESULT_UNWRAP(...)`: Unwraps into `Type Var`, immediately terminating with `ERR_RESULT_IS_ERR` on error.
-  - `RESULT_UNWRAP_OR(Type, Var, Expr, Fallback)`: Unwraps into `Type Var`, lazily evaluating `Fallback` on error.
-  - `RESULT_UNWRAP_OR_ELSE(Type, Var, Expr, Handler)`: Unwraps into `Type Var`, executing `Handler` on error with `<Var>_result` in scope for inspection or recovery via `RESULT_OK`.
-  - `RESULT_GET_ERR(Res)` / `RESULT_GET_ERR(Type, Var, Expr)`: Safely inspects or unwraps error message string into `const char *Var`.
+  - `RESULT_UNWRAP(Name, Var, Expr)`: Unwraps into `Var`, immediately terminating with `ERR_RESULT_IS_ERR` on error.
+  - `RESULT_UNWRAP_OR(Name, Var, Expr, Fallback)`: Unwraps into `Var`, evaluating `Fallback` on error.
+  - `RESULT_UNWRAP_OR_ELSE(Name, Var, Expr, Handler)`: Unwraps into `Var`, executing `Handler` on error with `<Var>_result` in scope for inspection or recovery via `RESULT_OK`.
 
 ### Simple Example
 
@@ -111,7 +110,8 @@ int main(void)
     RESULT_UNWRAP(int, quotient, divide(10, 2))
     printf("10 / 2 = %d\n", quotient);
 
-    /* 2. Fallback on error (declares and initializes safe_div) */
+    /* 2. Fallback on error */
+    int safe_div;
     RESULT_UNWRAP_OR(int, safe_div, divide(10, 0), -1)
     printf("10 / 0 with fallback = %d\n", safe_div);
 
@@ -119,7 +119,7 @@ int main(void)
     int handled;
     RESULT_UNWRAP_OR_ELSE(int, handled, divide(10, 0), {
         printf("Division error caught (%d): %s\n",
-               handled_result.status, RESULT_GET_ERR(handled_result));
+               handled_result.status, handled_result.value.err);
         handled_result = RESULT_OK(int, 0); /* recover with 0 */
     })
     printf("Recovered value: %d\n", handled);
@@ -161,7 +161,7 @@ Result types encapsulate their payload inside a dedicated union member `.value`:
   - `enum error_code status;` — error status code.
   - `RESULT_UNION(Name) value;` — union holding either `ok` or `err`.
 
-_Note:_ `.ok` and `.err` should not be accessed directly as struct members; access them via the standard macros (`RESULT_OK`, `RESULT_ERR`, `RESULT_UNWRAP*`, `RESULT_GET_ERR*`).
+_Note:_ `.ok` and `.err` should not be accessed directly as struct members; access them via the standard macros (`RESULT_OK`, `RESULT_ERR`, `RESULT_UNWRAP*`).
 
 #### Defining Types
 
@@ -175,11 +175,9 @@ DEFINE_RESULT_NAMED(int *, int_ptr)
 
 #### Unwrapping Variations
 
-- **`RESULT_UNWRAP(Type, Var, Expr)`**: Evaluates `Expr`. On error, terminates via `THROW_ERROR(ERR_RESULT_IS_ERR, ...)`.
-- **`RESULT_UNWRAP_OR(Type, Var, Expr, Fallback)`**: Evaluates `Expr`. If error, assigns `Fallback` expression lazily.
-- **`RESULT_UNWRAP_OR_ELSE(Type, Var, Expr, Handler)`**: Evaluates `Expr`. On error, executes `Handler`. The handler must either transfer control (`return`, `break`, `continue`, `goto`, `THROW_ERROR`) or recover explicitly with `<Var>_result = RESULT_OK(Name, value);`.
-- **`RESULT_GET_ERR(Res)`**: Returns `const char *` error string from an existing result variable.
-- **`RESULT_GET_ERR(Type, Var, Expr)`**: Evaluates `Expr` and unwraps error message into `const char *Var`. If `Expr` succeeded, terminates with `ERR_RESULT_IS_OK`.
+- **`RESULT_UNWRAP(Name, Var, Expr)`**: Evaluates `Expr`. On error, terminates via `THROW_ERROR(ERR_RESULT_IS_ERR, ...)`.
+- **`RESULT_UNWRAP_OR(Name, Var, Expr, Fallback)`**: Evaluates `Expr`. If error, assigns `Fallback` expression.
+- **`RESULT_UNWRAP_OR_ELSE(Name, Var, Expr, Handler)`**: Evaluates `Expr`. On error, executes `Handler`. The handler must either transfer control (`return`, `break`, `continue`, `goto`, `THROW_ERROR`) or recover explicitly with `<Var>_result = RESULT_OK(Name, value);`.
 
 ---
 

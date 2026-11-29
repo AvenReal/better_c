@@ -168,7 +168,7 @@ static void child_get_result_throws(void)
 static void child_get_result_named_throws(void)
 {
     struct point pt;
-    RESULT_UNWRAP(struct point, pt, fail_point(), point)
+    RESULT_UNWRAP(point, pt, fail_point())
     (void)pt;
 }
 
@@ -194,23 +194,8 @@ static void child_or_else_named_unhandled_throws(void)
 {
     struct point pt;
     /* Falling through without recovering or transferring control must throw */
-    RESULT_UNWRAP_OR_ELSE(struct point, pt, fail_point(), point, { (void)0; })
+    RESULT_UNWRAP_OR_ELSE(point, pt, fail_point(), { (void)0; })
     (void)pt;
-}
-
-static void child_get_result_err_on_ok_throws(void)
-{
-    const char *err_msg;
-    RESULT_GET_ERR(int, err_msg, divide(10, 2))
-    (void)err_msg;
-}
-
-static void child_get_result_err_named_on_ok_throws(void)
-{
-    const char *err_msg;
-    RESULT_NAMED_GET_ERR(struct point, err_msg,
-                         RESULT_OK(point, ((struct point){ 1, 2 })), point)
-    (void)err_msg;
 }
 
 static void test_define_result_all_types(void)
@@ -225,23 +210,21 @@ static void test_define_result_all_types(void)
     assert(d_val == 3.5);
 
     unsigned long ul_val;
-    RESULT_UNWRAP(unsigned long, ul_val, RESULT_OK(ulong, 123456UL), ulong)
+    RESULT_UNWRAP(ulong, ul_val, RESULT_OK(ulong, 123456UL))
     assert(ul_val == 123456UL);
 
     int ci_val;
-    RESULT_UNWRAP(int, ci_val, RESULT_OK(const_int, 77), const_int)
+    RESULT_UNWRAP(const_int, ci_val, RESULT_OK(const_int, 77))
     assert(ci_val == 77);
 
     struct point cp_init = { .x = 8, .y = 9 };
     struct point cp_val;
-    RESULT_UNWRAP(struct point, cp_val, RESULT_OK(const_point, cp_init),
-                  const_point)
+    RESULT_UNWRAP(const_point, cp_val, RESULT_OK(const_point, cp_init))
     assert(cp_val.x == 8 && cp_val.y == 9);
 
     int cp_target = 10;
     int *cip_val;
-    RESULT_UNWRAP(int *const, cip_val, RESULT_OK(const_int_ptr, &cp_target),
-                  const_int_ptr)
+    RESULT_UNWRAP(const_int_ptr, cip_val, RESULT_OK(const_int_ptr, &cp_target))
     assert(cip_val == &cp_target);
 
     /* Unwrapping const-qualified and volatile-qualified result variables */
@@ -255,58 +238,58 @@ static void test_define_result_all_types(void)
     RESULT_UNWRAP(int, from_vol, vol_res)
     assert(from_vol == 89);
 
+    int vol_or;
     RESULT_UNWRAP_OR(int, vol_or, vol_res, 0)
     assert(vol_or == 89);
 
     /* Enums & enum pointers */
     enum color col = COLOR_BLUE;
     enum color c_val;
-    RESULT_UNWRAP(enum color, c_val, RESULT_OK(color, COLOR_GREEN), color)
+    RESULT_UNWRAP(color, c_val, RESULT_OK(color, COLOR_GREEN))
     assert(c_val == COLOR_GREEN);
 
     enum color *cp_col;
-    RESULT_UNWRAP(enum color *, cp_col, RESULT_OK(color_ptr, &col), color_ptr)
+    RESULT_UNWRAP(color_ptr, cp_col, RESULT_OK(color_ptr, &col))
     assert(cp_col == &col);
 
     /* Structs (parenthesized compound literal & variable), nested, const member
      */
     struct point pt = { .x = 3, .y = 4 };
     struct point pt_out;
-    RESULT_UNWRAP(struct point, pt_out,
-                  RESULT_OK(point, ((struct point){ .x = 3, .y = 4 })), point)
+    RESULT_UNWRAP(point, pt_out,
+                  RESULT_OK(point, ((struct point){ .x = 3, .y = 4 })))
     assert(pt_out.x == 3 && pt_out.y == 4);
 
     struct nested_box box = { .origin = { 1, 2 }, .width = 10, .height = 20 };
     struct nested_box box_out;
-    RESULT_UNWRAP(struct nested_box, box_out, RESULT_OK(nested_box, box),
-                  nested_box)
+    RESULT_UNWRAP(nested_box, box_out, RESULT_OK(nested_box, box))
     assert(box_out.origin.x == 1 && box_out.height == 20);
 
     struct ro_record ro = { .id = 42, .value = 7 };
     struct ro_record ro_out;
-    RESULT_UNWRAP(struct ro_record, ro_out, RESULT_OK(ro_record, ro), ro_record)
+    RESULT_UNWRAP(ro_record, ro_out, RESULT_OK(ro_record, ro))
     assert(ro_out.id == 42 && ro_out.value == 7);
 
     struct bitfield_flags bf_in = { .active = 1, .mode = 5 };
     struct bitfield_flags bf_out;
-    RESULT_UNWRAP(struct bitfield_flags, bf_out,
-                  RESULT_OK(bitfield_flags, bf_in), bitfield_flags)
+    RESULT_UNWRAP(bitfield_flags, bf_out,
+                  RESULT_OK(bitfield_flags, bf_in))
     assert(bf_out.active == 1 && bf_out.mode == 5);
 
-    RESULT_UNWRAP_OR(union payload, pl_fallback,
-                     RESULT_ERR(payload, ERR_UNKNOWN, "pl"), payload,
+    union payload pl_fallback;
+    RESULT_UNWRAP_OR(payload, pl_fallback,
+                     RESULT_ERR(payload, ERR_UNKNOWN, "pl"),
                      ((union payload){ .as_int = 555 }))
     assert(pl_fallback.as_int == 555);
 
     /* Unions & union pointers */
     union payload pl = { .as_int = 99 };
     union payload pl_out;
-    RESULT_UNWRAP(union payload, pl_out, RESULT_OK(payload, pl), payload)
+    RESULT_UNWRAP(payload, pl_out, RESULT_OK(payload, pl))
     assert(pl_out.as_int == 99);
 
     union payload *pl_ptr_out;
-    RESULT_UNWRAP(union payload *, pl_ptr_out, RESULT_OK(payload_ptr, &pl),
-                  payload_ptr)
+    RESULT_UNWRAP(payload_ptr, pl_ptr_out, RESULT_OK(payload_ptr, &pl))
     assert(pl_ptr_out == &pl);
 
     /* Pointers */
@@ -316,15 +299,15 @@ static void test_define_result_all_types(void)
     int ***val_ppp = &val_pp;
 
     int *ip_out;
-    RESULT_UNWRAP(int *, ip_out, RESULT_OK(int_ptr, val_p), int_ptr)
+    RESULT_UNWRAP(int_ptr, ip_out, RESULT_OK(int_ptr, val_p))
     assert(ip_out == val_p);
 
     const char *s_out;
-    RESULT_UNWRAP(const char *, s_out, RESULT_OK(cstr, "hello"), cstr)
+    RESULT_UNWRAP(cstr, s_out, RESULT_OK(cstr, "hello"))
     assert(strcmp(s_out, "hello") == 0);
 
     void *vp_out;
-    RESULT_UNWRAP(void *, vp_out, RESULT_OK(void_ptr, val_p), void_ptr)
+    RESULT_UNWRAP(void_ptr, vp_out, RESULT_OK(void_ptr, val_p))
     assert(vp_out == (void *)val_p);
 
     /* Struct pointers, const struct pointers, opaque forward-declared ptr */
@@ -332,34 +315,30 @@ static void test_define_result_all_types(void)
     struct point **pt_pp = &pt_p;
 
     struct point *pt_p_out;
-    RESULT_UNWRAP(struct point *, pt_p_out, RESULT_OK(point_ptr, pt_p),
-                  point_ptr)
+    RESULT_UNWRAP(point_ptr, pt_p_out, RESULT_OK(point_ptr, pt_p))
     assert(pt_p_out == pt_p);
 
     const struct point *cpt_p_out;
-    RESULT_UNWRAP(const struct point *, cpt_p_out,
-                  RESULT_OK(const_point_ptr, pt_p), const_point_ptr)
+    RESULT_UNWRAP(const_point_ptr, cpt_p_out,
+                  RESULT_OK(const_point_ptr, pt_p))
     assert(cpt_p_out == pt_p);
 
     struct opaque_handle *opaque = NULL;
     struct opaque_handle *op_out;
-    RESULT_UNWRAP(struct opaque_handle *, op_out, RESULT_OK(opaque_ptr, opaque),
-                  opaque_ptr)
+    RESULT_UNWRAP(opaque_ptr, op_out, RESULT_OK(opaque_ptr, opaque))
     assert(op_out == NULL);
 
     /* Pointer pointers & triple pointers */
     int **ipp_out;
-    RESULT_UNWRAP(int **, ipp_out, RESULT_OK(int_ptr_ptr, val_pp), int_ptr_ptr)
+    RESULT_UNWRAP(int_ptr_ptr, ipp_out, RESULT_OK(int_ptr_ptr, val_pp))
     assert(ipp_out == val_pp && **ipp_out == 123);
 
     struct point **pt_pp_out;
-    RESULT_UNWRAP(struct point **, pt_pp_out, RESULT_OK(point_ptr_ptr, pt_pp),
-                  point_ptr_ptr)
+    RESULT_UNWRAP(point_ptr_ptr, pt_pp_out, RESULT_OK(point_ptr_ptr, pt_pp))
     assert(pt_pp_out == pt_pp && (**pt_pp_out).y == 4);
 
     int ***ippp_out;
-    RESULT_UNWRAP(int ***, ippp_out, RESULT_OK(int_ptr_ptr_ptr, val_ppp),
-                  int_ptr_ptr_ptr)
+    RESULT_UNWRAP(int_ptr_ptr_ptr, ippp_out, RESULT_OK(int_ptr_ptr_ptr, val_ppp))
     assert(ippp_out == val_ppp && ***ippp_out == 123);
 
     /* Predicates & ERR_NO_ERROR guard */
@@ -429,8 +408,8 @@ static void test_get_result_variants(void)
 
     struct point *p_zero;
     RESULT_UNWRAP_OR_ELSE(
-        struct point *, p_zero,
-        RESULT_ERR(point_ptr, ERR_MEMORY_ERROR, "not a point"), point_ptr, {
+        point_ptr, p_zero,
+        RESULT_ERR(point_ptr, ERR_MEMORY_ERROR, "not a point"), {
             handler_ran = true;
             p_zero_result = RESULT_OK(point_ptr, NULL);
         })
@@ -439,8 +418,8 @@ static void test_get_result_variants(void)
 
     struct nested_box b_zero;
     RESULT_UNWRAP_OR_ELSE(
-        struct nested_box, b_zero,
-        RESULT_ERR(nested_box, ERR_INVALID_ARGUMENT, "bad box"), nested_box, {
+        nested_box, b_zero,
+        RESULT_ERR(nested_box, ERR_INVALID_ARGUMENT, "bad box"), {
             assert(b_zero_result.status == ERR_INVALID_ARGUMENT);
             b_zero_result =
                 RESULT_OK(nested_box, ((struct nested_box){ { 0, 0 }, 0, 0 }));
@@ -466,85 +445,77 @@ static void test_get_result_variants(void)
 
     /* RESULT_UNWRAP_OR lazy evaluation */
     default_eval_calls = 0;
+    int ok_default;
     RESULT_UNWRAP_OR(int, ok_default, divide(20, 4), compute_default())
     assert(ok_default == 5 && default_eval_calls == 0);
 
+    int err_default;
     RESULT_UNWRAP_OR(int, err_default, divide(20, 0), compute_default())
     assert(err_default == 999 && default_eval_calls == 1);
 
     /* RESULT_UNWRAP_OR with compound literal fallback */
-    RESULT_UNWRAP_OR(struct point, fallback_pt, fail_point(), point,
+    struct point fallback_pt;
+    RESULT_UNWRAP_OR(point, fallback_pt, fail_point(),
                      ((struct point){ .x = 9, .y = 8 }))
     assert(fallback_pt.x == 9 && fallback_pt.y == 8);
 
-    RESULT_UNWRAP_OR(unsigned long, fallback_ul,
-                     RESULT_ERR(ulong, ERR_UNKNOWN, "ul"), ulong, 999999UL)
+    unsigned long fallback_ul;
+    RESULT_UNWRAP_OR(ulong, fallback_ul,
+                     RESULT_ERR(ulong, ERR_UNKNOWN, "ul"), 999999UL)
     assert(fallback_ul == 999999UL);
 
-    RESULT_UNWRAP_OR(enum color, fallback_col,
-                     RESULT_ERR(color, ERR_UNKNOWN, "col"), color, COLOR_BLUE)
+    enum color fallback_col;
+    RESULT_UNWRAP_OR(color, fallback_col,
+                     RESULT_ERR(color, ERR_UNKNOWN, "col"), COLOR_BLUE)
     assert(fallback_col == COLOR_BLUE);
 
     /* RESULT_UNWRAP_OR with const types */
-    RESULT_UNWRAP_OR(const int, fallback_ci,
-                     RESULT_ERR(const_int, ERR_UNKNOWN, "ci"), const_int, 42)
+    int fallback_ci;
+    RESULT_UNWRAP_OR(const_int, fallback_ci,
+                     RESULT_ERR(const_int, ERR_UNKNOWN, "ci"), 42)
     assert(fallback_ci == 42);
 
     struct point fallback_cp_val_init = { .x = 10, .y = 20 };
-    RESULT_UNWRAP_OR(const struct point, fallback_cp_val,
-                     RESULT_ERR(const_point, ERR_UNKNOWN, "cp"), const_point,
+    struct point fallback_cp_val;
+    RESULT_UNWRAP_OR(const_point, fallback_cp_val,
+                     RESULT_ERR(const_point, ERR_UNKNOWN, "cp"),
                      fallback_cp_val_init)
     assert(fallback_cp_val.x == 10 && fallback_cp_val.y == 20);
 
     /* RESULT_UNWRAP_OR with pointer to const types */
     struct point fallback_cp_init = { .x = 10, .y = 20 };
-    RESULT_UNWRAP_OR(const struct point *, fallback_cp,
+    const struct point *fallback_cp;
+    RESULT_UNWRAP_OR(const_point_ptr, fallback_cp,
                      RESULT_ERR(const_point_ptr, ERR_UNKNOWN, "cp"),
-                     const_point_ptr, &fallback_cp_init)
+                     &fallback_cp_init)
     assert(fallback_cp->x == 10 && fallback_cp->y == 20);
 
-    RESULT_UNWRAP_OR(const char *, fallback_cstr,
-                     RESULT_ERR(cstr, ERR_UNKNOWN, "cstr"), cstr, "fallback")
+    const char *fallback_cstr;
+    RESULT_UNWRAP_OR(cstr, fallback_cstr,
+                     RESULT_ERR(cstr, ERR_UNKNOWN, "cstr"), "fallback")
     assert(strcmp(fallback_cstr, "fallback") == 0);
 
     struct ro_record fallback_ro_init = { .id = 1, .value = 2 };
-    RESULT_UNWRAP_OR(struct ro_record, fallback_ro,
-                     RESULT_ERR(ro_record, ERR_UNKNOWN, "ro"), ro_record,
+    struct ro_record fallback_ro;
+    RESULT_UNWRAP_OR(ro_record, fallback_ro,
+                     RESULT_ERR(ro_record, ERR_UNKNOWN, "ro"),
                      fallback_ro_init)
     assert(fallback_ro.id == 1 && fallback_ro.value == 2);
 
     /* RESULT_UNWRAP_OR on OK result with named type */
-    RESULT_UNWRAP_OR(struct point, ok_pt,
+    struct point ok_pt;
+    RESULT_UNWRAP_OR(point, ok_pt,
                      RESULT_OK(point, ((struct point){ .x = 1, .y = 2 })),
-                     point, ((struct point){ .x = 9, .y = 8 }))
+                     ((struct point){ .x = 9, .y = 8 }))
     assert(ok_pt.x == 1 && ok_pt.y == 2);
 
     /* RESULT_UNWRAP_OR with bitfields */
     struct bitfield_flags fallback_bf_init = { .active = 0, .mode = 3 };
-    RESULT_UNWRAP_OR(struct bitfield_flags, fallback_bf,
+    struct bitfield_flags fallback_bf;
+    RESULT_UNWRAP_OR(bitfield_flags, fallback_bf,
                      RESULT_ERR(bitfield_flags, ERR_UNKNOWN, "bf"),
-                     bitfield_flags, fallback_bf_init)
+                     fallback_bf_init)
     assert(fallback_bf.active == 0 && fallback_bf.mode == 3);
-
-    /* RESULT_GET_ERR statement unwrap test */
-    const char *unwrap_err_msg;
-    RESULT_GET_ERR(int, unwrap_err_msg, divide(10, 0))
-    assert(strcmp(unwrap_err_msg, "Division by zero") == 0);
-
-    const char *unwrap_named_err;
-    RESULT_NAMED_GET_ERR(struct point, unwrap_named_err, fail_point(), point)
-    assert(strcmp(unwrap_named_err, "Point creation failed") == 0);
-
-    /* Unwrapping NULL error message with RESULT_GET_ERR and
-     * RESULT_NAMED_GET_ERR */
-    const char *null_err_msg = "non-null";
-    RESULT_GET_ERR(int, null_err_msg, fail_null_msg())
-    assert(null_err_msg == NULL);
-
-    const char *null_named_err_msg = "non-null";
-    RESULT_NAMED_GET_ERR(struct point, null_named_err_msg,
-                         RESULT_ERR(point, ERR_MEMORY_ERROR, NULL), point)
-    assert(null_named_err_msg == NULL);
 
     /* Single evaluation of Expr */
     side_effect_calls = 0;
@@ -554,26 +525,13 @@ static void test_get_result_variants(void)
 
     side_effect_calls = 0;
     int once_named_ok;
-    RESULT_UNWRAP(int, once_named_ok, counted_ok(42), int)
+    RESULT_UNWRAP(int, once_named_ok, counted_ok(42))
     assert(once_named_ok == 42 && side_effect_calls == 1);
 
     side_effect_calls = 0;
+    int once_err;
     RESULT_UNWRAP_OR(int, once_err, counted_err(), 55)
     assert(once_err == 55 && side_effect_calls == 1);
-
-    /* Single evaluation of Expr in RESULT_GET_ERR */
-    side_effect_calls = 0;
-    const char *once_err_eval;
-    RESULT_GET_ERR(int, once_err_eval, counted_err())
-    assert(strcmp(once_err_eval, "counted failure") == 0
-           && side_effect_calls == 1);
-
-    /* Single evaluation of Expr in RESULT_NAMED_GET_ERR */
-    side_effect_calls = 0;
-    const char *once_named_err;
-    RESULT_NAMED_GET_ERR(int, once_named_err, counted_err(), int)
-    assert(strcmp(once_named_err, "counted failure") == 0
-           && side_effect_calls == 1);
 
     /* Control flow: continue, break, and goto inside handlers */
     int sum = 0;
@@ -639,14 +597,6 @@ static void test_throwing_paths(void)
     assert(code == ERR_RESULT_IS_ERR);
     assert(strstr(buf, "is still an error type but should not be") != NULL);
 
-    code = run_expect_exit(child_get_result_err_on_ok_throws, buf, sizeof(buf));
-    assert(code == ERR_RESULT_IS_OK);
-    assert(strstr(buf, "to get err of") != NULL);
-
-    code = run_expect_exit(child_get_result_err_named_on_ok_throws, buf,
-                           sizeof(buf));
-    assert(code == ERR_RESULT_IS_OK);
-    assert(strstr(buf, "to get err of") != NULL);
 }
 
 int main(void)
