@@ -12,8 +12,12 @@
 #include "error.h"
 
 // ----------------------------------------------------------------------------
-//                                CHARS
+//                    CHARACTER CLASSIFICATION & CONVERSION
 // ----------------------------------------------------------------------------
+/**
+ * @name Character Classification & Conversion
+ * @{
+ */
 
 /**
  * @brief Check whether a character is an ASCII decimal digit.
@@ -122,9 +126,15 @@
  */
 #define GET_UPPERCASE(c) ((c) - 'a' + 'A')
 
+/** @} */
+
 // ----------------------------------------------------------------------------
-//                                NUMBERS
+//                              NUMERIC UTILITIES
 // ----------------------------------------------------------------------------
+/**
+ * @name Numeric Utilities
+ * @{
+ */
 
 /**
  * @brief Compute the absolute value of a number.
@@ -142,9 +152,15 @@
  */
 #define ABS(n) ((n) < 0 ? -(n) : (n))
 
+/** @} */
+
 // ----------------------------------------------------------------------------
-//                                STRUCTS
+//                          STRUCT ACCESSOR GENERATORS
 // ----------------------------------------------------------------------------
+/**
+ * @name Struct Accessor Generators
+ * @{
+ */
 
 /**
  * @brief Define an inline getter function for a struct field.
@@ -225,5 +241,7 @@
 #define INTERFACE(Struct_type, Val_type, Val_name)                             \
     GETTER(Struct_type, Val_type, Val_name)                                    \
     SETTER(Struct_type, Val_type, Val_name)
+
+/** @} */
 
 #endif // UTILS_H

@@ -1237,6 +1237,34 @@ table.memberdecls tr.heading h2.groupheader {
   border: none;
 }
 
+table.memberdecls tr.groupHeader td {
+  padding: 0;
+  border: none;
+  border-top: 1px solid var(--card-border);
+  background: var(--primary-light);
+}
+
+table.memberdecls div.groupHeader {
+  box-shadow: none;
+  margin: 0;
+  padding: 9px 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary-text);
+  border-left: 3px solid var(--primary-color);
+}
+
+table.memberdecls tr.groupHeader + tr[class^='memitem'] td.memItemLeft,
+table.memberdecls tr.groupHeader + tr[class^='memitem'] td.memItemRight,
+table.memberdecls tr[class^='memitem']:has(+ tr.groupHeader) td.memItemLeft,
+table.memberdecls tr[class^='memitem']:has(+ tr.groupHeader) td.memItemRight,
+table.memberdecls tr[class^='memdesc']:has(+ tr.groupHeader) td.mdescLeft,
+table.memberdecls tr[class^='memdesc']:has(+ tr.groupHeader) td.mdescRight {
+  border-radius: 0;
+}
+
 table.memberdecls tr.memitem {
   transition: background-color 0.15s ease;
 }

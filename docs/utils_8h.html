@@ -124,6 +124,7 @@ $(function(){initNavTree('utils_8h.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
+<tr id="define-members-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Character Classification &amp; Conversion</div></td></tr>
 <tr class="memitem:a307c9de47db5ab41e0731cfd21c51e1d" id="r_a307c9de47db5ab41e0731cfd21c51e1d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a307c9de47db5ab41e0731cfd21c51e1d">IS_DIGIT</a>(c)</td></tr>
 <tr class="memdesc:a307c9de47db5ab41e0731cfd21c51e1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether a character is an ASCII decimal digit.  <br /></td></tr>
 <tr class="memitem:a679fbe17de715a9bfce4b471197d07cb" id="r_a679fbe17de715a9bfce4b471197d07cb"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a679fbe17de715a9bfce4b471197d07cb">IS_LOWERCASE</a>(c)</td></tr>
@@ -138,8 +139,10 @@ Macros</h2></td></tr>
 <tr class="memdesc:af25a929c2b676f59662e4980495cc600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert an ASCII uppercase letter to lowercase.  <br /></td></tr>
 <tr class="memitem:aad34d00eadda840bf1da526bc433ed19" id="r_aad34d00eadda840bf1da526bc433ed19"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aad34d00eadda840bf1da526bc433ed19">GET_UPPERCASE</a>(c)</td></tr>
 <tr class="memdesc:aad34d00eadda840bf1da526bc433ed19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert an ASCII lowercase letter to uppercase.  <br /></td></tr>
+<tr id="define-members-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Numeric Utilities</div></td></tr>
 <tr class="memitem:a144863298ff0e1bf0676cc2fb8620563" id="r_a144863298ff0e1bf0676cc2fb8620563"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a144863298ff0e1bf0676cc2fb8620563">ABS</a>(n)</td></tr>
 <tr class="memdesc:a144863298ff0e1bf0676cc2fb8620563"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the absolute value of a number.  <br /></td></tr>
+<tr id="define-members-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Struct Accessor Generators</div></td></tr>
 <tr class="memitem:acca2f965255d05727951db54482d0afe" id="r_acca2f965255d05727951db54482d0afe"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#acca2f965255d05727951db54482d0afe">GETTER</a>(Struct_type,  Val_type,  Val_name)</td></tr>
 <tr class="memdesc:acca2f965255d05727951db54482d0afe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define an inline getter function for a struct field.  <br /></td></tr>
 <tr class="memitem:a555c25c1e00dea7614dace22478eee9b" id="r_a555c25c1e00dea7614dace22478eee9b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a555c25c1e00dea7614dace22478eee9b">SETTER</a>(Struct_type,  Val_type,  Val_name)</td></tr>
@@ -151,34 +154,155 @@ Macros</h2></td></tr>
 <div class="textblock"><p>Character classification, math, and struct accessor macros. </p>
 <p>Provides ASCII character predicates and case conversions, numeric absolute value calculation, and struct getter/setter generator macros. </p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="a144863298ff0e1bf0676cc2fb8620563" name="a144863298ff0e1bf0676cc2fb8620563"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a144863298ff0e1bf0676cc2fb8620563">&#9670;&#160;</a></span>ABS</h2>
+<a id="a307c9de47db5ab41e0731cfd21c51e1d" name="a307c9de47db5ab41e0731cfd21c51e1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a307c9de47db5ab41e0731cfd21c51e1d">&#9670;&#160;</a></span>IS_DIGIT</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ABS</td>
+          <td class="memname">#define IS_DIGIT</td>
           <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">((n) &lt; 0 ? -(n) : (n))</div>
+<b>Value:</b><div class="fragment"><div class="line">(<span class="charliteral">&#39;0&#39;</span> &lt;= (c) &amp;&amp; (c) &lt;= <span class="charliteral">&#39;9&#39;</span>)</div>
 </div><!-- fragment -->
-<p>Compute the absolute value of a number. </p>
-<p>Returns -<code class="param">n</code> when <code class="param">n</code> is negative, or <code class="param">n</code> otherwise.</p>
+<p>Check whether a character is an ASCII decimal digit. </p>
+<p>Evaluates to non-zero if <code class="param">c</code> is between <span class="tt">'0'</span> and <span class="tt">'9'</span> inclusive, or <span class="tt">0</span> otherwise.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">n</td><td>Numeric expression. </td></tr>
+    <tr><td class="paramname">c</td><td>Character or integer value to test. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Non-negative magnitude of <code class="param">n</code>.</dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>Evaluates <code class="param">n</code> twice; avoid expressions with side effects.</dd></dl>
-<div class="fragment"><div class="line"><span class="keywordtype">int</span> dist = <a class="code hl_define" href="#a144863298ff0e1bf0676cc2fb8620563">ABS</a>(-42);</div>
-<div class="ttc" id="autils_8h_html_a144863298ff0e1bf0676cc2fb8620563"><div class="ttname"><a href="#a144863298ff0e1bf0676cc2fb8620563">ABS</a></div><div class="ttdeci">#define ABS(n)</div><div class="ttdoc">Compute the absolute value of a number.</div><div class="ttdef"><b>Definition</b> utils.h:143</div></div>
+<dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> is a decimal digit, <span class="tt">0</span> otherwise.</dd></dl>
+<div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a307c9de47db5ab41e0731cfd21c51e1d">IS_DIGIT</a>(<span class="charliteral">&#39;7&#39;</span>)) { ... }</div>
+<div class="ttc" id="autils_8h_html_a307c9de47db5ab41e0731cfd21c51e1d"><div class="ttname"><a href="#a307c9de47db5ab41e0731cfd21c51e1d">IS_DIGIT</a></div><div class="ttdeci">#define IS_DIGIT(c)</div><div class="ttdoc">Check whether a character is an ASCII decimal digit.</div><div class="ttdef"><b>Definition</b> utils.h:35</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a679fbe17de715a9bfce4b471197d07cb" name="a679fbe17de715a9bfce4b471197d07cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a679fbe17de715a9bfce4b471197d07cb">&#9670;&#160;</a></span>IS_LOWERCASE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define IS_LOWERCASE</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">(<span class="charliteral">&#39;a&#39;</span> &lt;= (c) &amp;&amp; (c) &lt;= <span class="charliteral">&#39;z&#39;</span>)</div>
+</div><!-- fragment -->
+<p>Check whether a character is an ASCII lowercase letter. </p>
+<p>Evaluates to non-zero if <code class="param">c</code> is between <span class="tt">'a'</span> and <span class="tt">'z'</span> inclusive, or <span class="tt">0</span> otherwise.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>Character or integer value to test. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> is a lowercase ASCII letter, <span class="tt">0</span> otherwise.</dd></dl>
+<div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a679fbe17de715a9bfce4b471197d07cb">IS_LOWERCASE</a>(<span class="charliteral">&#39;g&#39;</span>)) { ... }</div>
+<div class="ttc" id="autils_8h_html_a679fbe17de715a9bfce4b471197d07cb"><div class="ttname"><a href="#a679fbe17de715a9bfce4b471197d07cb">IS_LOWERCASE</a></div><div class="ttdeci">#define IS_LOWERCASE(c)</div><div class="ttdoc">Check whether a character is an ASCII lowercase letter.</div><div class="ttdef"><b>Definition</b> utils.h:50</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="ad95f2f8cb1ca8c90e4265167a59868ed" name="ad95f2f8cb1ca8c90e4265167a59868ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad95f2f8cb1ca8c90e4265167a59868ed">&#9670;&#160;</a></span>IS_UPPERCASE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define IS_UPPERCASE</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">(<span class="charliteral">&#39;A&#39;</span> &lt;= (c) &amp;&amp; (c) &lt;= <span class="charliteral">&#39;Z&#39;</span>)</div>
+</div><!-- fragment -->
+<p>Check whether a character is an ASCII uppercase letter. </p>
+<p>Evaluates to non-zero if <code class="param">c</code> is between <span class="tt">'A'</span> and <span class="tt">'Z'</span> inclusive, or <span class="tt">0</span> otherwise.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>Character or integer value to test. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> is an uppercase ASCII letter, <span class="tt">0</span> otherwise.</dd></dl>
+<div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#ad95f2f8cb1ca8c90e4265167a59868ed">IS_UPPERCASE</a>(<span class="charliteral">&#39;G&#39;</span>)) { ... }</div>
+<div class="ttc" id="autils_8h_html_ad95f2f8cb1ca8c90e4265167a59868ed"><div class="ttname"><a href="#ad95f2f8cb1ca8c90e4265167a59868ed">IS_UPPERCASE</a></div><div class="ttdeci">#define IS_UPPERCASE(c)</div><div class="ttdoc">Check whether a character is an ASCII uppercase letter.</div><div class="ttdef"><b>Definition</b> utils.h:65</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a98738fe58345b8b124a6b1065e0bbd06" name="a98738fe58345b8b124a6b1065e0bbd06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98738fe58345b8b124a6b1065e0bbd06">&#9670;&#160;</a></span>IS_LETTER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define IS_LETTER</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">(<a class="code hl_define" href="#a679fbe17de715a9bfce4b471197d07cb">IS_LOWERCASE</a>(c) || <a class="code hl_define" href="#ad95f2f8cb1ca8c90e4265167a59868ed">IS_UPPERCASE</a>(c))</div>
+</div><!-- fragment -->
+<p>Check whether a character is an ASCII alphabetic letter. </p>
+<p>Evaluates to non-zero if <code class="param">c</code> is either an ASCII lowercase or uppercase letter, or <span class="tt">0</span> otherwise.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>Character or integer value to test. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> is an ASCII letter, <span class="tt">0</span> otherwise.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Evaluates <code class="param">c</code> multiple times; avoid expressions with side effects.</dd></dl>
+<div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a98738fe58345b8b124a6b1065e0bbd06">IS_LETTER</a>(<span class="charliteral">&#39;A&#39;</span>)) { ... }</div>
+<div class="ttc" id="autils_8h_html_a98738fe58345b8b124a6b1065e0bbd06"><div class="ttname"><a href="#a98738fe58345b8b124a6b1065e0bbd06">IS_LETTER</a></div><div class="ttdeci">#define IS_LETTER(c)</div><div class="ttdoc">Check whether a character is an ASCII alphabetic letter.</div><div class="ttdef"><b>Definition</b> utils.h:82</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a47172491193b63824e16d5c5c004bf85" name="a47172491193b63824e16d5c5c004bf85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47172491193b63824e16d5c5c004bf85">&#9670;&#160;</a></span>IS_EOF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define IS_EOF</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">((c) == -1)</div>
+</div><!-- fragment -->
+<p>Check whether a value represents end-of-file. </p>
+<p>Evaluates to non-zero if <code class="param">c</code> equals <span class="tt">-1</span>, or <span class="tt">0</span> otherwise.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">c</td><td>Character or integer value to test. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> == -1, <span class="tt">0</span> otherwise.</dd></dl>
+<div class="fragment"><div class="line"><span class="keywordtype">int</span> ch = getchar();</div>
+<div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a47172491193b63824e16d5c5c004bf85">IS_EOF</a>(ch)) { ... }</div>
+<div class="ttc" id="autils_8h_html_a47172491193b63824e16d5c5c004bf85"><div class="ttname"><a href="#a47172491193b63824e16d5c5c004bf85">IS_EOF</a></div><div class="ttdeci">#define IS_EOF(c)</div><div class="ttdoc">Check whether a value represents end-of-file.</div><div class="ttdef"><b>Definition</b> utils.h:97</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -208,7 +332,7 @@ Macros</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Lowercase ASCII character corresponding to <code class="param">c</code>.</dd></dl>
 <div class="fragment"><div class="line"><span class="keywordtype">char</span> lower = <a class="code hl_define" href="#af25a929c2b676f59662e4980495cc600">GET_LOWERCASE</a>(<span class="charliteral">&#39;M&#39;</span>);</div>
-<div class="ttc" id="autils_8h_html_af25a929c2b676f59662e4980495cc600"><div class="ttname"><a href="#af25a929c2b676f59662e4980495cc600">GET_LOWERCASE</a></div><div class="ttdeci">#define GET_LOWERCASE(c)</div><div class="ttdoc">Convert an ASCII uppercase letter to lowercase.</div><div class="ttdef"><b>Definition</b> utils.h:108</div></div>
+<div class="ttc" id="autils_8h_html_af25a929c2b676f59662e4980495cc600"><div class="ttname"><a href="#af25a929c2b676f59662e4980495cc600">GET_LOWERCASE</a></div><div class="ttdeci">#define GET_LOWERCASE(c)</div><div class="ttdoc">Convert an ASCII uppercase letter to lowercase.</div><div class="ttdef"><b>Definition</b> utils.h:112</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -238,7 +362,38 @@ Macros</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Uppercase ASCII character corresponding to <code class="param">c</code>.</dd></dl>
 <div class="fragment"><div class="line"><span class="keywordtype">char</span> upper = <a class="code hl_define" href="#aad34d00eadda840bf1da526bc433ed19">GET_UPPERCASE</a>(<span class="charliteral">&#39;m&#39;</span>);</div>
-<div class="ttc" id="autils_8h_html_aad34d00eadda840bf1da526bc433ed19"><div class="ttname"><a href="#aad34d00eadda840bf1da526bc433ed19">GET_UPPERCASE</a></div><div class="ttdeci">#define GET_UPPERCASE(c)</div><div class="ttdoc">Convert an ASCII lowercase letter to uppercase.</div><div class="ttdef"><b>Definition</b> utils.h:123</div></div>
+<div class="ttc" id="autils_8h_html_aad34d00eadda840bf1da526bc433ed19"><div class="ttname"><a href="#aad34d00eadda840bf1da526bc433ed19">GET_UPPERCASE</a></div><div class="ttdeci">#define GET_UPPERCASE(c)</div><div class="ttdoc">Convert an ASCII lowercase letter to uppercase.</div><div class="ttdef"><b>Definition</b> utils.h:127</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a144863298ff0e1bf0676cc2fb8620563" name="a144863298ff0e1bf0676cc2fb8620563"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a144863298ff0e1bf0676cc2fb8620563">&#9670;&#160;</a></span>ABS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ABS</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">((n) &lt; 0 ? -(n) : (n))</div>
+</div><!-- fragment -->
+<p>Compute the absolute value of a number. </p>
+<p>Returns -<code class="param">n</code> when <code class="param">n</code> is negative, or <code class="param">n</code> otherwise.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>Numeric expression. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Non-negative magnitude of <code class="param">n</code>.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Evaluates <code class="param">n</code> twice; avoid expressions with side effects.</dd></dl>
+<div class="fragment"><div class="line"><span class="keywordtype">int</span> dist = <a class="code hl_define" href="#a144863298ff0e1bf0676cc2fb8620563">ABS</a>(-42);</div>
+<div class="ttc" id="autils_8h_html_a144863298ff0e1bf0676cc2fb8620563"><div class="ttname"><a href="#a144863298ff0e1bf0676cc2fb8620563">ABS</a></div><div class="ttdeci">#define ABS(n)</div><div class="ttdoc">Compute the absolute value of a number.</div><div class="ttdef"><b>Definition</b> utils.h:153</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -286,202 +441,7 @@ Macros</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>In C99, prepend <span class="tt">static</span> or provide an <span class="tt">extern inline</span> declaration for external linkage.</dd></dl>
 <div class="fragment"><div class="line"><span class="keyword">struct </span>point { <span class="keywordtype">int</span> x; <span class="keywordtype">int</span> y; };</div>
 <div class="line"><span class="keyword">static</span> <a class="code hl_define" href="#acca2f965255d05727951db54482d0afe">GETTER</a>(point, <span class="keywordtype">int</span>, x)</div>
-<div class="ttc" id="autils_8h_html_acca2f965255d05727951db54482d0afe"><div class="ttname"><a href="#acca2f965255d05727951db54482d0afe">GETTER</a></div><div class="ttdeci">#define GETTER(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define an inline getter function for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:168</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="aade03b7e1ae1a3d0c6443bc3b237ddd7" name="aade03b7e1ae1a3d0c6443bc3b237ddd7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aade03b7e1ae1a3d0c6443bc3b237ddd7">&#9670;&#160;</a></span>INTERFACE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define INTERFACE</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Struct_type</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Val_type</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Val_name</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#acca2f965255d05727951db54482d0afe">GETTER</a>(Struct_type, Val_type, Val_name)                                    \</div>
-<div class="line">SETTER(Struct_type, Val_type, Val_name)</div>
-</div><!-- fragment -->
-<p>Define both inline getter and setter functions for a struct field. </p>
-<p>Generates <span class="tt">&lt;Struct_type&gt;_get_&lt;Val_name&gt;</span> and <span class="tt">&lt;Struct_type&gt;_set_&lt;Val_name&gt;</span> accessors with non-NULL pointer assertions.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">Struct_type</td><td>Tag name of the target struct without the <span class="tt">struct</span> keyword. </td></tr>
-    <tr><td class="paramname">Val_type</td><td>Type of the struct member. </td></tr>
-    <tr><td class="paramname">Val_name</td><td>Name of the struct member.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section note"><dt>Note</dt><dd>In C99, provide <span class="tt">extern inline</span> declarations for both generated functions when external linkage is required.</dd></dl>
-<div class="fragment"><div class="line"><span class="keyword">struct </span>point { <span class="keywordtype">int</span> x; <span class="keywordtype">int</span> y; };</div>
-<div class="line"><a class="code hl_define" href="#aade03b7e1ae1a3d0c6443bc3b237ddd7">INTERFACE</a>(point, <span class="keywordtype">int</span>, x)</div>
-<div class="ttc" id="autils_8h_html_aade03b7e1ae1a3d0c6443bc3b237ddd7"><div class="ttname"><a href="#aade03b7e1ae1a3d0c6443bc3b237ddd7">INTERFACE</a></div><div class="ttdeci">#define INTERFACE(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define both inline getter and setter functions for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:225</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="a307c9de47db5ab41e0731cfd21c51e1d" name="a307c9de47db5ab41e0731cfd21c51e1d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a307c9de47db5ab41e0731cfd21c51e1d">&#9670;&#160;</a></span>IS_DIGIT</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define IS_DIGIT</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">(<span class="charliteral">&#39;0&#39;</span> &lt;= (c) &amp;&amp; (c) &lt;= <span class="charliteral">&#39;9&#39;</span>)</div>
-</div><!-- fragment -->
-<p>Check whether a character is an ASCII decimal digit. </p>
-<p>Evaluates to non-zero if <code class="param">c</code> is between <span class="tt">'0'</span> and <span class="tt">'9'</span> inclusive, or <span class="tt">0</span> otherwise.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">c</td><td>Character or integer value to test. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> is a decimal digit, <span class="tt">0</span> otherwise.</dd></dl>
-<div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a307c9de47db5ab41e0731cfd21c51e1d">IS_DIGIT</a>(<span class="charliteral">&#39;7&#39;</span>)) { ... }</div>
-<div class="ttc" id="autils_8h_html_a307c9de47db5ab41e0731cfd21c51e1d"><div class="ttname"><a href="#a307c9de47db5ab41e0731cfd21c51e1d">IS_DIGIT</a></div><div class="ttdeci">#define IS_DIGIT(c)</div><div class="ttdoc">Check whether a character is an ASCII decimal digit.</div><div class="ttdef"><b>Definition</b> utils.h:31</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="a47172491193b63824e16d5c5c004bf85" name="a47172491193b63824e16d5c5c004bf85"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a47172491193b63824e16d5c5c004bf85">&#9670;&#160;</a></span>IS_EOF</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define IS_EOF</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">((c) == -1)</div>
-</div><!-- fragment -->
-<p>Check whether a value represents end-of-file. </p>
-<p>Evaluates to non-zero if <code class="param">c</code> equals <span class="tt">-1</span>, or <span class="tt">0</span> otherwise.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">c</td><td>Character or integer value to test. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> == -1, <span class="tt">0</span> otherwise.</dd></dl>
-<div class="fragment"><div class="line"><span class="keywordtype">int</span> ch = getchar();</div>
-<div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a47172491193b63824e16d5c5c004bf85">IS_EOF</a>(ch)) { ... }</div>
-<div class="ttc" id="autils_8h_html_a47172491193b63824e16d5c5c004bf85"><div class="ttname"><a href="#a47172491193b63824e16d5c5c004bf85">IS_EOF</a></div><div class="ttdeci">#define IS_EOF(c)</div><div class="ttdoc">Check whether a value represents end-of-file.</div><div class="ttdef"><b>Definition</b> utils.h:93</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="a98738fe58345b8b124a6b1065e0bbd06" name="a98738fe58345b8b124a6b1065e0bbd06"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a98738fe58345b8b124a6b1065e0bbd06">&#9670;&#160;</a></span>IS_LETTER</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define IS_LETTER</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">(<a class="code hl_define" href="#a679fbe17de715a9bfce4b471197d07cb">IS_LOWERCASE</a>(c) || <a class="code hl_define" href="#ad95f2f8cb1ca8c90e4265167a59868ed">IS_UPPERCASE</a>(c))</div>
-<div class="ttc" id="autils_8h_html_a679fbe17de715a9bfce4b471197d07cb"><div class="ttname"><a href="#a679fbe17de715a9bfce4b471197d07cb">IS_LOWERCASE</a></div><div class="ttdeci">#define IS_LOWERCASE(c)</div><div class="ttdoc">Check whether a character is an ASCII lowercase letter.</div><div class="ttdef"><b>Definition</b> utils.h:46</div></div>
-<div class="ttc" id="autils_8h_html_ad95f2f8cb1ca8c90e4265167a59868ed"><div class="ttname"><a href="#ad95f2f8cb1ca8c90e4265167a59868ed">IS_UPPERCASE</a></div><div class="ttdeci">#define IS_UPPERCASE(c)</div><div class="ttdoc">Check whether a character is an ASCII uppercase letter.</div><div class="ttdef"><b>Definition</b> utils.h:61</div></div>
-</div><!-- fragment -->
-<p>Check whether a character is an ASCII alphabetic letter. </p>
-<p>Evaluates to non-zero if <code class="param">c</code> is either an ASCII lowercase or uppercase letter, or <span class="tt">0</span> otherwise.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">c</td><td>Character or integer value to test. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> is an ASCII letter, <span class="tt">0</span> otherwise.</dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>Evaluates <code class="param">c</code> multiple times; avoid expressions with side effects.</dd></dl>
-<div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a98738fe58345b8b124a6b1065e0bbd06">IS_LETTER</a>(<span class="charliteral">&#39;A&#39;</span>)) { ... }</div>
-<div class="ttc" id="autils_8h_html_a98738fe58345b8b124a6b1065e0bbd06"><div class="ttname"><a href="#a98738fe58345b8b124a6b1065e0bbd06">IS_LETTER</a></div><div class="ttdeci">#define IS_LETTER(c)</div><div class="ttdoc">Check whether a character is an ASCII alphabetic letter.</div><div class="ttdef"><b>Definition</b> utils.h:78</div></div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="a679fbe17de715a9bfce4b471197d07cb" name="a679fbe17de715a9bfce4b471197d07cb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a679fbe17de715a9bfce4b471197d07cb">&#9670;&#160;</a></span>IS_LOWERCASE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define IS_LOWERCASE</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">(<span class="charliteral">&#39;a&#39;</span> &lt;= (c) &amp;&amp; (c) &lt;= <span class="charliteral">&#39;z&#39;</span>)</div>
-</div><!-- fragment -->
-<p>Check whether a character is an ASCII lowercase letter. </p>
-<p>Evaluates to non-zero if <code class="param">c</code> is between <span class="tt">'a'</span> and <span class="tt">'z'</span> inclusive, or <span class="tt">0</span> otherwise.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">c</td><td>Character or integer value to test. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> is a lowercase ASCII letter, <span class="tt">0</span> otherwise.</dd></dl>
-<div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a679fbe17de715a9bfce4b471197d07cb">IS_LOWERCASE</a>(<span class="charliteral">&#39;g&#39;</span>)) { ... }</div>
-</div><!-- fragment --> 
-</div>
-</div>
-<a id="ad95f2f8cb1ca8c90e4265167a59868ed" name="ad95f2f8cb1ca8c90e4265167a59868ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad95f2f8cb1ca8c90e4265167a59868ed">&#9670;&#160;</a></span>IS_UPPERCASE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define IS_UPPERCASE</td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">(<span class="charliteral">&#39;A&#39;</span> &lt;= (c) &amp;&amp; (c) &lt;= <span class="charliteral">&#39;Z&#39;</span>)</div>
-</div><!-- fragment -->
-<p>Check whether a character is an ASCII uppercase letter. </p>
-<p>Evaluates to non-zero if <code class="param">c</code> is between <span class="tt">'A'</span> and <span class="tt">'Z'</span> inclusive, or <span class="tt">0</span> otherwise.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">c</td><td>Character or integer value to test. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> is an uppercase ASCII letter, <span class="tt">0</span> otherwise.</dd></dl>
-<div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#ad95f2f8cb1ca8c90e4265167a59868ed">IS_UPPERCASE</a>(<span class="charliteral">&#39;G&#39;</span>)) { ... }</div>
+<div class="ttc" id="autils_8h_html_acca2f965255d05727951db54482d0afe"><div class="ttname"><a href="#acca2f965255d05727951db54482d0afe">GETTER</a></div><div class="ttdeci">#define GETTER(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define an inline getter function for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:184</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -531,7 +491,50 @@ value)</span>, which asserts <span class="tt">s != NULL</span> and assigns <span
 <dl class="section note"><dt>Note</dt><dd>In C99, prepend <span class="tt">static</span> or provide an <span class="tt">extern inline</span> declaration for external linkage.</dd></dl>
 <div class="fragment"><div class="line"><span class="keyword">struct </span>point { <span class="keywordtype">int</span> x; <span class="keywordtype">int</span> y; };</div>
 <div class="line"><span class="keyword">static</span> <a class="code hl_define" href="#a555c25c1e00dea7614dace22478eee9b">SETTER</a>(point, <span class="keywordtype">int</span>, x)</div>
-<div class="ttc" id="autils_8h_html_a555c25c1e00dea7614dace22478eee9b"><div class="ttname"><a href="#a555c25c1e00dea7614dace22478eee9b">SETTER</a></div><div class="ttdeci">#define SETTER(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define an inline setter function for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:196</div></div>
+<div class="ttc" id="autils_8h_html_a555c25c1e00dea7614dace22478eee9b"><div class="ttname"><a href="#a555c25c1e00dea7614dace22478eee9b">SETTER</a></div><div class="ttdeci">#define SETTER(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define an inline setter function for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:212</div></div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="aade03b7e1ae1a3d0c6443bc3b237ddd7" name="aade03b7e1ae1a3d0c6443bc3b237ddd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aade03b7e1ae1a3d0c6443bc3b237ddd7">&#9670;&#160;</a></span>INTERFACE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INTERFACE</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Struct_type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Val_type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>Val_name</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#acca2f965255d05727951db54482d0afe">GETTER</a>(Struct_type, Val_type, Val_name)                                    \</div>
+<div class="line">SETTER(Struct_type, Val_type, Val_name)</div>
+</div><!-- fragment -->
+<p>Define both inline getter and setter functions for a struct field. </p>
+<p>Generates <span class="tt">&lt;Struct_type&gt;_get_&lt;Val_name&gt;</span> and <span class="tt">&lt;Struct_type&gt;_set_&lt;Val_name&gt;</span> accessors with non-NULL pointer assertions.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Struct_type</td><td>Tag name of the target struct without the <span class="tt">struct</span> keyword. </td></tr>
+    <tr><td class="paramname">Val_type</td><td>Type of the struct member. </td></tr>
+    <tr><td class="paramname">Val_name</td><td>Name of the struct member.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>In C99, provide <span class="tt">extern inline</span> declarations for both generated functions when external linkage is required.</dd></dl>
+<div class="fragment"><div class="line"><span class="keyword">struct </span>point { <span class="keywordtype">int</span> x; <span class="keywordtype">int</span> y; };</div>
+<div class="line"><a class="code hl_define" href="#aade03b7e1ae1a3d0c6443bc3b237ddd7">INTERFACE</a>(point, <span class="keywordtype">int</span>, x)</div>
+<div class="ttc" id="autils_8h_html_aade03b7e1ae1a3d0c6443bc3b237ddd7"><div class="ttname"><a href="#aade03b7e1ae1a3d0c6443bc3b237ddd7">INTERFACE</a></div><div class="ttdeci">#define INTERFACE(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define both inline getter and setter functions for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:241</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

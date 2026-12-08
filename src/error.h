@@ -43,8 +43,12 @@ enum error_code
 };
 
 // ----------------------------------------------------------------------------
-//                                SEVERITY LVL MSG
+//                           SEVERITY LEVEL PREFIXES
 // ----------------------------------------------------------------------------
+/**
+ * @name Severity Level Prefixes
+ * @{
+ */
 
 /**
  * @brief ANSI color prefix tag for informational messages.
@@ -67,9 +71,15 @@ enum error_code
  */
 #define ERROR "\x1B[97m[\x1B[31mERROR\x1B[97m] "
 
+/** @} */
+
 // ----------------------------------------------------------------------------
-//                                ERROR DEBUG LOGGING
+//                      LOGGING & FATAL ERROR REPORTING
 // ----------------------------------------------------------------------------
+/**
+ * @name Logging & Fatal Error Reporting
+ * @{
+ */
 
 /**
  * @brief Print a formatted diagnostic message to `stderr` with source location.
@@ -205,9 +215,15 @@ enum error_code
  */
 #define THROW_INFO(Msg) THROW_INFO_FMT("%s", Msg)
 
+/** @} */
+
 // ----------------------------------------------------------------------------
-//                                ASSERTS
+//                              RUNTIME ASSERTIONS
 // ----------------------------------------------------------------------------
+/**
+ * @name Runtime Assertions
+ * @{
+ */
 
 /**
  * @brief Assert that a condition is true, terminating with formatted
@@ -255,5 +271,7 @@ enum error_code
  * @endcode
  */
 #define ASSERT(Cond, Msg) ASSERT_FMT(Cond, "%s", Msg)
+
+/** @} */
 
 #endif /* !BETTER_C_ERROR_H */

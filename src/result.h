@@ -13,8 +13,12 @@
 #include "error.h"
 
 // ----------------------------------------------------------------------------
-//                                NAMING
+//                              RESULT TYPE NAMES
 // ----------------------------------------------------------------------------
+/**
+ * @name Result Type Names
+ * @{
+ */
 
 /**
  * @brief Expand to the Result struct type name associated with @p Name.
@@ -45,9 +49,15 @@
  */
 #define RESULT_UNION(Name) union Name##_result_union
 
+/** @} */
+
 // ----------------------------------------------------------------------------
-//                                DEFINITIONS
+//                           RESULT TYPE DEFINITIONS
 // ----------------------------------------------------------------------------
+/**
+ * @name Result Type Definitions
+ * @{
+ */
 
 /**
  * @brief Define the payload union type for a Result holding @p Type or an error
@@ -136,9 +146,15 @@
  */
 #define DEFINE_RESULT(Type) DEFINE_RESULT_NAMED(Type, Type)
 
+/** @} */
+
 // ----------------------------------------------------------------------------
-//                                SETTERS
+//                            RESULT CONSTRUCTORS
 // ----------------------------------------------------------------------------
+/**
+ * @name Result Constructors
+ * @{
+ */
 
 /**
  * @brief Construct a successful `RESULT(Name)` holding @p Value.
@@ -176,9 +192,15 @@
  */
 #define RESULT_ERR(Name, Code, Message) Name##_result_err((Code), (Message))
 
+/** @} */
+
 // ----------------------------------------------------------------------------
-//
+//                             RESULT PREDICATES
 // ----------------------------------------------------------------------------
+/**
+ * @name Result Predicates
+ * @{
+ */
 
 /**
  * @brief Check whether a Result value represents success.
@@ -210,9 +232,15 @@
  */
 #define RESULT_IS_ERR(...) ((__VA_ARGS__).status != ERR_NO_ERROR)
 
+/** @} */
+
 // ----------------------------------------------------------------------------
-//                                UNWRAPING
+//                             RESULT UNWRAPPING
 // ----------------------------------------------------------------------------
+/**
+ * @name Result Unwrapping
+ * @{
+ */
 
 /**
  * @brief Unwrap a Result into @p Var, running a custom handler on error.
@@ -304,5 +332,7 @@
                         "Tried to get result value but " #Expr                 \
                         " returned an error with message: %s",                 \
                         Var##_result.value.err);)
+
+/** @} */
 
 #endif /* !BETTER_C_RESULT_H */
