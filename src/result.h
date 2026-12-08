@@ -12,6 +12,10 @@
 
 #include "error.h"
 
+// ----------------------------------------------------------------------------
+//                                NAMING
+// ----------------------------------------------------------------------------
+
 /**
  * @brief Expand to the Result struct type name associated with @p Name.
  *
@@ -40,6 +44,10 @@
  * @endcode
  */
 #define RESULT_UNION(Name) union Name##_result_union
+
+// ----------------------------------------------------------------------------
+//                                DEFINITIONS
+// ----------------------------------------------------------------------------
 
 /**
  * @brief Define the payload union type for a Result holding @p Type or an error
@@ -128,6 +136,10 @@
  */
 #define DEFINE_RESULT(Type) DEFINE_RESULT_NAMED(Type, Type)
 
+// ----------------------------------------------------------------------------
+//                                SETTERS
+// ----------------------------------------------------------------------------
+
 /**
  * @brief Construct a successful `RESULT(Name)` holding @p Value.
  *
@@ -164,6 +176,10 @@
  */
 #define RESULT_ERR(Name, Code, Message) Name##_result_err((Code), (Message))
 
+// ----------------------------------------------------------------------------
+//
+// ----------------------------------------------------------------------------
+
 /**
  * @brief Check whether a Result value represents success.
  *
@@ -193,6 +209,10 @@
  * @endcode
  */
 #define RESULT_IS_ERR(...) ((__VA_ARGS__).status != ERR_NO_ERROR)
+
+// ----------------------------------------------------------------------------
+//                                UNWRAPING
+// ----------------------------------------------------------------------------
 
 /**
  * @brief Unwrap a Result into @p Var, running a custom handler on error.

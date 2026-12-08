@@ -24,6 +24,10 @@
 #    define __FILE_NAME__ __FILE__
 #endif /* !__FILE_NAME__ */
 
+// ----------------------------------------------------------------------------
+//                                ERROR CODES
+// ----------------------------------------------------------------------------
+
 /**
  * @brief Application error codes shared by @ref THROW_ERROR and Result types.
  */
@@ -37,6 +41,10 @@ enum error_code
     ERR_RESULT_IS_OK, /**< Attempted to unwrap error of an ok Result. */
     ERR_UNKNOWN, /**< Unspecified or fallback error code. */
 };
+
+// ----------------------------------------------------------------------------
+//                                SEVERITY LVL MSG
+// ----------------------------------------------------------------------------
 
 /**
  * @brief ANSI color prefix tag for informational messages.
@@ -58,6 +66,10 @@ enum error_code
  * Defines the formatted ANSI prefix string for error diagnostics.
  */
 #define ERROR "\x1B[97m[\x1B[31mERROR\x1B[97m] "
+
+// ----------------------------------------------------------------------------
+//                                ERROR DEBUG LOGGING
+// ----------------------------------------------------------------------------
 
 /**
  * @brief Print a formatted diagnostic message to `stderr` with source location.
@@ -192,6 +204,10 @@ enum error_code
  * @endcode
  */
 #define THROW_INFO(Msg) THROW_INFO_FMT("%s", Msg)
+
+// ----------------------------------------------------------------------------
+//                                ASSERTS
+// ----------------------------------------------------------------------------
 
 /**
  * @brief Assert that a condition is true, terminating with formatted

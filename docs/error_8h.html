@@ -210,7 +210,7 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a13a8f9ab337133e9f625400470ada562">ASSERT_FMT</a>(Cond, <span class="stringliteral">&quot;%s&quot;</span>, Msg)</div>
-<div class="ttc" id="aerror_8h_html_a13a8f9ab337133e9f625400470ada562"><div class="ttname"><a href="#a13a8f9ab337133e9f625400470ada562">ASSERT_FMT</a></div><div class="ttdeci">#define ASSERT_FMT(Cond, Fmt,...)</div><div class="ttdoc">Assert that a condition is true, terminating with formatted diagnostics if false.</div><div class="ttdef"><b>Definition</b> error.h:216</div></div>
+<div class="ttc" id="aerror_8h_html_a13a8f9ab337133e9f625400470ada562"><div class="ttname"><a href="#a13a8f9ab337133e9f625400470ada562">ASSERT_FMT</a></div><div class="ttdeci">#define ASSERT_FMT(Cond, Fmt,...)</div><div class="ttdoc">Assert that a condition is true, terminating with formatted diagnostics if false.</div><div class="ttdef"><b>Definition</b> error.h:232</div></div>
 </div><!-- fragment -->
 <p>Assert that a condition is true, terminating with a message string if false. </p>
 <p>Evaluates <code class="param">Cond</code> and, if false, prints diagnostics and <code class="param">Msg</code> to <span class="tt">stderr</span> before terminating the process with <a class="el" href="#a88a76ee847c844cc47b94caac600689da21d0fd0f410a3f427210e1ff5c099810" title="ERR_ASSERT_FAILED">ERR_ASSERT_FAILED</a>.</p>
@@ -223,7 +223,7 @@ Enumerations</h2></td></tr>
 </dl>
 <dl class="section warning"><dt>Warning</dt><dd>Expands to an <span class="tt">if</span> statement without <span class="tt">do { ... } while (0)</span>. Enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span> branches followed by an <span class="tt">else</span> to prevent dangling <span class="tt">else</span> ambiguities.</dd></dl>
 <div class="fragment"><div class="line"><a class="code hl_define" href="#a8b38395544ba1f5273dee43d43ca817b">ASSERT</a>(len &gt; 0, <span class="stringliteral">&quot;Length must be strictly positive&quot;</span>);</div>
-<div class="ttc" id="aerror_8h_html_a8b38395544ba1f5273dee43d43ca817b"><div class="ttname"><a href="#a8b38395544ba1f5273dee43d43ca817b">ASSERT</a></div><div class="ttdeci">#define ASSERT(Cond, Msg)</div><div class="ttdoc">Assert that a condition is true, terminating with a message string if false.</div><div class="ttdef"><b>Definition</b> error.h:241</div></div>
+<div class="ttc" id="aerror_8h_html_a8b38395544ba1f5273dee43d43ca817b"><div class="ttname"><a href="#a8b38395544ba1f5273dee43d43ca817b">ASSERT</a></div><div class="ttdeci">#define ASSERT(Cond, Msg)</div><div class="ttdoc">Assert that a condition is true, terminating with a message string if false.</div><div class="ttdef"><b>Definition</b> error.h:257</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -255,7 +255,7 @@ Enumerations</h2></td></tr>
 <div class="line">    THROW_ERROR_FMT(<a class="code hl_enumvalue" href="#a88a76ee847c844cc47b94caac600689da21d0fd0f410a3f427210e1ff5c099810">ERR_ASSERT_FAILED</a>,                                     \</div>
 <div class="line">                    <span class="stringliteral">&quot;Assertion: (&quot;</span> #Cond <span class="stringliteral">&quot;) failed: &quot;</span> Fmt, __VA_ARGS__);   \</div>
 <div class="line">}</div>
-<div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689da21d0fd0f410a3f427210e1ff5c099810"><div class="ttname"><a href="#a88a76ee847c844cc47b94caac600689da21d0fd0f410a3f427210e1ff5c099810">ERR_ASSERT_FAILED</a></div><div class="ttdeci">@ ERR_ASSERT_FAILED</div><div class="ttdef"><b>Definition</b> error.h:33</div></div>
+<div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689da21d0fd0f410a3f427210e1ff5c099810"><div class="ttname"><a href="#a88a76ee847c844cc47b94caac600689da21d0fd0f410a3f427210e1ff5c099810">ERR_ASSERT_FAILED</a></div><div class="ttdeci">@ ERR_ASSERT_FAILED</div><div class="ttdef"><b>Definition</b> error.h:37</div></div>
 </div><!-- fragment -->
 <p>Assert that a condition is true, terminating with formatted diagnostics if false. </p>
 <p>Evaluates <code class="param">Cond</code> and, if false, prints diagnostics to <span class="tt">stderr</span> and terminates the process with <a class="el" href="#a88a76ee847c844cc47b94caac600689da21d0fd0f410a3f427210e1ff5c099810" title="ERR_ASSERT_FAILED">ERR_ASSERT_FAILED</a>.</p>
@@ -325,7 +325,7 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#aa41fccb6090350efec6c7a4d92f1dc95">PRINT_STDERR_FMT</a>(Type, <span class="stringliteral">&quot;%s&quot;</span>, Msg)</div>
-<div class="ttc" id="aerror_8h_html_aa41fccb6090350efec6c7a4d92f1dc95"><div class="ttname"><a href="#aa41fccb6090350efec6c7a4d92f1dc95">PRINT_STDERR_FMT</a></div><div class="ttdeci">#define PRINT_STDERR_FMT(Type, Fmt,...)</div><div class="ttdoc">Print a formatted diagnostic message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:77</div></div>
+<div class="ttc" id="aerror_8h_html_aa41fccb6090350efec6c7a4d92f1dc95"><div class="ttname"><a href="#aa41fccb6090350efec6c7a4d92f1dc95">PRINT_STDERR_FMT</a></div><div class="ttdeci">#define PRINT_STDERR_FMT(Type, Fmt,...)</div><div class="ttdoc">Print a formatted diagnostic message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:89</div></div>
 </div><!-- fragment -->
 <p>Print a plain diagnostic message to <span class="tt">stderr</span> with source location. </p>
 <p>Prints the message severity tag, source location diagnostics, and plain message string to <span class="tt">stderr</span>.</p>
@@ -337,8 +337,8 @@ Enumerations</h2></td></tr>
   </dd>
 </dl>
 <div class="fragment"><div class="line"><a class="code hl_define" href="#acdc36d75a63b399bd6cd69206cb2f339">PRINT_STDERR</a>(<a class="code hl_define" href="#ae1103fea1e1b3c41ca3322d5389f7162">INFO</a>, <span class="stringliteral">&quot;Something went wrong\n&quot;</span>);</div>
-<div class="ttc" id="aerror_8h_html_acdc36d75a63b399bd6cd69206cb2f339"><div class="ttname"><a href="#acdc36d75a63b399bd6cd69206cb2f339">PRINT_STDERR</a></div><div class="ttdeci">#define PRINT_STDERR(Type, Msg)</div><div class="ttdoc">Print a plain diagnostic message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:95</div></div>
-<div class="ttc" id="aerror_8h_html_ae1103fea1e1b3c41ca3322d5389f7162"><div class="ttname"><a href="#ae1103fea1e1b3c41ca3322d5389f7162">INFO</a></div><div class="ttdeci">#define INFO</div><div class="ttdoc">ANSI color prefix tag for informational messages.</div><div class="ttdef"><b>Definition</b> error.h:46</div></div>
+<div class="ttc" id="aerror_8h_html_acdc36d75a63b399bd6cd69206cb2f339"><div class="ttname"><a href="#acdc36d75a63b399bd6cd69206cb2f339">PRINT_STDERR</a></div><div class="ttdeci">#define PRINT_STDERR(Type, Msg)</div><div class="ttdoc">Print a plain diagnostic message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:107</div></div>
+<div class="ttc" id="aerror_8h_html_ae1103fea1e1b3c41ca3322d5389f7162"><div class="ttname"><a href="#ae1103fea1e1b3c41ca3322d5389f7162">INFO</a></div><div class="ttdeci">#define INFO</div><div class="ttdoc">ANSI color prefix tag for informational messages.</div><div class="ttdef"><b>Definition</b> error.h:54</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -402,7 +402,7 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a11b02b3431c3f669945fea0002d70e2a">THROW_ERROR_FMT</a>(Code, <span class="stringliteral">&quot;%s&quot;</span>, Msg)</div>
-<div class="ttc" id="aerror_8h_html_a11b02b3431c3f669945fea0002d70e2a"><div class="ttname"><a href="#a11b02b3431c3f669945fea0002d70e2a">THROW_ERROR_FMT</a></div><div class="ttdeci">#define THROW_ERROR_FMT(Code, Fmt,...)</div><div class="ttdoc">Terminate the process with a formatted error message.</div><div class="ttdef"><b>Definition</b> error.h:114</div></div>
+<div class="ttc" id="aerror_8h_html_a11b02b3431c3f669945fea0002d70e2a"><div class="ttname"><a href="#a11b02b3431c3f669945fea0002d70e2a">THROW_ERROR_FMT</a></div><div class="ttdeci">#define THROW_ERROR_FMT(Code, Fmt,...)</div><div class="ttdoc">Terminate the process with a formatted error message.</div><div class="ttdef"><b>Definition</b> error.h:126</div></div>
 </div><!-- fragment -->
 <p>Terminate the process with a plain error message string. </p>
 <p>Prints error diagnostics with source location to <span class="tt">stderr</span> and terminates the process with <code class="param">Code</code>.</p>
@@ -415,8 +415,8 @@ Enumerations</h2></td></tr>
 </dl>
 <dl class="section warning"><dt>Warning</dt><dd>Expands to multiple statements; enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span>/<span class="tt">else</span>/<span class="tt">for</span>/<span class="tt">while</span> bodies.</dd></dl>
 <div class="fragment"><div class="line"><a class="code hl_define" href="#a9c0b47872efb49f62c1de05d81e53e7c">THROW_ERROR</a>(<a class="code hl_enumvalue" href="#a88a76ee847c844cc47b94caac600689dad8f6bf1e50be18443ecfe0e28b0d8bb1">ERR_MEMORY_ERROR</a>, <span class="stringliteral">&quot;Out of memory&quot;</span>);</div>
-<div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689dad8f6bf1e50be18443ecfe0e28b0d8bb1"><div class="ttname"><a href="#a88a76ee847c844cc47b94caac600689dad8f6bf1e50be18443ecfe0e28b0d8bb1">ERR_MEMORY_ERROR</a></div><div class="ttdeci">@ ERR_MEMORY_ERROR</div><div class="ttdef"><b>Definition</b> error.h:34</div></div>
-<div class="ttc" id="aerror_8h_html_a9c0b47872efb49f62c1de05d81e53e7c"><div class="ttname"><a href="#a9c0b47872efb49f62c1de05d81e53e7c">THROW_ERROR</a></div><div class="ttdeci">#define THROW_ERROR(Code, Msg)</div><div class="ttdoc">Terminate the process with a plain error message string.</div><div class="ttdef"><b>Definition</b> error.h:135</div></div>
+<div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689dad8f6bf1e50be18443ecfe0e28b0d8bb1"><div class="ttname"><a href="#a88a76ee847c844cc47b94caac600689dad8f6bf1e50be18443ecfe0e28b0d8bb1">ERR_MEMORY_ERROR</a></div><div class="ttdeci">@ ERR_MEMORY_ERROR</div><div class="ttdef"><b>Definition</b> error.h:38</div></div>
+<div class="ttc" id="aerror_8h_html_a9c0b47872efb49f62c1de05d81e53e7c"><div class="ttname"><a href="#a9c0b47872efb49f62c1de05d81e53e7c">THROW_ERROR</a></div><div class="ttdeci">#define THROW_ERROR(Code, Msg)</div><div class="ttdoc">Terminate the process with a plain error message string.</div><div class="ttdef"><b>Definition</b> error.h:147</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -446,7 +446,7 @@ Enumerations</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#aa41fccb6090350efec6c7a4d92f1dc95">PRINT_STDERR_FMT</a>(<a class="code hl_define" href="#a8fe83ac76edc595f6b98cd4a4127aed5">ERROR</a>, <span class="stringliteral">&quot;Exited with error code %d:\n\t&quot;</span> Fmt <span class="stringliteral">&quot;\n&quot;</span>, (Code), \</div>
 <div class="line">                 __VA_ARGS__);                                             \</div>
 <div class="line">exit((Code))</div>
-<div class="ttc" id="aerror_8h_html_a8fe83ac76edc595f6b98cd4a4127aed5"><div class="ttname"><a href="#a8fe83ac76edc595f6b98cd4a4127aed5">ERROR</a></div><div class="ttdeci">#define ERROR</div><div class="ttdoc">ANSI color prefix tag for error messages.</div><div class="ttdef"><b>Definition</b> error.h:60</div></div>
+<div class="ttc" id="aerror_8h_html_a8fe83ac76edc595f6b98cd4a4127aed5"><div class="ttname"><a href="#a8fe83ac76edc595f6b98cd4a4127aed5">ERROR</a></div><div class="ttdeci">#define ERROR</div><div class="ttdoc">ANSI color prefix tag for error messages.</div><div class="ttdef"><b>Definition</b> error.h:68</div></div>
 </div><!-- fragment -->
 <p>Terminate the process with a formatted error message. </p>
 <p>Prints formatted error diagnostics with source location to <span class="tt">stderr</span> and terminates the process with <code class="param">Code</code>.</p>
@@ -460,7 +460,7 @@ Enumerations</h2></td></tr>
 </dl>
 <dl class="section warning"><dt>Warning</dt><dd>Expands to multiple statements; enclose in <span class="tt">{ ... }</span> inside unbraced <span class="tt">if</span>/<span class="tt">else</span>/<span class="tt">for</span>/<span class="tt">while</span> bodies.</dd></dl>
 <div class="fragment"><div class="line"><a class="code hl_define" href="#a11b02b3431c3f669945fea0002d70e2a">THROW_ERROR_FMT</a>(<a class="code hl_enumvalue" href="#a88a76ee847c844cc47b94caac600689dae620c56be6cfef2f3f5af02e79db0260">ERR_INVALID_ARGUMENT</a>, <span class="stringliteral">&quot;Invalid index: %zu&quot;</span>, idx);</div>
-<div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689dae620c56be6cfef2f3f5af02e79db0260"><div class="ttname"><a href="#a88a76ee847c844cc47b94caac600689dae620c56be6cfef2f3f5af02e79db0260">ERR_INVALID_ARGUMENT</a></div><div class="ttdeci">@ ERR_INVALID_ARGUMENT</div><div class="ttdef"><b>Definition</b> error.h:35</div></div>
+<div class="ttc" id="aerror_8h_html_a88a76ee847c844cc47b94caac600689dae620c56be6cfef2f3f5af02e79db0260"><div class="ttname"><a href="#a88a76ee847c844cc47b94caac600689dae620c56be6cfef2f3f5af02e79db0260">ERR_INVALID_ARGUMENT</a></div><div class="ttdeci">@ ERR_INVALID_ARGUMENT</div><div class="ttdef"><b>Definition</b> error.h:39</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -479,7 +479,7 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a49e77022a0053315a2bbc14dcb11d82c">THROW_INFO_FMT</a>(<span class="stringliteral">&quot;%s&quot;</span>, Msg)</div>
-<div class="ttc" id="aerror_8h_html_a49e77022a0053315a2bbc14dcb11d82c"><div class="ttname"><a href="#a49e77022a0053315a2bbc14dcb11d82c">THROW_INFO_FMT</a></div><div class="ttdeci">#define THROW_INFO_FMT(Fmt,...)</div><div class="ttdoc">Print a formatted informational message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:180</div></div>
+<div class="ttc" id="aerror_8h_html_a49e77022a0053315a2bbc14dcb11d82c"><div class="ttname"><a href="#a49e77022a0053315a2bbc14dcb11d82c">THROW_INFO_FMT</a></div><div class="ttdeci">#define THROW_INFO_FMT(Fmt,...)</div><div class="ttdoc">Print a formatted informational message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:192</div></div>
 </div><!-- fragment -->
 <p>Print a plain informational message to <span class="tt">stderr</span> with source location. </p>
 <p>Prints an informational severity tag, source location diagnostics, and plain message string to <span class="tt">stderr</span>.</p>
@@ -490,7 +490,7 @@ Enumerations</h2></td></tr>
   </dd>
 </dl>
 <div class="fragment"><div class="line"><a class="code hl_define" href="#a0a1fdafbe1dcecef0c5973f5a350f239">THROW_INFO</a>(<span class="stringliteral">&quot;Operation succeeded\n&quot;</span>);</div>
-<div class="ttc" id="aerror_8h_html_a0a1fdafbe1dcecef0c5973f5a350f239"><div class="ttname"><a href="#a0a1fdafbe1dcecef0c5973f5a350f239">THROW_INFO</a></div><div class="ttdeci">#define THROW_INFO(Msg)</div><div class="ttdoc">Print a plain informational message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:194</div></div>
+<div class="ttc" id="aerror_8h_html_a0a1fdafbe1dcecef0c5973f5a350f239"><div class="ttname"><a href="#a0a1fdafbe1dcecef0c5973f5a350f239">THROW_INFO</a></div><div class="ttdeci">#define THROW_INFO(Msg)</div><div class="ttdoc">Print a plain informational message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:206</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -542,7 +542,7 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#a81c9c0f4a6b243f35f8f784ae39a2e50">THROW_WARNING_FMT</a>(<span class="stringliteral">&quot;%s&quot;</span>, Msg)</div>
-<div class="ttc" id="aerror_8h_html_a81c9c0f4a6b243f35f8f784ae39a2e50"><div class="ttname"><a href="#a81c9c0f4a6b243f35f8f784ae39a2e50">THROW_WARNING_FMT</a></div><div class="ttdeci">#define THROW_WARNING_FMT(Fmt,...)</div><div class="ttdoc">Print a formatted warning message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:150</div></div>
+<div class="ttc" id="aerror_8h_html_a81c9c0f4a6b243f35f8f784ae39a2e50"><div class="ttname"><a href="#a81c9c0f4a6b243f35f8f784ae39a2e50">THROW_WARNING_FMT</a></div><div class="ttdeci">#define THROW_WARNING_FMT(Fmt,...)</div><div class="ttdoc">Print a formatted warning message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:162</div></div>
 </div><!-- fragment -->
 <p>Print a plain warning message to <span class="tt">stderr</span> with source location. </p>
 <p>Prints a warning severity tag, source location diagnostics, and plain message string to <span class="tt">stderr</span>.</p>
@@ -553,7 +553,7 @@ Enumerations</h2></td></tr>
   </dd>
 </dl>
 <div class="fragment"><div class="line"><a class="code hl_define" href="#ac13a135475a6aaf0a5122c176b6afb13">THROW_WARNING</a>(<span class="stringliteral">&quot;Resource running low\n&quot;</span>);</div>
-<div class="ttc" id="aerror_8h_html_ac13a135475a6aaf0a5122c176b6afb13"><div class="ttname"><a href="#ac13a135475a6aaf0a5122c176b6afb13">THROW_WARNING</a></div><div class="ttdeci">#define THROW_WARNING(Msg)</div><div class="ttdoc">Print a plain warning message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:164</div></div>
+<div class="ttc" id="aerror_8h_html_ac13a135475a6aaf0a5122c176b6afb13"><div class="ttname"><a href="#ac13a135475a6aaf0a5122c176b6afb13">THROW_WARNING</a></div><div class="ttdeci">#define THROW_WARNING(Msg)</div><div class="ttdoc">Print a plain warning message to stderr with source location.</div><div class="ttdef"><b>Definition</b> error.h:176</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -576,7 +576,7 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_define" href="#aa41fccb6090350efec6c7a4d92f1dc95">PRINT_STDERR_FMT</a>(<a class="code hl_define" href="#a5cb439d9f933fde4cf23caa370c030e7">WARNING</a>, Fmt, __VA_ARGS__)</div>
-<div class="ttc" id="aerror_8h_html_a5cb439d9f933fde4cf23caa370c030e7"><div class="ttname"><a href="#a5cb439d9f933fde4cf23caa370c030e7">WARNING</a></div><div class="ttdeci">#define WARNING</div><div class="ttdoc">ANSI color prefix tag for warning messages.</div><div class="ttdef"><b>Definition</b> error.h:53</div></div>
+<div class="ttc" id="aerror_8h_html_a5cb439d9f933fde4cf23caa370c030e7"><div class="ttname"><a href="#a5cb439d9f933fde4cf23caa370c030e7">WARNING</a></div><div class="ttdeci">#define WARNING</div><div class="ttdoc">ANSI color prefix tag for warning messages.</div><div class="ttdef"><b>Definition</b> error.h:61</div></div>
 </div><!-- fragment -->
 <p>Print a formatted warning message to <span class="tt">stderr</span> with source location. </p>
 <p>Prints a warning severity tag, source location diagnostics, and formatted message to <span class="tt">stderr</span>.</p>

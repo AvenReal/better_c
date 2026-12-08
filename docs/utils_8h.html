@@ -178,7 +178,7 @@ Macros</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Non-negative magnitude of <code class="param">n</code>.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Evaluates <code class="param">n</code> twice; avoid expressions with side effects.</dd></dl>
 <div class="fragment"><div class="line"><span class="keywordtype">int</span> dist = <a class="code hl_define" href="#a144863298ff0e1bf0676cc2fb8620563">ABS</a>(-42);</div>
-<div class="ttc" id="autils_8h_html_a144863298ff0e1bf0676cc2fb8620563"><div class="ttname"><a href="#a144863298ff0e1bf0676cc2fb8620563">ABS</a></div><div class="ttdeci">#define ABS(n)</div><div class="ttdoc">Compute the absolute value of a number.</div><div class="ttdef"><b>Definition</b> utils.h:137</div></div>
+<div class="ttc" id="autils_8h_html_a144863298ff0e1bf0676cc2fb8620563"><div class="ttname"><a href="#a144863298ff0e1bf0676cc2fb8620563">ABS</a></div><div class="ttdeci">#define ABS(n)</div><div class="ttdoc">Compute the absolute value of a number.</div><div class="ttdef"><b>Definition</b> utils.h:143</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -208,7 +208,7 @@ Macros</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Lowercase ASCII character corresponding to <code class="param">c</code>.</dd></dl>
 <div class="fragment"><div class="line"><span class="keywordtype">char</span> lower = <a class="code hl_define" href="#af25a929c2b676f59662e4980495cc600">GET_LOWERCASE</a>(<span class="charliteral">&#39;M&#39;</span>);</div>
-<div class="ttc" id="autils_8h_html_af25a929c2b676f59662e4980495cc600"><div class="ttname"><a href="#af25a929c2b676f59662e4980495cc600">GET_LOWERCASE</a></div><div class="ttdeci">#define GET_LOWERCASE(c)</div><div class="ttdoc">Convert an ASCII uppercase letter to lowercase.</div><div class="ttdef"><b>Definition</b> utils.h:105</div></div>
+<div class="ttc" id="autils_8h_html_af25a929c2b676f59662e4980495cc600"><div class="ttname"><a href="#af25a929c2b676f59662e4980495cc600">GET_LOWERCASE</a></div><div class="ttdeci">#define GET_LOWERCASE(c)</div><div class="ttdoc">Convert an ASCII uppercase letter to lowercase.</div><div class="ttdef"><b>Definition</b> utils.h:108</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -238,7 +238,7 @@ Macros</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Uppercase ASCII character corresponding to <code class="param">c</code>.</dd></dl>
 <div class="fragment"><div class="line"><span class="keywordtype">char</span> upper = <a class="code hl_define" href="#aad34d00eadda840bf1da526bc433ed19">GET_UPPERCASE</a>(<span class="charliteral">&#39;m&#39;</span>);</div>
-<div class="ttc" id="autils_8h_html_aad34d00eadda840bf1da526bc433ed19"><div class="ttname"><a href="#aad34d00eadda840bf1da526bc433ed19">GET_UPPERCASE</a></div><div class="ttdeci">#define GET_UPPERCASE(c)</div><div class="ttdoc">Convert an ASCII lowercase letter to uppercase.</div><div class="ttdef"><b>Definition</b> utils.h:120</div></div>
+<div class="ttc" id="autils_8h_html_aad34d00eadda840bf1da526bc433ed19"><div class="ttname"><a href="#aad34d00eadda840bf1da526bc433ed19">GET_UPPERCASE</a></div><div class="ttdeci">#define GET_UPPERCASE(c)</div><div class="ttdoc">Convert an ASCII lowercase letter to uppercase.</div><div class="ttdef"><b>Definition</b> utils.h:123</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -286,7 +286,7 @@ Macros</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>In C99, prepend <span class="tt">static</span> or provide an <span class="tt">extern inline</span> declaration for external linkage.</dd></dl>
 <div class="fragment"><div class="line"><span class="keyword">struct </span>point { <span class="keywordtype">int</span> x; <span class="keywordtype">int</span> y; };</div>
 <div class="line"><span class="keyword">static</span> <a class="code hl_define" href="#acca2f965255d05727951db54482d0afe">GETTER</a>(point, <span class="keywordtype">int</span>, x)</div>
-<div class="ttc" id="autils_8h_html_acca2f965255d05727951db54482d0afe"><div class="ttname"><a href="#acca2f965255d05727951db54482d0afe">GETTER</a></div><div class="ttdeci">#define GETTER(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define an inline getter function for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:158</div></div>
+<div class="ttc" id="autils_8h_html_acca2f965255d05727951db54482d0afe"><div class="ttname"><a href="#acca2f965255d05727951db54482d0afe">GETTER</a></div><div class="ttdeci">#define GETTER(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define an inline getter function for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:168</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -329,7 +329,7 @@ Macros</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>In C99, provide <span class="tt">extern inline</span> declarations for both generated functions when external linkage is required.</dd></dl>
 <div class="fragment"><div class="line"><span class="keyword">struct </span>point { <span class="keywordtype">int</span> x; <span class="keywordtype">int</span> y; };</div>
 <div class="line"><a class="code hl_define" href="#aade03b7e1ae1a3d0c6443bc3b237ddd7">INTERFACE</a>(point, <span class="keywordtype">int</span>, x)</div>
-<div class="ttc" id="autils_8h_html_aade03b7e1ae1a3d0c6443bc3b237ddd7"><div class="ttname"><a href="#aade03b7e1ae1a3d0c6443bc3b237ddd7">INTERFACE</a></div><div class="ttdeci">#define INTERFACE(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define both inline getter and setter functions for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:213</div></div>
+<div class="ttc" id="autils_8h_html_aade03b7e1ae1a3d0c6443bc3b237ddd7"><div class="ttname"><a href="#aade03b7e1ae1a3d0c6443bc3b237ddd7">INTERFACE</a></div><div class="ttdeci">#define INTERFACE(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define both inline getter and setter functions for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:225</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -359,7 +359,7 @@ Macros</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> is a decimal digit, <span class="tt">0</span> otherwise.</dd></dl>
 <div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a307c9de47db5ab41e0731cfd21c51e1d">IS_DIGIT</a>(<span class="charliteral">&#39;7&#39;</span>)) { ... }</div>
-<div class="ttc" id="autils_8h_html_a307c9de47db5ab41e0731cfd21c51e1d"><div class="ttname"><a href="#a307c9de47db5ab41e0731cfd21c51e1d">IS_DIGIT</a></div><div class="ttdeci">#define IS_DIGIT(c)</div><div class="ttdoc">Check whether a character is an ASCII decimal digit.</div><div class="ttdef"><b>Definition</b> utils.h:28</div></div>
+<div class="ttc" id="autils_8h_html_a307c9de47db5ab41e0731cfd21c51e1d"><div class="ttname"><a href="#a307c9de47db5ab41e0731cfd21c51e1d">IS_DIGIT</a></div><div class="ttdeci">#define IS_DIGIT(c)</div><div class="ttdoc">Check whether a character is an ASCII decimal digit.</div><div class="ttdef"><b>Definition</b> utils.h:31</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -390,7 +390,7 @@ Macros</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> == -1, <span class="tt">0</span> otherwise.</dd></dl>
 <div class="fragment"><div class="line"><span class="keywordtype">int</span> ch = getchar();</div>
 <div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a47172491193b63824e16d5c5c004bf85">IS_EOF</a>(ch)) { ... }</div>
-<div class="ttc" id="autils_8h_html_a47172491193b63824e16d5c5c004bf85"><div class="ttname"><a href="#a47172491193b63824e16d5c5c004bf85">IS_EOF</a></div><div class="ttdeci">#define IS_EOF(c)</div><div class="ttdoc">Check whether a value represents end-of-file.</div><div class="ttdef"><b>Definition</b> utils.h:90</div></div>
+<div class="ttc" id="autils_8h_html_a47172491193b63824e16d5c5c004bf85"><div class="ttname"><a href="#a47172491193b63824e16d5c5c004bf85">IS_EOF</a></div><div class="ttdeci">#define IS_EOF(c)</div><div class="ttdoc">Check whether a value represents end-of-file.</div><div class="ttdef"><b>Definition</b> utils.h:93</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -409,8 +409,8 @@ Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(<a class="code hl_define" href="#a679fbe17de715a9bfce4b471197d07cb">IS_LOWERCASE</a>(c) || <a class="code hl_define" href="#ad95f2f8cb1ca8c90e4265167a59868ed">IS_UPPERCASE</a>(c))</div>
-<div class="ttc" id="autils_8h_html_a679fbe17de715a9bfce4b471197d07cb"><div class="ttname"><a href="#a679fbe17de715a9bfce4b471197d07cb">IS_LOWERCASE</a></div><div class="ttdeci">#define IS_LOWERCASE(c)</div><div class="ttdoc">Check whether a character is an ASCII lowercase letter.</div><div class="ttdef"><b>Definition</b> utils.h:43</div></div>
-<div class="ttc" id="autils_8h_html_ad95f2f8cb1ca8c90e4265167a59868ed"><div class="ttname"><a href="#ad95f2f8cb1ca8c90e4265167a59868ed">IS_UPPERCASE</a></div><div class="ttdeci">#define IS_UPPERCASE(c)</div><div class="ttdoc">Check whether a character is an ASCII uppercase letter.</div><div class="ttdef"><b>Definition</b> utils.h:58</div></div>
+<div class="ttc" id="autils_8h_html_a679fbe17de715a9bfce4b471197d07cb"><div class="ttname"><a href="#a679fbe17de715a9bfce4b471197d07cb">IS_LOWERCASE</a></div><div class="ttdeci">#define IS_LOWERCASE(c)</div><div class="ttdoc">Check whether a character is an ASCII lowercase letter.</div><div class="ttdef"><b>Definition</b> utils.h:46</div></div>
+<div class="ttc" id="autils_8h_html_ad95f2f8cb1ca8c90e4265167a59868ed"><div class="ttname"><a href="#ad95f2f8cb1ca8c90e4265167a59868ed">IS_UPPERCASE</a></div><div class="ttdeci">#define IS_UPPERCASE(c)</div><div class="ttdoc">Check whether a character is an ASCII uppercase letter.</div><div class="ttdef"><b>Definition</b> utils.h:61</div></div>
 </div><!-- fragment -->
 <p>Check whether a character is an ASCII alphabetic letter. </p>
 <p>Evaluates to non-zero if <code class="param">c</code> is either an ASCII lowercase or uppercase letter, or <span class="tt">0</span> otherwise.</p>
@@ -423,7 +423,7 @@ Macros</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Non-zero (<span class="tt">1</span>) if <code class="param">c</code> is an ASCII letter, <span class="tt">0</span> otherwise.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Evaluates <code class="param">c</code> multiple times; avoid expressions with side effects.</dd></dl>
 <div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="#a98738fe58345b8b124a6b1065e0bbd06">IS_LETTER</a>(<span class="charliteral">&#39;A&#39;</span>)) { ... }</div>
-<div class="ttc" id="autils_8h_html_a98738fe58345b8b124a6b1065e0bbd06"><div class="ttname"><a href="#a98738fe58345b8b124a6b1065e0bbd06">IS_LETTER</a></div><div class="ttdeci">#define IS_LETTER(c)</div><div class="ttdoc">Check whether a character is an ASCII alphabetic letter.</div><div class="ttdef"><b>Definition</b> utils.h:75</div></div>
+<div class="ttc" id="autils_8h_html_a98738fe58345b8b124a6b1065e0bbd06"><div class="ttname"><a href="#a98738fe58345b8b124a6b1065e0bbd06">IS_LETTER</a></div><div class="ttdeci">#define IS_LETTER(c)</div><div class="ttdoc">Check whether a character is an ASCII alphabetic letter.</div><div class="ttdef"><b>Definition</b> utils.h:78</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -531,7 +531,7 @@ value)</span>, which asserts <span class="tt">s != NULL</span> and assigns <span
 <dl class="section note"><dt>Note</dt><dd>In C99, prepend <span class="tt">static</span> or provide an <span class="tt">extern inline</span> declaration for external linkage.</dd></dl>
 <div class="fragment"><div class="line"><span class="keyword">struct </span>point { <span class="keywordtype">int</span> x; <span class="keywordtype">int</span> y; };</div>
 <div class="line"><span class="keyword">static</span> <a class="code hl_define" href="#a555c25c1e00dea7614dace22478eee9b">SETTER</a>(point, <span class="keywordtype">int</span>, x)</div>
-<div class="ttc" id="autils_8h_html_a555c25c1e00dea7614dace22478eee9b"><div class="ttname"><a href="#a555c25c1e00dea7614dace22478eee9b">SETTER</a></div><div class="ttdeci">#define SETTER(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define an inline setter function for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:185</div></div>
+<div class="ttc" id="autils_8h_html_a555c25c1e00dea7614dace22478eee9b"><div class="ttname"><a href="#a555c25c1e00dea7614dace22478eee9b">SETTER</a></div><div class="ttdeci">#define SETTER(Struct_type, Val_type, Val_name)</div><div class="ttdoc">Define an inline setter function for a struct field.</div><div class="ttdef"><b>Definition</b> utils.h:196</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

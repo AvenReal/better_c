@@ -11,7 +11,10 @@
 
 #include "error.h"
 
-// Characters
+// ----------------------------------------------------------------------------
+//                                CHARS
+// ----------------------------------------------------------------------------
+
 /**
  * @brief Check whether a character is an ASCII decimal digit.
  *
@@ -119,7 +122,10 @@
  */
 #define GET_UPPERCASE(c) ((c) - 'a' + 'A')
 
-// Numbers
+// ----------------------------------------------------------------------------
+//                                NUMBERS
+// ----------------------------------------------------------------------------
+
 /**
  * @brief Compute the absolute value of a number.
  *
@@ -136,14 +142,18 @@
  */
 #define ABS(n) ((n) < 0 ? -(n) : (n))
 
-// Structs
+// ----------------------------------------------------------------------------
+//                                STRUCTS
+// ----------------------------------------------------------------------------
+
 /**
  * @brief Define an inline getter function for a struct field.
  *
  * Generates `<Struct_type>_get_<Val_name>(struct <Struct_type> *s)`, which
  * asserts `s != NULL` and returns `s-><Val_name>`.
  *
- * @param Struct_type Tag name of the target struct without the `struct` keyword.
+ * @param Struct_type Tag name of the target struct without the `struct`
+ * keyword.
  * @param Val_type    Type of the struct member.
  * @param Val_name    Name of the struct member.
  *
@@ -170,7 +180,8 @@
  * Generates `<Struct_type>_set_<Val_name>(struct <Struct_type> *s, Val_type
  * value)`, which asserts `s != NULL` and assigns `value` to `s-><Val_name>`.
  *
- * @param Struct_type Tag name of the target struct without the `struct` keyword.
+ * @param Struct_type Tag name of the target struct without the `struct`
+ * keyword.
  * @param Val_type    Type of the struct member.
  * @param Val_name    Name of the struct member.
  *
@@ -198,7 +209,8 @@
  * Generates `<Struct_type>_get_<Val_name>` and `<Struct_type>_set_<Val_name>`
  * accessors with non-NULL pointer assertions.
  *
- * @param Struct_type Tag name of the target struct without the `struct` keyword.
+ * @param Struct_type Tag name of the target struct without the `struct`
+ * keyword.
  * @param Val_type    Type of the struct member.
  * @param Val_name    Name of the struct member.
  *
